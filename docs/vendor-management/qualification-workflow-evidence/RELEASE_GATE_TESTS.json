@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-11-12T06:15:04.985Z",
+  "target": "fresh offline backup restore; network none/no ports",
+  "restore_container": "harmas-qualification-gates-624f5f8e",
+  "container_stopped": true,
+  "production_accessed": false,
+  "production_credentials_used": false,
+  "results": [
+    {
+      "check": "Installed Phase 4/5 + Ofissio sources/ACL/RLS recognized, 28-table baseline checked",
+      "pass": true
+    },
+    {
+      "check": "Stale baseline aborts transaction before any DDL",
+      "pass": true
+    },
+    {
+      "check": "Instrumented transaction preserves existing baseline and validates all new ACL/structure postchecks",
+      "pass": true
+    },
+    {
+      "check": "Idempotent replay offline preserves installed data/security",
+      "pass": true
+    },
+    {
+      "check": "Existing Ofissio reference history changes rejected by release validator",
+      "pass": true
+    },
+    {
+      "check": "Exposed internal SECURITY DEFINER helper rejected",
+      "pass": true
+    },
+    {
+      "check": "Installed Ofissio source mismatch fails preflight",
+      "pass": true
+    },
+    {
+      "check": "Existing Ofissio API/Storage privilege weakening fails preflight without requiring empty business data",
+      "pass": true
+    },
+    {
+      "check": "Unknown workflow policy fails closed during idempotent replay",
+      "pass": true
+    },
+    {
+      "check": "Rollback twice removes only new workflow objects and restores baseline",
+      "pass": true
+    }
+  ]
+}

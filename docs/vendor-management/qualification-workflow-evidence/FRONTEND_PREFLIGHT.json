@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-11-12T06:11:49.899Z",
+  "commit": "156d67bb18f356e7633e3755f0b409dcf3a49ced",
+  "project_id": "prj_2MBxDEiNjz80jfB2L0dQ55hUbG0P",
+  "team_id": "team_gulGpJeEXpB77MplKv8w4Ilo",
+  "build_directory": "C:\\Users\\user\\AppData\\Local\\Temp\\harmas-qualification-release-156d67bb18f3",
+  "checks": {
+    "public_config_valid": true,
+    "qualification_submission": true,
+    "qualification_refresh": true,
+    "qualification_queue": true,
+    "qualification_cta": true,
+    "pic_defaults": true,
+    "satellite_map": true,
+    "ofissio_catalog": true,
+    "ofissio_reference": true,
+    "samples": true,
+    "decisions": true,
+    "activation": true,
+    "free_maps": true,
+    "no_private_artifacts": true
+  },
+  "scanned_files": 86,
+  "entry": "/assets/index-duyEy3Eq.js",
+  "selected": [
+    "/index.html",
+    "/assets/index-duyEy3Eq.js",
+    "/assets/index-Wp_2qkiG.css",
+    "/sw.js",
+    "/assets/leaflet-Dgihpmma.css",
+    "/assets/leaflet-src-BuWkp-qd.js",
+    "/assets/MasterVendorLocationsPanel-B_BDx-uz.js",
+    "/assets/vendor-sampling-DxYVYzsV.js",
+    "/assets/VendorApprovalsPage-Dax_5ajH.js",
+    "/assets/VendorDecisionPanel-DOIOi5Ag.js",
+    "/assets/VendorMapPage-eLx_LdJP.js",
+    "/assets/VendorSamplesPage-CSXSQElA.js",
+    "/assets/VendorSamplesPanel-fmFv6e8E.js",
+    "/assets/VendorSourcingPanel-D77Kwj4_.js"
+  ],
+  "excluded_worktree_files": [
+    "src/components/vendor/VendorMap.jsx",
+    "src/lib/vendor-map-loader.js"
+  ],
+  "cloud_environment_changed": false,
+  "production_database_write": false,
+  "git_push": false,
+  "deployed": false
+}

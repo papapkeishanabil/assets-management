@@ -1,5 +1,35 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Persiapan rilis kelayakan/PIC — 12 November: artifact siap; live backup menunggu password.**
+User meminta “lanjutkan”; scope saat ini persiapan/preflight/backup READ ONLY,
+bukan persetujuan migration produksi atau deployment baru. Kedua izin tetap
+terpisah. Tidak ada approval migration baru yang dibuat/dikonsumsi.
+Artifact dari commit teruji `156d67bb` (mencakup PIC `b022842f`) dibangun
+terisolasi, 14 aset terpilih, source/konfigurasi publik dipin dan pemindaian rahasia
+lulus. Alur baru, Ofissio, keputusan/aktivasi, peta gratis/satelit tetap ada.
+`VendorMap.jsx` dan `vendor-map-loader.js` yang belum di-commit tidak disertakan.
+Domain utama masih `64b9442f` / `dpl_HvtHKbewBYqJvZFyUxJCNwjfBbrU`;
+artifact baru turun dari source tersebut, belum upload/promosi.
+Helper baru `vendor-qualification-release-checks.mjs` memvalidasi 28 tabel,
+fungsi/ACL/RLS Fase 4/5 serta Ofissio yang sudah terpasang. **10/10 release gates**
+pada fresh restore offline PASS, termasuk stale baseline, SQL transaksi,
+hak helper internal, histori acuan Ofissio, policy asing dan rollback dua kali.
+Container rehearsal dihentikan. Restore baru memakai cron.database_name yang
+sesuai; tidak menyalin database template yang masih dipakai worker pg_cron.
+`start-vendor-qualification-backup.mjs` meminta PGPASSWORD tersembunyi dan
+menjalankan `backup-vendor-qualification-release.mjs`: produksi READ ONLY,
+full dump/restore/COPY checksums, rehearsal hanya di clone network none/no ports,
+backup Storage. Tidak memiliki jalur eksekusi migration produksi. Password dihapus
+setelah selesai. Cache original privat sebelumnya dipakai hanya bila metadata dan
+checksum cocok; original baru tetap perlu diunduh pengguna melalui Dashboard.
+Status baru di `.vercel/qualification-release-status.json`; jangan memakai helper
+atau approval Ofissio yang telah dikonsumsi. Backup baru di D:\Backups diperlukan
+sebelum meminta persetujuan migration `202611120001` secara konkret.
+[Artifact](qualification-workflow-evidence/FRONTEND_PREFLIGHT.json),
+[release gates](qualification-workflow-evidence/RELEASE_GATE_TESTS.json),
+[source pins/persiapan](qualification-workflow-evidence/RELEASE_PREPARATION.json).
+
+
 **Kelayakan otomatis & Ajukan Persetujuan — selesai lokal 12 November; BELUM produksi.**
 User meminta menghilangkan risiko staf lupa mengganti status. Dropdown kelayakan
 di detail/form dihapus; filter daftar tetap ada. Prospek → Evaluasi mengikuti data
