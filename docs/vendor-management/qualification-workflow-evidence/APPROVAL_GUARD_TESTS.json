@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-11-12T07:53:38.550Z",
+  "production_accessed": false,
+  "credentials_used": false,
+  "approval_created": false,
+  "results": [
+    {
+      "script": "scripts/apply-approved-vendor-qualification.mjs",
+      "missing_approval_rejected_before_credentials_or_connection": true,
+      "status_untouched": true
+    },
+    {
+      "script": "scripts/start-vendor-qualification-migration.mjs",
+      "missing_approval_rejected_before_credentials_or_connection": true,
+      "status_untouched": true
+    }
+  ]
+}

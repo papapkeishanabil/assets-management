@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-11-12T06:16:35.475Z",
-  "status": "ARTIFACT_READY_READONLY_BACKUP_PASSWORD_REQUIRED",
+  "checked_at": "2026-11-12T07:54:29.042Z",
+  "status": "BACKUP_VERIFIED_AWAITING_EXPLICIT_MIGRATION_APPROVAL",
   "feature_commit": "156d67bb18f356e7633e3755f0b409dcf3a49ced",
   "current_main_commit": "64b9442f72673189c5d05c423714661572f14a99",
   "current_main_deployment": "dpl_HvtHKbewBYqJvZFyUxJCNwjfBbrU",
@@ -32,7 +32,7 @@
   "baseline_tables": 28,
   "source_sha256": {
     "scripts/vendor-qualification-release-checks.mjs": "5362f8233109a45ddfa32094f30fe646bd6f521601c4affb2f3ac0a6df90d7ba",
-    "scripts/backup-vendor-qualification-release.mjs": "87d9ebc6f0d2251183bf6a3e74a04439e50d04828bf084ce0013c4377c9aabfe",
+    "scripts/backup-vendor-qualification-release.mjs": "e60d01e939bab20cc390de72e2e0106990cd33658bfa1aadd68d78c873cb8928",
     "scripts/start-vendor-qualification-backup.mjs": "ba74ece03610734acdb7fc86dda9463b2de268ecd549394e87e56e3ab4848814",
     "scripts/prepare-vendor-qualification-frontend.mjs": "44f34fb1904e08e37c1709765198f9ca2970cc8fc107924614b4ee0e0b90ec9a",
     "scripts/test-vendor-qualification-release.mjs": "d863f93d5658e35c5f5f13b1ec8783207b3f7dacbddd3cfc32ced84cd17b2c49",
@@ -48,7 +48,11 @@
     "supabase/rollbacks/202611120001_vendor_qualification_workflow_rollback.sql": "3c04f61b0dbe1d0ec06437ebf33c1e9a599eb62685e85cb036bd30288d8a0f68",
     "docs/vendor-management/phase45-release-evidence/SQL_REVIEW.json": "8ed3418ff2e777b079a4e2d666482fe1d7e6b8bbd33907f385dab4a611d96575",
     "docs/vendor-management/ofissio-catalog-evidence/BUILD_AND_REVIEW.json": "5bc826fbebfda6ad93472d104c8741c7bb4ee8bb4ea22c2d877d2e4036c74f91",
-    "docs/vendor-management/qualification-workflow-evidence/BUILD_REVIEW.json": "d5b0bb1a520598d4d42f832fe20201c00c076b89a647df1aa179561491612909"
+    "docs/vendor-management/qualification-workflow-evidence/BUILD_REVIEW.json": "d5b0bb1a520598d4d42f832fe20201c00c076b89a647df1aa179561491612909",
+    "scripts/finish-vendor-qualification-storage-backup.mjs": "18c17bf04a7f19589f3b14d2d4fd3fee2eedb42f3030ea32a99cec6a50f8e5a9",
+    "scripts/apply-approved-vendor-qualification.mjs": "35fb6f22b13cc4baf4f94c330d1b400ca3d7f6d2b3e659f7bc6fc683e3f2e671",
+    "scripts/start-vendor-qualification-migration.mjs": "d1acd509ef0012adf4096bafc56af86f5b322287d286722815d653a22f7be2ec",
+    "scripts/test-vendor-qualification-approval-guard.mjs": "927887ba6aa1f07c0f61cf5145a82d1b64e6cd8244791f5e7685f2992c9e761a"
   },
   "private_storage_cache_reuse": "Previously verified original only when project/id/path/size/MIME/ETag and disk checksums match",
   "production_migration_approved": false,
@@ -59,5 +63,24 @@
   "uploaded": false,
   "promoted": false,
   "git_push": false,
-  "production_backup_verified": false
+  "production_backup_verified": true,
+  "source_pin_revisions": [
+    {
+      "file": "scripts/backup-vendor-qualification-release.mjs",
+      "sha256": "87d9ebc6f0d2251183bf6a3e74a04439e50d04828bf084ce0013c4377c9aabfe",
+      "reason": "Normalize public report directory only; production READ ONLY SQL and migration unchanged"
+    }
+  ],
+  "backup_directory": "D:\\Backups\\harmas-pre-qualification-20261112-074846-02e06200",
+  "database_dump_sha256": "195c8fb1f118aa5c668cecde9027f362a97af58cd27d7136c938b2e31183d946",
+  "backup_tables": 149,
+  "backup_rows": 1858,
+  "backup_storage_blobs": 97,
+  "backup_private_objects": 2,
+  "production_preflight_passed": true,
+  "existing_data_security_unchanged": true,
+  "password_session_finished": true,
+  "storage_original_recovery": "Known public KS-003 original matched native MD5/size and SHA-256; existing private photo reused from verified cache",
+  "approval_guard_tests": 2,
+  "final_live_recheck_required": true
 }

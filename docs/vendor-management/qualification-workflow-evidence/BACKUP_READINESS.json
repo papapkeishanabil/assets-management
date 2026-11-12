@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-11-12T07:52:05.429Z",
+  "target": "https://uwlxkwyauxwewoexfgwi.supabase.co",
+  "backup_directory": "D:\\Backups\\harmas-pre-qualification-20261112-074846-02e06200",
+  "database_dump_sha256": "195c8fb1f118aa5c668cecde9027f362a97af58cd27d7136c938b2e31183d946",
+  "logical_restore_tables": 149,
+  "logical_restore_rows": 1858,
+  "baseline_tables_verified": 28,
+  "existing_data_and_security_unchanged": true,
+  "migrations_rehearsed_offline": true,
+  "production_migration_executed": false,
+  "production_write_requests": 0,
+  "storage_blob_backup_verified": true,
+  "storage_blobs": 97,
+  "private_storage_objects": 2,
+  "missing_private_objects": 0,
+  "supabase_platform_restore_complete": false,
+  "migration_approved": false,
+  "final_live_recheck_required": true
+}

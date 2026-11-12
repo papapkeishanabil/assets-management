@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-11-12T07:51:57.869Z",
+  "method": "Existing public Ofissio original matched exactly to private Storage inventory by native MD5/size and recorded public SHA-256",
+  "bytes": 86460,
+  "sha256": "ddfda2ab394cd7a0be27d17f6e576e82602ec449b71c66b41450e2f637bfa734",
+  "private_bucket_remains_private": true,
+  "public_source": "https://woo.ofissio.com/wp-content/uploads/2026/09/ks-003.webp",
+  "credentials_used": false,
+  "production_write_requests": 0
+}
