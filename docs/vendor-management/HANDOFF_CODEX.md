@@ -1,30 +1,32 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
-**Ofissio: migration produksi COMMITTED dan terverifikasi; backend menunggu Dashboard.**
-Migration `202611110003` yang telah disetujui berjalan pada 2026-11-11T08:27:42.560Z.
-Persetujuan sudah dikonsumsi. **Jangan menjalankan ulang executor migration.**
-Backup terbaru `D:\Backups\harmas-pre-ofissio-20261111-082620-05d1c5e6`: **148 tabel/1.857 baris**,
-restore aplikasi dan rehearsal migration/rollback lulus, **96/96 file Storage** lengkap.
-Original privat 143.698 byte dari ZIP pengguna cocok native ETag MD5 dan SHA-256;
-dipakai ulang untuk refresh hanya setelah metadata identitas cocok.
-27 tabel baseline, data existing, fungsi/ACL/RLS/policy/view/trigger sebelumnya utuh.
-Enam post-check PASS: bucket privat, reference kosong, RPC service-only, trigger aktif,
-policy lengkap, dan reference SELECT-only. Tidak membuat akun/data uji bisnis,
-tidak mengaktifkan kandidat, tidak push Git, dan tidak mempromosikan frontend.
-Frontend utama terbaru `7d24e295`, deployment
-`dpl_GTXij7gDgjy5ivswdJ9Z5F7ZBDtJ`, sudah membawa source Ofissio teruji dan peta terbaru.
-11 file publik, konfigurasi Auth dan 8 guard login anonim PASS; error browser 0,
+**Pembaruan 12 November 2026: database, backend dan frontend tersedia; UAT login menunggu.**
+Pengguna telah deploy fungsi `vendor-ofissio-catalog` melalui Dashboard Supabase HARMAS.
+Probe 2026-11-12T02:15:06.873Z: OPTIONS **200**, header release **ofissio-e1285125**,
+POST pencarian tanpa login **401**. CORS dari domain HARMAS lulus untuk header SDK.
+Release header mendeteksi versi handler yang diharapkan; source remote tidak
+diunduh, sehingga tidak diklaim cocok hash byte-per-byte bundle lokal.
+API publik Ofissio mengembalikan **Kemeja Safety KS-003**; foto WebP **86.460 byte**,
+signature dan SHA-256 valid. Tidak memakai kredensial atau menulis data bisnis.
+Frontend utama terbaru `64b9442f`, deployment
+`dpl_HvtHKbewBYqJvZFyUxJCNwjfBbrU`, menyertakan source Ofissio teruji dan peta terbaru.
+11 file publik, konfigurasi Auth, dan 8 guard login anonim PASS; browser error 0,
 request tulis 0. Artifact lokal berbeda; tidak diklaim cocok hash build lokal.
-Backend `vendor-ofissio-catalog` masih 404 pada probe 2026-11-11T08:24:12.376Z.
-Pengguna diminta deploy bundle teruji `.vercel/ofissio-function-bundle.ts`
-melalui Dashboard Supabase HARMAS, nama fungsi persis dan Verify JWT ON.
-Sesi ini tidak memiliki token deployment Supabase; jangan ambil key legacy.
-Verifikasi header release dan penolakan anonim setelah pengguna selesai deploy;
-UAT login Super Admin/Sourcing serta pembuatan sampel tetap menunggu pengguna.
-Jangan promosikan staging lama atau menimpa peta terbaru.
-[Bukti migration](ofissio-catalog-evidence/PRODUCTION_MIGRATION_CHECKS.json),
+Migration `202611110003` sudah COMMITTED/terverifikasi pada 11 November;
+persetujuan sudah dikonsumsi. **Jangan menjalankan ulang executor migration.**
+Backup `D:\Backups\harmas-pre-ofissio-20261111-082620-05d1c5e6`: 148 tabel/1.857 baris, 96/96 file Storage;
+27 tabel baseline, data existing dan guard/RLS/policy utuh; enam post-check PASS.
+Belum dilakukan uji pencarian fungsi memakai akun login atau penyimpanan sampel
+bisnis di produksi. Pengguna dapat membuka Calon Vendor → Detail → Sampel & QC →
+Tambah Sampel → Sumber produk acuan → Katalog Ofissio (termasuk Sasienala),
+lalu mencari KS-003. Verifikasi pilihan/foto tanpa menyimpan data uji fiktif.
+Uji sampel nyata oleh Super Admin/Sourcing mencakup simpan, buka kembali acuan/foto,
+dan tampilan QC; laporan ini tidak mengklaim UAT tersebut sudah lulus.
+Tidak ada push Git, promosi frontend, pembuatan akun atau aktivasi kandidat oleh probe.
+[Backend](ofissio-catalog-evidence/EDGE_DEPLOYMENT_PROBE.json),
+[katalog dan CORS](ofissio-catalog-evidence/CATALOG_RELEASE_READONLY_CHECKS.json),
 [frontend](ofissio-catalog-evidence/CURRENT_MAIN_FRONTEND_CHECKS.json),
-[impor Storage](ofissio-catalog-evidence/PRIVATE_STORAGE_IMPORT_CHECKS.json).
+[migration](ofissio-catalog-evidence/PRODUCTION_MIGRATION_CHECKS.json).
 
 **Riwayat frontend sebelum verifikasi terbaru:**
 

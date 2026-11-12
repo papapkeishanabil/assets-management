@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-11-11T08:29:42.394Z",
-  "status": "MIGRATION_VERIFIED_FRONTEND_PRESENT_EDGE_DEPLOYMENT_PENDING",
+  "checked_at": "2026-11-12T02:17:25.955Z",
+  "status": "DEPLOYED_READONLY_VERIFIED_AUTHENTICATED_UAT_PENDING",
   "feature_commit": "e12851253da2240bae269d56d461f0a72897d0ec",
-  "current_frontend_commit": "7d24e29578e22cb8d59ad8e54656b26b27ddf979",
-  "current_frontend_deployment_id": "dpl_GTXij7gDgjy5ivswdJ9Z5F7ZBDtJ",
+  "current_frontend_commit": "64b9442f72673189c5d05c423714661572f14a99",
+  "current_frontend_deployment_id": "dpl_HvtHKbewBYqJvZFyUxJCNwjfBbrU",
   "current_public_config_valid": true,
   "current_anonymous_routes": 8,
   "current_public_files_checked": 11,
@@ -20,8 +20,8 @@
   "release_gate_checks": 8,
   "migration_approved": true,
   "migration_executed": true,
-  "edge_deployment_detected": false,
-  "edge_options_status": 404,
+  "edge_deployment_detected": true,
+  "edge_options_status": 200,
   "final_live_recheck_required": false,
   "execution_refuses_without_approval": true,
   "helper_source_sha256": {
@@ -52,5 +52,16 @@
     "policies_complete": true,
     "reference_select_only": true
   },
-  "authenticated_business_uat": false
+  "authenticated_business_uat": false,
+  "edge_release_header": "ofissio-e1285125",
+  "edge_anonymous_status": 401,
+  "edge_anonymous_rejected": true,
+  "edge_verified_at": "2026-11-12T02:15:06.873Z",
+  "catalog_status": 200,
+  "catalog_product_verified": "KS-003",
+  "catalog_image_status": 200,
+  "cors_from_harmas_origin": true,
+  "current_frontend_verified_at": "2026-11-12T02:16:27.732Z",
+  "authenticated_function_search_verified": false,
+  "authenticated_sample_creation_verified": false
 }

@@ -7,5 +7,8 @@
   "handler_sha256": "5bf6dfe4923dc8e20e0e496d02d57f5a85b92a983d2c560439f681735400db88",
   "generated_adapter_local_check": true,
   "credentials_included": false,
-  "deployed": false
+  "deployed": true,
+  "deployment_detected_by_release_header": true,
+  "deployment_verified_at": "2026-11-12T02:15:06.873Z",
+  "deployed_source_byte_for_byte_verified": false
 }

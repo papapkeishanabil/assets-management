@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-11-12T02:15:57.992Z",
+  "catalog_endpoint": "https://ofissio.com/api/catalog/search?q=KS-003",
+  "catalog_status": 200,
+  "product": {
+    "id": "wc-462",
+    "sku": "KS-003",
+    "name": "Kemeja Safety KS-003"
+  },
+  "image_status": 200,
+  "image_bytes": 86460,
+  "image_sha256": "ddfda2ab394cd7a0be27d17f6e576e82602ec449b71c66b41450e2f637bfa734",
+  "image_webp_signature_valid": true,
+  "cors_from_harmas_origin": true,
+  "release_header": "ofissio-e1285125",
+  "credentials_used": false,
+  "production_business_write_requests": 0,
+  "authenticated_function_search_verified": false,
+  "authenticated_sample_creation_verified": false
+}
