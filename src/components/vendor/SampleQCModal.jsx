@@ -2,9 +2,10 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { QC_DECISIONS, saveSampleQC, uploadSampleEvidence } from '../../lib/vendor-sampling';
 import { fromJakartaInput, toJakartaInput } from '../../lib/vendor-followup-helpers';
 import SampleProductReference from './SampleProductReference';
+import { sampleQCRubric } from '../../lib/vendor-qc-rubric';
 export default function SampleQCModal({ sample, editing, options, onClose, onSaved }) {
   const dialog = useRef(null), pending = useRef(false), prefix = useId();
-  const rubric = editing?.parameter_snapshot || options.parameters.filter((p) => p.is_active && (!p.category_id || p.category_id === sample.category_id)).map((p) => ({ id: p.id, name: p.parameter_name, weight: p.weight }));
+  const rubric = sampleQCRubric(sample, options, editing);
   const [form, setForm] = useState(() => ({ inspector_name: editing?.inspector_name || '', inspector_employee_id: editing?.inspector_employee_id || '', inspected_at: editing ? toJakartaInput(editing.inspected_at) : toJakartaInput(), pass_mark: editing?.pass_mark ?? '', decision: editing?.decision || '', findings: editing?.findings || '', required_fixes: editing?.required_fixes || '', revision_due: editing?.revision_due || '', notes: editing?.notes || '', reinspection_note: editing?.reinspection_note || '', edit_reason: '', parameter_scores: editing?.parameter_scores || {}, photos: editing?.photos || [], document_path: editing?.document_path || '' }));
   const [busy, setBusy] = useState(false), [error, setError] = useState('');
   useEffect(() => { const d = dialog.current; d.showModal(); return () => d.close(); }, []);
@@ -23,7 +24,7 @@ export default function SampleQCModal({ sample, editing, options, onClose, onSav
     e.preventDefault(); if (pending.current) return; setError('');
     if (form.decision === 'LULUS' && Number(average) < Number(form.pass_mark)) { setError('Nilai di bawah batas lulus tidak dapat dinyatakan Lulus'); return; }
     pending.current = true; setBusy(true);
-    try { await saveSampleQC(sample.id, { ...form, inspector_employee_id: form.inspector_employee_id || null, inspected_at: fromJakartaInput(form.inspected_at), parameter_scores: Object.fromEntries(Object.entries(form.parameter_scores).map(([id, score]) => [id, Number(score)])), pass_mark: Number(form.pass_mark), document_path: form.document_path || null }, editing); onSaved(); }
+    try { await saveSampleQC(sample.id, { ...form, expected_rubric: rubric, inspector_employee_id: form.inspector_employee_id || null, inspected_at: fromJakartaInput(form.inspected_at), parameter_scores: Object.fromEntries(Object.entries(form.parameter_scores).map(([id, score]) => [id, Number(score)])), pass_mark: Number(form.pass_mark), document_path: form.document_path || null }, editing); onSaved(); }
     catch (err) { setError(err.message); } finally { pending.current = false; setBusy(false); }
   };
   return <dialog ref={dialog} aria-labelledby={prefix + 'title'} onCancel={(e) => { e.preventDefault(); if (!busy) onClose(); }} className="m-auto w-[calc(100%-2rem)] max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl border border-white/10 bg-ink-900 text-white p-5 backdrop:bg-black/70"><form onSubmit={submit} className="space-y-4">
@@ -35,7 +36,9 @@ export default function SampleQCModal({ sample, editing, options, onClose, onSav
       {field('pass_mark', 'Batas nilai lulus (1–5) *', 'number', { required: true, min: 1, max: 5, step: 0.01 })}
     </div>
     <div className="card p-4 space-y-3"><h3 className="font-semibold text-sm">Rubrik penilaian · skor 1–5</h3><p className="text-xs text-ink-400">Batas lulus diisi sesuai ketentuan evaluasi. Server menghitung nilai dari skor dan bobot; koreksi memakai rubrik asli pemeriksaan.</p>
-      {rubric.map((p) => <div key={p.id} className="flex items-center justify-between gap-3"><label className="text-sm text-ink-200" htmlFor={prefix + p.id}>{p.name} <span className="text-xs text-ink-500">(bobot {p.weight})</span></label><input id={prefix + p.id} type="number" className="input w-24" required min={1} max={5} step={1} disabled={busy} value={form.parameter_scores[p.id] ?? ''} onChange={(e) => setForm((s) => ({ ...s, parameter_scores: { ...s.parameter_scores, [p.id]: e.target.value } }))} /></div>)}
+      {rubric.some(p => p.guidance) && <p className="text-sm text-ink-200">Bahan disediakan HARMAS. Nilai pengerjaan vendor sesuai brief dan toleransi HARMAS; jenis kain, warna awal dan gramasi merupakan spesifikasi bahan. Catat cacat bawaan kain secara terpisah pada Temuan / ketidaksesuaian.</p>}
+      {editing && <p className="text-xs text-ink-400">Koreksi ini memakai nama, bobot dan panduan yang tersimpan saat pemeriksaan, bukan rubrik terbaru.</p>}
+      {rubric.map((p) => <div key={p.id} className="flex items-start justify-between gap-3"><div><label className="text-sm text-ink-200" htmlFor={prefix + p.id}>{p.name} <span className="text-xs text-ink-500">(bobot {p.weight})</span></label>{p.guidance && <p id={prefix + p.id + '-help'} className="text-xs text-ink-400 mt-1">{p.guidance}</p>}</div><input id={prefix + p.id} aria-describedby={p.guidance ? prefix + p.id + '-help' : undefined} type="number" className="input w-24 shrink-0" required min={1} max={5} step={1} disabled={busy} value={form.parameter_scores[p.id] ?? ''} onChange={(e) => setForm((s) => ({ ...s, parameter_scores: { ...s.parameter_scores, [p.id]: e.target.value } }))} /></div>)}
       <p className="text-sm font-medium">Pratinjau nilai: {average ?? '—'} / 5</p>{!rubric.length && <p role="alert" className="text-danger-400 text-sm">Rubrik aktif belum tersedia. Hubungi administrator.</p>}
     </div>
     <div><label className="label" htmlFor={prefix + 'decision'}>Hasil pemeriksaan *</label><select id={prefix + 'decision'} name="decision" className="input" required value={form.decision} disabled={busy} onChange={change}><option value="">Pilih hasil…</option>{Object.entries(QC_DECISIONS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>

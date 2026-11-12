@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-11-12T09:37:41.573Z",
+  "target": "actual components, loopback synthetic APIs only",
+  "production_accessed": false,
+  "browser_errors": [],
+  "external_hosts_blocked": [
+    "fonts.googleapis.com"
+  ],
+  "results": [
+    {
+      "check": "Six sewing-specific labels and guidance replace generic material and grammage labels",
+      "pass": true
+    },
+    {
+      "check": "Actual QC form saves original parameter IDs and scores; contextual snapshot remains server-authoritative",
+      "pass": true
+    },
+    {
+      "check": "Below-threshold Lulus is blocked before API submission",
+      "pass": true
+    },
+    {
+      "check": "Vendor-supplied material and other vendor categories retain their general rubric",
+      "pass": true
+    },
+    {
+      "check": "Correcting historical QC keeps the original generic labels and saved scores",
+      "pass": true
+    },
+    {
+      "check": "Contextual QC correction keeps the stored names despite later master changes",
+      "pass": true
+    },
+    {
+      "check": "Saved sample detail displays the original contextual rubric and guidance",
+      "pass": true
+    },
+    {
+      "check": "Administrator can edit guidance without changing category source parameter IDs or weights",
+      "pass": true
+    },
+    {
+      "check": "QC form fits mobile viewport and desktop with readable contextual guidance",
+      "pass": true
+    },
+    {
+      "check": "Zero browser errors and zero production API connections",
+      "pass": true
+    }
+  ]
+}

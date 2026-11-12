@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-11-12T09:40:07.766Z",
+  "status": "LOCAL_VERIFIED_PRODUCTION_MIGRATION_AND_DEPLOYMENT_APPROVAL_REQUIRED",
+  "source_sha256": {
+    "src/lib/vendor-qc-rubric.js": "4ae79eaf373c891d0d028f98a06f9c97691811dcb76e17231d8870000e7fbf05",
+    "src/lib/vendor-sampling.js": "376fd0303982f6e2debc2c28e5ef0b03428d878a2d2119c35da298e4b63a3bd4",
+    "src/components/vendor/SampleQCModal.jsx": "2d1e66cdfe77b7188b26925702f873a35b6438af8a0c6688a118385ab1d4c5d4",
+    "src/components/vendor/SampleDetailModal.jsx": "3aa077767eac976b2b085e73d3139e30ee73c7f42fa6dd11edaea15693478524",
+    "src/components/vendor/QCParametersModal.jsx": "7fb212ebebdb7f650611f0ba3d6a830040d438ca3348c546811ef509367f70b8",
+    "supabase/migrations/202611120002_vendor_sewing_qc_rubric.sql": "45434d47361ecee6781ffd1717d0e0beec854758f0cde966429083b2c37d1a29",
+    "supabase/rollbacks/202611120002_vendor_sewing_qc_rubric_rollback.sql": "3712d85220dfb380d2ce45f6b3df52b84828d9ec0cc30081f4eb8657fe09189f",
+    "scripts/test-vendor-sewing-qc.mjs": "3ead3a235fda2cd637710d7351f4dcd956b289f6da74f7d55fbd93972ba789b3",
+    "scripts/test-vendor-sewing-qc-browser.mjs": "b7b8ee170b964cd9c5d0a39b369cdb14b4a8ad60391ffa0fc538956483011706",
+    "scripts/test-vendor-sewing-qc-clone.mjs": "88caaa766bb5565ae1359e99bfeba025a1b6785c04424b8027ae9e96ebfcf439",
+    "scripts/fixtures/vendor-sewing-qc-browser.html": "1fece17aab35923464f98b742e70629809d98450eccf82c197fe7149f134a5ef",
+    "scripts/fixtures/vendor-sewing-qc-browser.jsx": "5e4bd2a3286ec801d2a72434cfe913f11a43ff7c0b5cdca0fb45d9d806803ab1"
+  },
+  "database_checks": 34,
+  "browser_checks": 10,
+  "all_checks_pass": true,
+  "build": {
+    "command": "npm run build",
+    "exit_code": 0,
+    "pwa": true,
+    "warning": "Existing chunk over 500 kB",
+    "release_artifact": false,
+    "uncommitted_map_work_present": true
+  },
+  "existing_general_parameters_updated": false,
+  "existing_qc_backfilled": false,
+  "existing_function_change": "vendor_record_sample_qc: contextual new-round selection, expected_rubric payload validation and stale-rubric check only; original body verified before patch",
+  "existing_guards_and_acls_preserved": true,
+  "new_tables": [
+    "vendor_qc_parameter_guides"
+  ],
+  "new_functions": [
+    "vendor_qc_rubric_snapshot"
+  ],
+  "rollback_outside_automatic_migrations": true,
+  "production_accessed": false,
+  "production_write_requests": 0,
+  "git_push": false,
+  "deployed": false,
+  "migration_approved": false,
+  "deployment_approved": false,
+  "known_limitations": [
+    "Fresh live read-only preflight and backup required before production migration",
+    "New migration and frontend release need separate approval",
+    "Input of contextual QC from old UI is rejected during migration/deployment interval",
+    "Offline clone comes from previously restored backup, not current live state",
+    "Production authenticated business UAT pending"
+  ]
+}

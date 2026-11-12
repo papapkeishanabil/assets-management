@@ -1,0 +1,145 @@
+{
+  "checked_at": "2026-11-12T09:38:51.558Z",
+  "target": "supabase_db_harmas-vendor-test",
+  "transaction_rolled_back": true,
+  "baseline_tables_restored": 17,
+  "production_accessed": false,
+  "results": [
+    {
+      "check": "Idempotent migration creates exactly six guides",
+      "pass": true
+    },
+    {
+      "check": "Old QC and general rubric data unchanged",
+      "pass": true
+    },
+    {
+      "check": "Only rubric selection and stale-rubric check change; function owners ACL and guards intact",
+      "pass": true
+    },
+    {
+      "check": "All existing RLS policies unchanged",
+      "pass": true
+    },
+    {
+      "check": "Empty rollback twice and migration reapply succeed",
+      "pass": true
+    },
+    {
+      "check": "Unknown recording function rejected before DDL",
+      "pass": true
+    },
+    {
+      "check": "sourcing reads guides through nonrecursive RLS",
+      "pass": true
+    },
+    {
+      "check": "hrd reads guides through nonrecursive RLS",
+      "pass": true
+    },
+    {
+      "check": "super_admin reads guides through nonrecursive RLS",
+      "pass": true
+    },
+    {
+      "check": "direksi reads guides through nonrecursive RLS",
+      "pass": true
+    },
+    {
+      "check": "finance cannot read guides",
+      "pass": true
+    },
+    {
+      "check": "pelaksana cannot read guides",
+      "pass": true
+    },
+    {
+      "check": "inactive cannot read guides",
+      "pass": true
+    },
+    {
+      "check": "Direct helper delete and truncate privileges denied",
+      "pass": true
+    },
+    {
+      "check": "Sourcing cannot edit guides",
+      "pass": true
+    },
+    {
+      "check": "Rollback refuses administrator customization",
+      "pass": true
+    },
+    {
+      "check": "New Jahit HARMAS round snapshots six contextual names and guidance",
+      "pass": true
+    },
+    {
+      "check": "Sewing evaluates handling HARMAS material and garment measurements",
+      "pass": true
+    },
+    {
+      "check": "Authoritative server score remains correctly weighted",
+      "pass": true
+    },
+    {
+      "check": "vendor-material retains general rubric",
+      "pass": true
+    },
+    {
+      "check": "mixed-material retains general rubric",
+      "pass": true
+    },
+    {
+      "check": "other-category retains general rubric",
+      "pass": true
+    },
+    {
+      "check": "Old-round correction preserves original generic rubric",
+      "pass": true
+    },
+    {
+      "check": "New-round correction retains original contextual names after master edit",
+      "pass": true
+    },
+    {
+      "check": "Both corrections retain mandatory audit revisions",
+      "pass": true
+    },
+    {
+      "check": "Old frontend and stale rubric snapshot cannot submit contextual QC",
+      "pass": true
+    },
+    {
+      "check": "Forged snapshot actor incomplete scores and under-threshold pass rejected",
+      "pass": true
+    },
+    {
+      "check": "QC never approves activates or links a vendor",
+      "pass": true
+    },
+    {
+      "check": "Rollback refuses rubric already used in QC",
+      "pass": true
+    },
+    {
+      "check": "direksi cannot record QC",
+      "pass": true
+    },
+    {
+      "check": "finance cannot record QC",
+      "pass": true
+    },
+    {
+      "check": "pelaksana cannot record QC",
+      "pass": true
+    },
+    {
+      "check": "inactive cannot record QC",
+      "pass": true
+    },
+    {
+      "check": "Anonymous access denied",
+      "pass": true
+    }
+  ]
+}

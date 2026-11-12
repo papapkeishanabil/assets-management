@@ -1,6 +1,7 @@
 # Prosedur penilaian kelayakan calon vendor
 
-**Penyempurnaan 12 November 2026: alur otomatis selesai lokal, belum migration/deploy produksi.**
+**Penyempurnaan 12 November 2026: alur kelayakan otomatis sudah aktif di produksi.**
+[Bukti rilis](QUALIFICATION_FRONTEND_RELEASE_20261112.md).
 Dropdown “Ubah Kelayakan” di detail dan form profil diganti status baca-saja dan
 tindakan berikutnya. Filter kelayakan pada daftar tetap tersedia.
 
@@ -56,7 +57,17 @@ dan aktivasi operasional adalah tindakan terpisah.
 | 5. Putuskan kelayakan | Direksi/Super Admin | Tinjau hasil profil, lokasi, sampel/QC dan pertimbangan komersial; keputusan Disetujui/Cadangan/Ditolak/Dibekukan disertai alasan | Tersedia di Persetujuan Vendor |
 | 6. Aktifkan untuk operasional | Approver melalui tindakan aktivasi | Persetujuan sah, lokasi utama/GPS/foto dan syarat QC atau pengecualian beralasan; cek duplikasi master dan relasi aset | Tersedia di Persetujuan Vendor |
 
-Rubrik QC Fase 4 mencakup kesesuaian spesifikasi, ukuran/gramasi, hasil
+**Penyesuaian rubrik Jahit — selesai lokal 12 November, belum dirilis.** Setelah
+migration/deployment rubrik disetujui, kategori **Jahit** dengan sumber bahan
+**HARMAS** memakai Kesesuaian Model & Detail, Ketepatan Ukuran, Kualitas Jahitan,
+Penanganan Bahan HARMAS, Finishing, serta Ketepatan Pola & Potongan.
+Jenis kain, warna awal dan gramasi adalah spesifikasi bahan HARMAS. Nilai vendor
+atas pengerjaan serta penanganan bahan; catat cacat bawaan kain secara terpisah
+di temuan. Ukuran mengikuti tabel/toleransi pada brief, bukan angka toleransi
+yang ditentukan sepihak aplikasi. Nama serta petunjuk tersimpan per pemeriksaan;
+koreksi lama tetap memakai rubrik asli. [Laporan](SEWING_QC_RUBRIC_IMPLEMENTATION_20261112.md).
+
+Rubrik umum QC Fase 4 mencakup kesesuaian spesifikasi, ukuran/gramasi, hasil
 pengerjaan, bahan/warna, finishing, dan fungsi/ketahanan, dengan skor 1–5. Parameter
 yang relevan, bobot dan batas lulus harus disepakati manajemen sesuai kategori;
 aplikasi menghitung nilai berbobot dari rubrik dan memvalidasi batas

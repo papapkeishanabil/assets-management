@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { saveQCParameter } from '../../lib/vendor-sampling';
+import { saveQCParameter, saveQCParameterGuide } from '../../lib/vendor-sampling';
 export default function QCParametersModal({ options, onClose, onSaved }) {
   const ref = useRef(null), pending = useRef(false), prefix = useId();
   const empty = { parameter_name: '', category_id: '', weight: 1, display_order: 0, is_active: true };
@@ -16,5 +16,37 @@ export default function QCParametersModal({ options, onClose, onSaved }) {
       <div><label className="label" htmlFor={prefix + 'weight'}>Bobot *</label><input id={prefix + 'weight'} className="input" type="number" min={0.01} max={100} step={0.01} required disabled={busy} value={form.weight} onChange={(e) => setForm((s) => ({ ...s, weight: e.target.value }))} /></div>
       <div><label className="label" htmlFor={prefix + 'order'}>Urutan tampilan</label><input id={prefix + 'order'} className="input" type="number" step={1} disabled={busy} value={form.display_order} onChange={(e) => setForm((s) => ({ ...s, display_order: e.target.value }))} /></div>
     </div><label className="text-sm flex gap-2"><input type="checkbox" checked={form.is_active} disabled={busy} onChange={(e) => setForm((s) => ({ ...s, is_active: e.target.checked }))} />Parameter aktif</label>{error && <p role="alert" className="text-sm text-danger-400">{error}</p>}<div className="flex flex-wrap justify-end gap-2"><button type="button" className="btn-secondary" disabled={busy} onClick={() => { setEditing(null); setForm(empty); }}>Parameter baru</button><button className="btn-primary" disabled={busy}>Simpan Rubrik</button></div></form>
+    {(options.parameterGuides || []).length > 0 && <QCGuideEditor options={options} onSaved={onSaved} />}
   </dialog>;
+}
+
+function QCGuideEditor({ options, onSaved }) {
+  const prefix = useId(), pending = useRef(false);
+  const [form, setForm] = useState(null), [busy, setBusy] = useState(false), [error, setError] = useState('');
+  async function submit(event) {
+    event.preventDefault(); if (pending.current) return;
+    pending.current = true; setBusy(true); setError('');
+    try { await saveQCParameterGuide(form); setForm(null); onSaved(); }
+    catch (err) { setError(err.message); }
+    finally { pending.current = false; setBusy(false); }
+  }
+  return <section className="mt-6 pt-4 border-t border-white/10 space-y-3">
+    <h3 className="font-semibold">Panduan sesuai kategori dan sumber bahan</h3>
+    <p className="text-xs text-ink-400">Nama dan panduan ini menggantikan label umum hanya pada kategori serta sumber bahan yang sesuai. Bobot dan status aktif parameter tetap mengikuti master rubrik di atas. Hasil QC lama tidak berubah.</p>
+    {options.parameterGuides.map(g => <article key={g.id} className="rounded-lg bg-white/5 p-3 space-y-1">
+      <p className="text-sm">{g.parameter_name} {!g.is_active && <span className="badge-gray">Nonaktif</span>}</p>
+      <p className="text-xs text-ink-400">{options.categories.find(c => c.id === g.category_id)?.name || 'Kategori tersimpan'} · bahan {g.material_source} · parameter dasar: {options.parameters.find(p => p.id === g.parameter_id)?.parameter_name}</p>
+      <p className="text-xs text-ink-400">{g.guidance}</p>
+      <button type="button" className="btn-secondary text-xs" disabled={busy} onClick={() => { setError(''); setForm({ ...g }); }}>Edit panduan {g.parameter_name}</button>
+    </article>)}
+    {form && <form onSubmit={submit} className="card p-4 space-y-3">
+      <h4 className="font-medium">Edit panduan kategori</h4>
+      <div><label className="label" htmlFor={prefix + 'name'}>Nama parameter kontekstual *</label><input id={prefix + 'name'} className="input" required minLength={2} maxLength={150} disabled={busy} value={form.parameter_name} onChange={e => setForm(s => ({ ...s, parameter_name: e.target.value }))} /></div>
+      <div><label className="label" htmlFor={prefix + 'guide'}>Petunjuk pemeriksaan *</label><textarea id={prefix + 'guide'} className="input" rows={4} required minLength={5} maxLength={2000} disabled={busy} value={form.guidance} onChange={e => setForm(s => ({ ...s, guidance: e.target.value }))} /></div>
+      <label className="text-sm flex gap-2"><input type="checkbox" disabled={busy} checked={form.is_active} onChange={e => setForm(s => ({ ...s, is_active: e.target.checked }))} />Gunakan panduan ini</label>
+      <p className="text-xs text-ink-400">Jika panduan dinonaktifkan, pemeriksaan baru kembali memakai label parameter dasar.</p>
+      {error && <p role="alert" className="text-sm text-danger-400">{error}</p>}
+      <div className="flex justify-end gap-2"><button type="button" className="btn-secondary" disabled={busy} onClick={() => setForm(null)}>Batal edit panduan</button><button className="btn-primary" disabled={busy}>Simpan Panduan</button></div>
+    </form>}
+  </section>;
 }

@@ -1,5 +1,27 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Rubrik QC Jahit, bahan HARMAS — selesai lokal 12 November; BELUM migration/deploy.**
+User menegaskan bahan disediakan HARMAS, lalu meminta “perbaiki”. Enam parameter
+kontekstual: Kesesuaian Model & Detail, Ketepatan Ukuran, Kualitas Jahitan,
+Penanganan Bahan HARMAS, Finishing, Ketepatan Pola & Potongan. Petunjuk per parameter
+menjelaskan cacat bawaan kain bukan kesalahan vendor jahit. Kategori lain serta
+bahan VENDOR/GABUNGAN tetap memakai rubrik umum. Skor, bobot dan ambang lama tetap.
+SQL baru `202611120002_vendor_sewing_qc_rubric.sql` menambah tabel panduan dan helper,
+tanpa mengubah master parameter/data QC existing. Satu RPC existing hanya diubah
+pada pemilihan snapshot dan penolakan rubrik basi; seluruh guard/ACL/pemilik tetap.
+Nama/petunjuk tersimpan pada snapshot tiap putaran; koreksi memakai snapshot lama.
+Admin HRD/SA dapat menyesuaikan panduan; Sourcing hanya menggunakannya untuk QC.
+**34/34 DB + 10/10 browser PASS**, build/PWA PASS. Clone offline 108 tabel,
+migration/rollback dua kali, seluruh rehearsal ROLLBACK; tidak mengakses produksi.
+Harness awal sempat melakukan setup lokal di luar transaksi akibat COMMIT sebaris
+di SQL lama; fixture lokal sudah dibersihkan dan harness diperbaiki. Uji final
+mengembalikan 17 checksum tabel dan tidak meninggalkan tabel/akun fixture.
+Migration dan deployment baru memerlukan izin terpisah; izin rilis kelayakan
+sebelumnya tidak berlaku untuk rilis rubrik ini. Migration harus sebelum frontend:
+UI lama ditolak untuk QC kontekstual sampai memuat versi baru. Jangan deploy build
+working tree yang turut memuat perubahan peta lain; siapkan artifact commit terisolasi.
+[Laporan, file, risiko dan rencana rilis](SEWING_QC_RUBRIC_IMPLEMENTATION_20261112.md).
+
 **Kelayakan otomatis + PIC LIVE — 12 November 2026; UAT operasional pengguna berikutnya.**
 Pengguna menyetujui “Setuju deploy frontend kelayakan + PIC”. Artifact terisolasi
 commit `156d67bb18f356e7633e3755f0b409dcf3a49ced` diunggah sebagai production

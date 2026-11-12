@@ -35,12 +35,13 @@ export async function fetchSamplingOptions(canQC) {
     fetchVendorPicUsers(),
     all('vendor_categories', 'id,name')
   ]);
-  let parameters = [], employees = [];
+  let parameters = [], parameterGuides = [], employees = [];
   if (canQC) {
     parameters = await all('vendor_qc_parameters', '*');
+    try { parameterGuides = await all('vendor_qc_parameter_guides', '*'); } catch (error) { if (!missingSamplingBackend(error)) throw error; }
     try { employees = await all('employees', 'id,full_name', (q) => q.eq('is_active', true)); } catch { /* A free-text inspector name remains available. */ }
   }
-  return { candidates, users, categories, parameters, employees };
+  return { candidates, users, categories, parameters, parameterGuides, employees };
 }
 export async function saveSample(form, editing = null) {
   const payload = Object.fromEntries(['candidate_id', 'sample_type', 'product_code', 'brief', 'material_source', 'unit', 'notes', 'revision_note'].map((k) => [k, form[k]?.trim() || (['notes', 'revision_note', 'product_code'].includes(k) ? null : '')]));
@@ -68,6 +69,10 @@ export async function fetchSamplingDashboard(category = '', pic = '') {
 export async function saveQCParameter(form, id) {
   const payload = { parameter_name: form.parameter_name.trim(), category_id: form.category_id || null, weight: Number(form.weight), display_order: Number(form.display_order), is_active: form.is_active };
   const r = id ? await supabase.from('vendor_qc_parameters').update(payload).eq('id', id) : await supabase.from('vendor_qc_parameters').insert(payload);
+  if (r.error) throw r.error;
+}
+export async function saveQCParameterGuide(form) {
+  const r = await supabase.from('vendor_qc_parameter_guides').update({ parameter_name: form.parameter_name.trim(), guidance: form.guidance.trim(), is_active: form.is_active }).eq('id', form.id);
   if (r.error) throw r.error;
 }
 export async function uploadSampleEvidence(sample, file) {

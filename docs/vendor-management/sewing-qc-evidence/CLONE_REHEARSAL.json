@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-11-12T09:37:53.801Z",
+  "target": "harmas-ofissio-restore-20261111-05d1c5e6",
+  "network": "none",
+  "published_ports": 0,
+  "executor": "supabase_admin",
+  "baseline_tables_checked": 108,
+  "migration_twice": true,
+  "rollback_twice": true,
+  "all_existing_rows_unchanged": true,
+  "existing_function_owners_acls_configs_policies_triggers_preserved": true,
+  "whole_rehearsal_rolled_back": true,
+  "production_accessed": false,
+  "migration_sha256": "45434d47361ecee6781ffd1717d0e0beec854758f0cde966429083b2c37d1a29",
+  "rollback_sha256": "3712d85220dfb380d2ce45f6b3df52b84828d9ec0cc30081f4eb8657fe09189f",
+  "baseline_sha256": "824c62b4c8845f42445da20dc0760b58460e9e6a8a91b26726962e6f700b6569",
+  "only_reviewed_rubric_selection_and_stale_check_changed": true
+}
