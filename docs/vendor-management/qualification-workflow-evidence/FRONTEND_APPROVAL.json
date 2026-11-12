@@ -1,0 +1,11 @@
+{
+  "approved_at": "2026-11-12T08:54:04.514Z",
+  "quote": "Setuju deploy frontend kelayakan + PIC",
+  "commit": "156d67bb18f356e7633e3755f0b409dcf3a49ced",
+  "project_id": "prj_2MBxDEiNjz80jfB2L0dQ55hUbG0P",
+  "team_id": "team_gulGpJeEXpB77MplKv8w4Ilo",
+  "production_domain": "harmas-asset-management.vercel.app",
+  "artifact_sha256": "5d4646a2909a355102d6648fdf3e0b89476140411e1795751d212a38dca4522a",
+  "git_push_authorized": false,
+  "migration_rerun_authorized": false
+}

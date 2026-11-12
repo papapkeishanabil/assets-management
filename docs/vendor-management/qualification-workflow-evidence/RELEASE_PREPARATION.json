@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-11-12T08:51:07.075Z",
-  "status": "MIGRATION_COMMITTED_VERIFIED_FRONTEND_APPROVAL_REQUIRED",
+  "checked_at": "2026-11-12T08:57:28.027Z",
+  "status": "MIGRATION_AND_FRONTEND_LIVE_AUTHENTICATED_UAT_PENDING",
   "feature_commit": "156d67bb18f356e7633e3755f0b409dcf3a49ced",
-  "current_main_commit": "64b9442f72673189c5d05c423714661572f14a99",
-  "current_main_deployment": "dpl_HvtHKbewBYqJvZFyUxJCNwjfBbrU",
+  "current_main_commit": "156d67bb18f356e7633e3755f0b409dcf3a49ced",
+  "current_main_deployment": "dpl_ECvEzYZK4Bf59fPqi6WuQbMANRpy",
   "current_main_preserved_by_ancestry": true,
   "build_directory": "C:\\Users\\user\\AppData\\Local\\Temp\\harmas-qualification-release-156d67bb18f3",
   "artifact_checks": {
@@ -56,12 +56,12 @@
   },
   "private_storage_cache_reuse": "Previously verified original only when project/id/path/size/MIME/ETag and disk checksums match",
   "production_migration_approved": true,
-  "deployment_approved": false,
+  "deployment_approved": true,
   "production_migration_executed": true,
   "production_write_requests": 1,
   "cloud_environment_changed": false,
-  "uploaded": false,
-  "promoted": false,
+  "uploaded": true,
+  "promoted": true,
   "git_push": false,
   "production_backup_verified": true,
   "source_pin_revisions": [
@@ -97,5 +97,13 @@
     "active_request_unique": true,
     "request_writes_revoked": true,
     "application_metadata_only": true
-  }
+  },
+  "deployment_approval_quote": "Setuju deploy frontend kelayakan + PIC",
+  "frontend_deployment_id": "dpl_ECvEzYZK4Bf59fPqi6WuQbMANRpy",
+  "frontend_commit": "156d67bb18f356e7633e3755f0b409dcf3a49ced",
+  "previous_main_commit": "64b9442f72673189c5d05c423714661572f14a99",
+  "previous_main_deployment": "dpl_HvtHKbewBYqJvZFyUxJCNwjfBbrU",
+  "production_frontend_report": "docs/vendor-management/qualification-workflow-evidence/PRODUCTION_FRONTEND_CHECKS.json",
+  "frontend_probe_write_requests": 0,
+  "authenticated_business_uat": false
 }

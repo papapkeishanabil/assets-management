@@ -1,5 +1,28 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Kelayakan otomatis + PIC LIVE — 12 November 2026; UAT operasional pengguna berikutnya.**
+Pengguna menyetujui “Setuju deploy frontend kelayakan + PIC”. Artifact terisolasi
+commit `156d67bb18f356e7633e3755f0b409dcf3a49ced` diunggah sebagai production
+tanpa domain, diverifikasi, lalu deployment yang sama dipromosikan tanpa rebuild.
+Alamat utama `https://harmas-asset-management.vercel.app` kini menuju
+`dpl_ECvEzYZK4Bf59fPqi6WuQbMANRpy`, READY. Ofissio dan peta satelit dipertahankan.
+Staging dan produksi masing-masing lulus 17 hash asset + delapan SPA/guard login,
+konfigurasi Auth publik valid, service worker menunjuk bundle baru, nol error
+browser dan nol request tulis pemeriksaan. Browser staging memakai replay byte
+respons staging terautentikasi; browser produksi memakai jaringan langsung.
+Tidak menguji tindakan bisnis dengan akun login produksi. Tidak ada push Git,
+migration ulang, perubahan env cloud, akun dummy atau aktivasi vendor pada deploy.
+UAT berikutnya: detail kandidat/checklist, PIC default saat tambah data, pengajuan
+oleh Sourcing, keputusan/aktivasi terpisah oleh Direksi/Super Admin, Ofissio dan peta.
+Membuka/refresh detail sebagai petugas dapat menyelaraskan kelayakan lama dengan
+audit sesuai migration yang sudah aktif; jangan menganggap semua pemeriksaan UAT
+sebagai read-only. Jangan menjalankan ulang executor migration yang izinnya consumed.
+[Laporan rilis](QUALIFICATION_FRONTEND_RELEASE_20261112.md),
+[bukti produksi](qualification-workflow-evidence/PRODUCTION_FRONTEND_CHECKS.json),
+[bukti staging](qualification-workflow-evidence/STAGING_CHECKS.json).
+
+**Checkpoint berikut adalah riwayat sebelum izin dan deployment frontend:**
+
 **Migration kelayakan LIVE — 12 November 2026 15.49 WIB; frontend menunggu izin deploy.**
 Pengguna menyetujui “Setuju migration kelayakan ke produksi” dan mengisi password
 pada terminal migration. Hanya `202611120001`, hash

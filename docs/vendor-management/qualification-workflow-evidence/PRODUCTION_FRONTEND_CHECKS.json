@@ -1,0 +1,144 @@
+{
+  "checked_at": "2026-11-12T08:56:52.023Z",
+  "origin": "https://harmas-asset-management.vercel.app",
+  "deployment_id": "dpl_ECvEzYZK4Bf59fPqi6WuQbMANRpy",
+  "commit": "156d67bb18f356e7633e3755f0b409dcf3a49ced",
+  "mode": "main",
+  "checks": [
+    {
+      "path": "/assets/harmas-logo.png",
+      "sha256": "0cbc4802f416898b651b0678e3a24e36a9b2baf008572875f90f50ae89741977",
+      "artifact_matches": true
+    },
+    {
+      "path": "/assets/index-duyEy3Eq.js",
+      "sha256": "8e7589ce8bb89ca954b7c94120f637b06c8fde8b54c1810e5d4bfec7bc374aa6",
+      "artifact_matches": true
+    },
+    {
+      "path": "/assets/index-Wp_2qkiG.css",
+      "sha256": "afda407d444940f9b4aee6cf289d63442a5ecc8ee66f9845b217fae0cf76867b",
+      "artifact_matches": true
+    },
+    {
+      "path": "/assets/leaflet-Dgihpmma.css",
+      "sha256": "7e14f0f44c4713eb7519182d93575f59139200ca781397a493a11f1dff0ce5e1",
+      "artifact_matches": true
+    },
+    {
+      "path": "/assets/leaflet-src-BuWkp-qd.js",
+      "sha256": "b7e8cf8ff165ac0d3728895ba4ccd3b6b31a2fc54be51358fe1337bd254b3c0e",
+      "artifact_matches": true
+    },
+    {
+      "path": "/assets/MasterVendorLocationsPanel-B_BDx-uz.js",
+      "sha256": "3f4ce1a68d9459060cd0ffd61a91d16c119e14c0b0086dd7e95fe6694ff2c997",
+      "artifact_matches": true
+    },
+    {
+      "path": "/assets/vendor-sampling-DxYVYzsV.js",
+      "sha256": "8340592ca6dd1643464a038584369f29e02589286e165357edaa351a23acbca6",
+      "artifact_matches": true
+    },
+    {
+      "path": "/assets/VendorApprovalsPage-Dax_5ajH.js",
+      "sha256": "393cf0c09e8f80d033b6eefa7472dbafa154ac89a38cb97f524fb671c4538b5f",
+      "artifact_matches": true
+    },
+    {
+      "path": "/assets/VendorDecisionPanel-DOIOi5Ag.js",
+      "sha256": "d8a8dafd4c814b7b7c56a5221b863fe6f23cb81597abd2542fde4caa0f797490",
+      "artifact_matches": true
+    },
+    {
+      "path": "/assets/VendorMapPage-eLx_LdJP.js",
+      "sha256": "b40bc0e06be4bb57956f49e6692e87adeb7ec16b59e81af3ae83249c210bd351",
+      "artifact_matches": true
+    },
+    {
+      "path": "/assets/VendorSamplesPage-CSXSQElA.js",
+      "sha256": "c461e9de35ea61e6c9dc70e44a17b9e0c5f9c871c0fb0cb8f691ae67e0b14b07",
+      "artifact_matches": true
+    },
+    {
+      "path": "/assets/VendorSamplesPanel-fmFv6e8E.js",
+      "sha256": "ad74d6c6d5f9a51880afa6043724f0928bf3419326a37bb3bfcb050c7f39fa29",
+      "artifact_matches": true
+    },
+    {
+      "path": "/assets/VendorSourcingPanel-D77Kwj4_.js",
+      "sha256": "a39f99b35dbec708b85e64a50620dba2345d073b35bb9ccf1cc51c2f83d02228",
+      "artifact_matches": true
+    },
+    {
+      "path": "/index.html",
+      "sha256": "bd3b67a04bbdbdb28a3bb14104583780de0a7540f7a1286c2f4304e427b27ab4",
+      "artifact_matches": true
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "sha256": "d0963080cc21152e85e67d2e2e1cbe7aaeb4f1a41778ed9f08b2146546377d63",
+      "artifact_matches": true
+    },
+    {
+      "path": "/registerSW.js",
+      "sha256": "9742073ef7fc795e7673d98f272992843298426a0ffd8cb3507784df5143608b",
+      "artifact_matches": true
+    },
+    {
+      "path": "/sw.js",
+      "sha256": "a3285f859d15d4393aec439f5a09bf9f0a3047c74d15f6732d69749c9de2ac79",
+      "artifact_matches": true
+    }
+  ],
+  "routes": [
+    {
+      "path": "/vendors",
+      "spa_fallback_matches": true,
+      "login_guard": true
+    },
+    {
+      "path": "/vendor",
+      "spa_fallback_matches": true,
+      "login_guard": true
+    },
+    {
+      "path": "/vendor/database",
+      "spa_fallback_matches": true,
+      "login_guard": true
+    },
+    {
+      "path": "/vendor/followups",
+      "spa_fallback_matches": true,
+      "login_guard": true
+    },
+    {
+      "path": "/vendor/map",
+      "spa_fallback_matches": true,
+      "login_guard": true
+    },
+    {
+      "path": "/vendor/samples",
+      "spa_fallback_matches": true,
+      "login_guard": true
+    },
+    {
+      "path": "/vendor/qc",
+      "spa_fallback_matches": true,
+      "login_guard": true
+    },
+    {
+      "path": "/vendor/approvals",
+      "spa_fallback_matches": true,
+      "login_guard": true
+    }
+  ],
+  "public_build_config_valid": true,
+  "pwa_current_bundle": true,
+  "browser_transport": "Direct public production network",
+  "browser_errors": 0,
+  "write_requests": 0,
+  "authenticated_business_uat": false,
+  "migration_executed_by_probe": false,
+  "status": "PASS_FRONTEND_AUTHENTICATED_BUSINESS_UAT_PENDING"
+}
