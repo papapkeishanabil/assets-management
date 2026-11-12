@@ -5,8 +5,7 @@ import {
   PROCESS_STAGE, PROCESS_STAGE_LABELS, QUALIFICATION_STATUS, OPERATIONAL_STATUS,
   QUALIFICATION_LABELS,
   OPERATIONAL_LABELS,
-  VENDOR_SOURCES, LEGAL_STATUS, CAPACITY_UNITS, BUSINESS_TYPES,
-  DECISION_QUALIFICATION_STATUSES
+  VENDOR_SOURCES, LEGAL_STATUS, CAPACITY_UNITS, BUSINESS_TYPES
 } from '../../lib/vendor-constants';
 import { saveVendorCandidate, findDuplicateCandidates } from '../../lib/vendor-helpers';
 import { resolveVendorPic } from '../../lib/vendor-pic-default';
@@ -37,11 +36,6 @@ const EMPTY_CONTACT = { contact_name: '', role_title: '', phone: '', whatsapp: '
 // Modal tambah/edit calon vendor. Disimpan setelah deteksi duplikat nama/telepon.
 export default function VendorFormModal({ open, onClose, onSaved, editing = null, categories = [], users = [], currentUserId }) {
   const picFieldId = useId();
-  // Persetujuan akhir tidak operasional di Fase 1: nilai keputusan
-  // disembunyikan dari semua role (guard DB memblokir UPDATE langsung).
-  const qualificationOptions = Object.entries(QUALIFICATION_LABELS).filter(
-    ([value]) => !DECISION_QUALIFICATION_STATUSES.includes(value)
-  );
   const [form, setForm] = useState(EMPTY_FORM);
   const [specialtyIds, setSpecialtyIds] = useState([]);
   const [contacts, setContacts] = useState([{ ...EMPTY_CONTACT, is_primary: true }]);
@@ -303,18 +297,9 @@ export default function VendorFormModal({ open, onClose, onSaved, editing = null
                 </div>
                 <div>
                   <p className="text-[11px] text-ink-500 mb-1.5">Kelayakan</p>
-                  <select
-                    className="input"
-                    value={form.qualification_status}
-                    onChange={set('qualification_status')}
-                    disabled={DECISION_QUALIFICATION_STATUSES.includes(form.qualification_status)}
-                  >
-                    {qualificationOptions.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-                  </select>
+                  <p className="text-sm text-white">{QUALIFICATION_LABELS[form.qualification_status]}</p>
                   <p className="text-[10px] text-ink-500 mt-1">
-                    {DECISION_QUALIFICATION_STATUSES.includes(form.qualification_status)
-                      ? 'Sudah berstatus keputusan — mekanisme persetujuan hadir pada Fase 5'
-                      : 'Keputusan akhir oleh Direksi/Super Admin via mekanisme persetujuan (Fase 5)'}
+                    Mengikuti evaluasi dan pengajuan. Keputusan akhir melalui tab Keputusan.
                   </p>
                 </div>
                 <div>
@@ -322,7 +307,7 @@ export default function VendorFormModal({ open, onClose, onSaved, editing = null
                   <select className="input" value={form.operational_status} onChange={set('operational_status')} disabled>
                     {Object.entries(OPERATIONAL_LABELS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                   </select>
-                  <p className="text-[10px] text-ink-500 mt-1">Aktivasi hanya lewat modul persetujuan (fase 5)</p>
+                  <p className="text-[10px] text-ink-500 mt-1">Aktivasi melalui tab Keputusan oleh Direksi/Super Admin.</p>
                 </div>
               </div>
             </div>

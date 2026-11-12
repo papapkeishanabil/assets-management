@@ -4,6 +4,7 @@ import { PROCESS_STAGE_LABELS, PROCESS_STAGE_BADGES } from '../../lib/vendor-con
 import { fetchFollowupOptions, fetchSourcingDashboard, formatFollowupTime } from '../../lib/vendor-followup-helpers';
 import { fetchLocationMonitoring } from '../../lib/vendor-location-helpers';
 import VendorSamplingSummary from './VendorSamplingSummary';
+import VendorQualificationQueue from './VendorQualificationQueue';
 
 const METRICS = [
   ['total', 'Total profil unik', 'Termasuk profil vendor aktif yang terhubung'], ['new_leads', 'Lead baru', 'Tahap Lead Masuk'],
@@ -18,7 +19,6 @@ const METRICS = [
   ['location_incomplete', 'Lokasi belum lengkap', 'Kandidat tanpa lokasi utama, alamat, GPS atau foto tampak luar'],
   ['samples_running', 'Kandidat pada tahap sampel', 'Jumlah profil pada tahap sampel/revisi; bukan jumlah sampel'],
   ['awaiting_qc', 'Kandidat pada tahap QC', 'Jumlah profil pada tahap sampel diterima/QC'],
-  ['awaiting_approval', 'Menunggu approval', 'Tahap keputusan atau status pending approval'],
   ['approved', 'Disetujui', 'Status kelayakan APPROVED']
 ];
 
@@ -47,6 +47,7 @@ export default function VendorSourcingPanel({ canMap, canFollowups, version }) {
       <label><span className="label">Kategori vendor</span><select className="input" value={category} onChange={(e) => setCategory(e.target.value)}><option value="">Semua kategori</option>{options.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
       <label><span className="label">PIC kandidat</span><select className="input" value={pic} onChange={(e) => setPic(e.target.value)}><option value="">Semua PIC</option>{options.users.map((u) => <option key={u.id} value={u.id}>{u.full_name}</option>)}</select></label>
     </div>
+    <VendorQualificationQueue category={category} pic={pic} version={`${version}-${retry}`} />
     {error && <div role="alert" className="card p-4 text-rose-300">{error} <button className="underline" onClick={() => setRetry((n) => n + 1)}>Coba lagi</button></div>}
     {!loading && !error && canMap && !locations && <p role="status" className="card p-4 text-sm text-ink-400">Lokasi dan foto vendor belum aktif. Data sourcing dan follow-up tetap dapat digunakan.</p>}
     {loading ? <div role="status" className="card p-8 text-ink-400">Memuat monitoring vendor…</div> : !error && data && <>

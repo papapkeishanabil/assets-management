@@ -1,5 +1,41 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Kelayakan otomatis & Ajukan Persetujuan — selesai lokal 12 November; BELUM produksi.**
+User meminta menghilangkan risiko staf lupa mengganti status. Dropdown kelayakan
+di detail/form dihapus; filter daftar tetap ada. Prospek → Evaluasi mengikuti data
+evaluasi profil (kapasitas/harga/MOQ/lead time/termin/legalitas), tahap verifikasi,
+lokasi atau sampel yang tercatat. Bukti lengkap menampilkan Siap Diajukan;
+Sourcing/HRD/Super Admin menekan satu tombol Ajukan Persetujuan untuk Pending.
+Keputusan dan aktivasi tetap RPC Fase 5 oleh Direksi/Super Admin; tidak otomatis.
+Migration baru `202611120001_vendor_qualification_workflow.sql`: satu tabel
+pengajuan, sepuluh fungsi baru dan sembilan trigger additive; tidak mengganti
+fungsi/RLS existing atau backfill data. Snapshot server-only, metadata audit baca
+sesuai role/modul. Pengajuan idempoten/ber-fingerprint; bukti berubah sebelum
+keputusan final menandai pengajuan tidak berlaku dan kembali Evaluasi.
+Keputusan akhir, arsip dan vendor terhubung/aktif tidak ditimpa. Data lama seperti
+profil dengan sampel diselaraskan saat petugas membuka/refresh detail; tindakan
+normal ini menulis status turunan + audit. Pembaca Direksi tidak menulis.
+File dihapus langsung dari Storage terdeteksi saat checklist dibaca; refresh
+petugas menyimpan invalidasi. Tidak menambah scheduler/notifikasi. Dashboard
+memisahkan perlu bukti, siap diajukan dan menunggu keputusan, menghitung vendor unik.
+**44/44 Docker/API/browser (35 database/API + 9 browser), 16/16 regresi PIC PASS**;
+clone backup network none/no ports: migration/rollback masing-masing dua kali,
+108 checksum tabel serta fungsi/owner/ACL/config/RLS/trigger existing identik,
+seluruh rehearsal di-ROLLBACK. Cleanup Docker mengembalikan 17 checksum awal.
+Build/PWA PASS; warning chunk >500 kB lama masih ada. Perbaikan rollback saat
+tabel sudah tidak ada telah diuji; guard temuan QC wajib tetap dipertahankan.
+Tidak mengakses produksi, membuat akun produksi, push, migration atau deploy.
+Rollback di `supabase/rollbacks/`, menolak tabel pengajuan berisi agar bukti
+tidak hilang. Rilis harus preflight read-only + backup baru, persetujuan migration
+baru terpisah, verifikasi, kemudian persetujuan deployment frontend. Jangan
+memakai izin migration Ofissio/Fase 4–5 yang sudah dikonsumsi atau helper lama.
+Frontend mencakup PIC default `b022842f`; perubahan peta lain belum disertakan.
+[Prosedur](PROSEDUR_PENILAIAN_KELAYAKAN_VENDOR.md),
+[hasil skenario](qualification-workflow-evidence/RESULTS.json),
+[clone](qualification-workflow-evidence/CLONE_REHEARSAL.json),
+[file/hash/review/risiko/rencana rilis](qualification-workflow-evidence/BUILD_REVIEW.json).
+
+
 **PIC otomatis — selesai lokal 12 November 2026; BELUM deploy.**
 User menyetujui default Resources karena staf saat ini hanya Herman Sopian.
 Calon vendor baru memilih satu akun Sourcing ACTIVE secara otomatis; nama/ID

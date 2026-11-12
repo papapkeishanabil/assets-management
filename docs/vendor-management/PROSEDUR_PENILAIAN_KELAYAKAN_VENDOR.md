@@ -1,5 +1,45 @@
 # Prosedur penilaian kelayakan calon vendor
 
+**Penyempurnaan 12 November 2026: alur otomatis selesai lokal, belum migration/deploy produksi.**
+Dropdown “Ubah Kelayakan” di detail dan form profil diganti status baca-saja dan
+tindakan berikutnya. Filter kelayakan pada daftar tetap tersedia.
+
+| Kejadian operasional | Hasil sistem setelah rilis penyempurnaan |
+|---|---|
+| Calon vendor dicatat tanpa data evaluasi | Prospek |
+| Data kapasitas/harga/MOQ/lead time/termin/legalitas diperiksa dan dicatat, tahap verifikasi dimulai, lokasi ditambahkan, atau brief sampel dibuat | Evaluasi otomatis |
+| Seluruh checklist profil/kontak/master, lokasi/GPS/foto/verifikasi dan QC terpenuhi | Menampilkan “Siap diajukan” dan tombol Ajukan Persetujuan; belum menjadi keputusan manajemen |
+| Sourcing/HRD/Super Admin menekan Ajukan Persetujuan | Server memeriksa ulang bukti, menyimpan pengajuan dan mengubah ke Menunggu Approval |
+| Bukti berubah atau QC perlu revisi sebelum keputusan final | Pengajuan ditandai tidak berlaku; kembali ke Evaluasi dan perlu diajukan ulang |
+| Direksi/Super Admin menilai bukti pada tab Keputusan | Keputusan akhir seperti sebelumnya, dengan alasan dan snapshot bukti |
+
+Pengajuan tidak menghasilkan Disetujui atau Aktif secara otomatis. Status akhir
+Disetujui/Cadangan/Ditolak/Dibekukan tidak ditimpa otomatisasi. Perubahan bukti
+sesudah keputusan final tetap mengikuti pemeriksaan ulang Fase 5 sebelum aktivasi.
+Jalur pengajuan staf mensyaratkan seluruh checklist lengkap; pengecualian lokasi/QC
+tetap hanya melalui keputusan manajemen beralasan, tanpa melemahkan syarat identitas.
+
+Kandidat lama yang sudah memiliki sampel tidak diubah massal oleh migration.
+Ketika petugas berwenang membuka/refresh detail, server menyelaraskan status dari
+pekerjaan yang tercatat dan mencatat perubahan di Riwayat. Pembaca Direksi mendapat
+hasil turunan tanpa perubahan data. Dashboard Sourcing menampilkan kandidat unik
+yang perlu melengkapi bukti, siap diajukan dan menunggu keputusan.
+
+Perubahan pada data vendor/sampel/QC memicu sinkronisasi dalam transaksi yang sama.
+File yang dihapus langsung dari Storage terdeteksi saat checklist/monitoring
+diperiksa; refresh detail oleh petugas menandai pengajuannya tidak berlaku.
+Tidak ada scheduler atau notifikasi baru yang dijanjikan oleh penyempurnaan ini.
+Riwayat pengajuan dan audit tidak dapat diedit/dihapus role aplikasi; pengajuan
+serentak/retry tidak menggandakan catatan. Rollback otomatis ditolak jika sudah
+ada bukti pengajuan, agar riwayat tidak hilang.
+
+Migration baru: `202611120001_vendor_qualification_workflow.sql`; rollback manual
+di `supabase/rollbacks/`, bukan folder migration otomatis. Rilis memerlukan
+preflight read-only/backup terbaru, persetujuan migration terpisah, lalu
+persetujuan deployment frontend. Pengaturan PIC otomatis lokal ikut dipertahankan.
+[Bukti uji lokal](qualification-workflow-evidence/RESULTS.json),
+[rehearsal clone](qualification-workflow-evidence/CLONE_REHEARSAL.json).
+
 Status per 11 November 2026: pendataan, follow-up, lokasi, GPS/foto,
 **Pengujian Sampel/Hasil QC (Fase 4) dan Persetujuan/Aktivasi (Fase 5) sudah
 tersedia di produksi** sesuai izin modul/peran. Mengganti tahap proses menjadi
@@ -52,7 +92,7 @@ telah dijalankan. Profil ini dipertahankan dan dikelompokkan terpisah dari prosp
 
 Rujukan desain: HANDOFF_CODEX.md §8, AUDIT_DAN_RENCANA_IMPLEMENTASI.md bagian C–G.
 
-## Acuan produk dari Ofissio (penyempurnaan lokal, belum produksi)
+## Acuan produk dari Ofissio (tersedia; pencarian dikonfirmasi pengguna 12 November)
 
 User memilih Ofissio sebagai satu sumber katalog, termasuk produk Sasienala yang
 tersedia di sana. Pada Tambah Sampel, pilih sumber katalog, cari kode/nama produk
@@ -60,4 +100,5 @@ tersedia di sana. Pada Tambah Sampel, pilih sumber katalog, cari kode/nama produ
 vendor, penyedia bahan dan target seperti biasa. Sistem menyimpan salinan foto
 serta informasi acuan permanen untuk dibandingkan dengan hasil QC. Produk custom
 klien Harmas tetap dapat diisi manual. Pemilihan produk bukan pemesanan barang atau
-persetujuan vendor. [Status implementasi dan rilis](OFISSIO_SAMPLE_CATALOG_IMPLEMENTATION_20261111.md).
+persetujuan vendor. Penyimpanan sampel nyata/UAT seluruh role tetap perlu diuji
+pengguna. [Status implementasi dan rilis](OFISSIO_RELEASE_READINESS_20261111.md).

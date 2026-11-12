@@ -130,7 +130,6 @@ export async function saveVendorCandidate({ candidateId = null, form, specialtyI
     internal_pic_id: form.internal_pic_id || null,
     source: form.source || null,
     process_stage: form.process_stage,
-    qualification_status: form.qualification_status,
     operational_status: form.operational_status || 'NOT_ACTIVE',
     capacity_qty: form.capacity_qty ? Number(form.capacity_qty) : null,
     capacity_unit: form.capacity_unit || null,

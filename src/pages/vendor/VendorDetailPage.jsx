@@ -9,7 +9,7 @@ import {
   QUALIFICATION_LABELS, QUALIFICATION_BADGES,
   OPERATIONAL_LABELS, OPERATIONAL_BADGES,
   VENDOR_SOURCES, LEGAL_STATUS, LEGAL_STATUS_BADGES, BUSINESS_TYPES,
-  VENDOR_WRITE_ROLES, DECISION_QUALIFICATION_STATUSES
+  VENDOR_WRITE_ROLES
 } from '../../lib/vendor-constants';
 import { fetchVendorCandidateDetail, fetchCandidateHistory, formatRupiah } from '../../lib/vendor-helpers';
 import { formatDateID } from '../../lib/maintenance-helpers';
@@ -18,10 +18,11 @@ import VendorFollowupsPanel from '../../components/vendor/VendorFollowupsPanel';
 import VendorLocationsPanel from '../../components/vendor/VendorLocationsPanel';
 import { useRolePermissions } from '../../hooks/useRolePermissions';
 import { fetchVendorPicUsers } from '../../lib/vendor-pic-helpers';
+import VendorQualificationPanel from '../../components/vendor/VendorQualificationPanel';
 const VendorSamplesPanel = lazy(() => import('../../components/vendor/VendorSamplesPanel'));
 const VendorDecisionPanel = lazy(() => import('../../components/vendor/VendorDecisionPanel'));
 
-const activityTitle = (action) => ({ created: 'Kandidat dibuat', profile_updated: 'Profil diperbarui', followup_created: 'Follow-up dicatat', followup_task_closed: 'Tugas follow-up ditutup', candidate_archived: 'Kandidat dihapus dari daftar (arsip)', candidate_restored: 'Kandidat dipulihkan', sample_created: 'Sampel dibuat', sample_updated: 'Sampel diperbarui', qc_recorded: 'Hasil QC dicatat', qc_corrected: 'Hasil QC dikoreksi', decision_recorded: 'Keputusan manajemen dicatat', vendor_activated: 'Vendor diaktifkan' }[action] || action);
+const activityTitle = (action) => ({ created: 'Kandidat dibuat', profile_updated: 'Profil diperbarui', followup_created: 'Follow-up dicatat', followup_task_closed: 'Tugas follow-up ditutup', candidate_archived: 'Kandidat dihapus dari daftar (arsip)', candidate_restored: 'Kandidat dipulihkan', sample_created: 'Sampel dibuat', sample_updated: 'Sampel diperbarui', qc_recorded: 'Hasil QC dicatat', qc_corrected: 'Hasil QC dikoreksi', decision_recorded: 'Keputusan manajemen dicatat', vendor_activated: 'Vendor diaktifkan', approval_submitted: 'Diajukan untuk persetujuan manajemen', approval_submission_invalidated: 'Pengajuan perlu diperiksa dan diajukan ulang' }[action] || action);
 
 function InfoItem({ label, value }) {
   return (
@@ -39,12 +40,6 @@ export default function VendorDetailPage() {
   const { profile, role } = useAuth();
   const { hasAccess } = useRolePermissions();
   const roleCanWrite = role && VENDOR_WRITE_ROLES.includes(role.role_name);
-  // Persetujuan akhir tidak operasional di Fase 1: nilai keputusan
-  // disembunyikan dari SEMUA role — nanti hanya via mekanisme persetujuan
-  // khusus Fase 5 (guard DB juga memblokir UPDATE langsung by siapa pun).
-  const qualificationOptions = Object.entries(QUALIFICATION_LABELS).filter(
-    ([value]) => !DECISION_QUALIFICATION_STATUSES.includes(value)
-  );
 
   const [candidate, setCandidate] = useState(null);
   const canWrite = roleCanWrite && !candidate?.archived_at;
@@ -90,7 +85,7 @@ export default function VendorDetailPage() {
 
   // Ubah dimensi status dari detail — trigger mencatat riwayat otomatis.
   const changeStatus = async (field, value) => {
-    if (!canWrite || !candidate || candidate[field] === value) return;
+    if (!canWrite || !candidate || field !== 'process_stage' || candidate[field] === value) return;
     setSavingStatus(true);
     try {
       const { error } = await supabase
@@ -281,25 +276,16 @@ export default function VendorDetailPage() {
                       {Object.entries(PROCESS_STAGE_LABELS).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                     </select>
                   </div>
-                  <div>
-                    <label className="text-[11px] text-ink-500 block mb-1">Ubah Kelayakan</label>
-                    <select
-                      className="input"
-                      value={candidate.qualification_status}
-                      disabled={savingStatus || DECISION_QUALIFICATION_STATUSES.includes(candidate.qualification_status)}
-                      onChange={(e) => changeStatus('qualification_status', e.target.value)}
-                    >
-                      {qualificationOptions.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-                    </select>
-                    <p className="text-[10px] text-ink-500 mt-1">
-                      Keputusan akhir (Disetujui/Cadangan/Ditolak/Dibekukan) ditetapkan Direksi/Super Admin melalui mekanisme persetujuan khusus — hadir pada Fase 5.
-                    </p>
-                  </div>
                   <p className="text-[10px] text-ink-500 leading-relaxed">
-                    Setiap perubahan tercatat otomatis di tab Riwayat (siapa & kapan). Status operasional (aktif) hanya berubah lewat aktivasi persetujuan — Fase 5.
+                    Tahap sampel dan QC mengikuti pengerjaan yang tercatat. Setiap perubahan tersimpan di Riwayat. Aktivasi dilakukan terpisah melalui tab Keputusan.
                   </p>
                 </div>
               )}
+              <VendorQualificationPanel candidate={candidate} canWrite={Boolean(canWrite)} onChanged={load} onNavigate={{
+                location: hasAccess('vendor_map') ? () => setActiveTab('location') : null,
+                sample: hasAccess('vendor_samples') || hasAccess('vendor_qc') ? () => setActiveTab('sample') : null,
+                decision: hasAccess('vendor_approval') ? () => setActiveTab('decision') : null
+              }} />
             </div>
 
             <div className="card p-5">

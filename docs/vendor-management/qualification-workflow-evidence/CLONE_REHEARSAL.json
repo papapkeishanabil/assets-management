@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-11-12T04:03:15.441Z",
+  "target": "offline backup clone; network none; no published ports",
+  "restored_database": "ofissio_restore",
+  "baseline_tables_checked": 108,
+  "migration_twice": true,
+  "rollback_twice": true,
+  "whole_rehearsal_rolled_back": true,
+  "all_existing_rows_unchanged": true,
+  "existing_functions_owners_acls_configs_policies_triggers_unchanged": true,
+  "existing_candidates_read_without_error": 2,
+  "baseline_sha256": "824c62b4c8845f42445da20dc0760b58460e9e6a8a91b26726962e6f700b6569",
+  "migration_sha256": "c9c487534f8179d459693813d3869d1fe37d61c71ef51ddf7a0e6b74d1afd2e1",
+  "rollback_sha256": "3c04f61b0dbe1d0ec06437ebf33c1e9a599eb62685e85cb036bd30288d8a0f68",
+  "production_accessed": false,
+  "production_write_requests": 0
+}

@@ -1,0 +1,88 @@
+{
+  "checked_at": "2026-11-12T04:04:23.012Z",
+  "status": "LOCAL_VERIFIED_PRODUCTION_APPROVAL_REQUIRED",
+  "feature": "Automatic pre-decision qualification, explicit evidence-bound submission, next-action monitoring",
+  "source_sha256": {
+    "supabase/migrations/202611120001_vendor_qualification_workflow.sql": "c9c487534f8179d459693813d3869d1fe37d61c71ef51ddf7a0e6b74d1afd2e1",
+    "supabase/rollbacks/202611120001_vendor_qualification_workflow_rollback.sql": "3c04f61b0dbe1d0ec06437ebf33c1e9a599eb62685e85cb036bd30288d8a0f68",
+    "src/lib/vendor-qualification.js": "8456768fb2b3c59c90946ac0f13ac996fadce563c4d7d3278ffe861ea6b3aef2",
+    "src/components/vendor/VendorQualificationPanel.jsx": "335315977967522deaa221a374fb41b19fd684b56358f397efc1791c0f3b1bdc",
+    "src/components/vendor/VendorQualificationQueue.jsx": "afdbb1b3da445b4b55278fb89d75960db07d554b58e7e79094c6a4656d61b384",
+    "src/pages/vendor/VendorDetailPage.jsx": "2ba34071ebf8b1e0da83f477526052d6ea2aff9db06e361c1a2cd11e227c9fce",
+    "src/components/vendor/VendorFormModal.jsx": "d85ba70d3edee792d5b4b8a4b726b6c043a5876439daea1b037bf9235d4621ec",
+    "src/components/vendor/VendorSourcingPanel.jsx": "86c14c8dd778a71cb1be6a6ed6a1cf8a02ccdfaf2768c839e88a6d636b1200e2",
+    "src/lib/vendor-helpers.js": "8e6049324934b7d0b17a50b60174060fb574b45ab99bb586ecbbd3dbac8bd686",
+    "scripts/test-vendor-qualification-workflow.mjs": "813852996febbbcd4c3d6a6882c73365d6dbebc7663199077022bcb0dfebab4d",
+    "scripts/test-vendor-qualification-clone.mjs": "d57a2256ed0bb97f4c3954df5ec16ea6e6b88eb8cc8c3302fb95753faff3881c"
+  },
+  "migration": {
+    "file": "supabase/migrations/202611120001_vendor_qualification_workflow.sql",
+    "idempotent": true,
+    "additive": true,
+    "new_tables": [
+      "vendor_qualification_requests"
+    ],
+    "new_functions": 10,
+    "new_triggers": 9,
+    "existing_functions_policies_replaced": false,
+    "existing_data_backfilled": false,
+    "direct_candidate_status_changes_blocked": true
+  },
+  "rollback": {
+    "file": "supabase/rollbacks/202611120001_vendor_qualification_workflow_rollback.sql",
+    "outside_automatic_migrations": true,
+    "idempotent_when_unused": true,
+    "refuses_nonempty_requests": true,
+    "existing_status_history_preserved": true
+  },
+  "tests": {
+    "scenarios": 44,
+    "counts": {
+      "database/API": 35,
+      "browser": 9
+    },
+    "pic_regression": 16,
+    "clone_baseline_tables": 108,
+    "clone_migration_and_rollback_twice": true,
+    "cleanup_checksums_restored": 17
+  },
+  "build": {
+    "command": "npm.cmd run build",
+    "exit_code": 0,
+    "vite_pwa_passed": true,
+    "existing_large_chunk_warning": true,
+    "scope": "current workspace including pre-existing unrelated map edits; not a promoted release artifact"
+  },
+  "guard_invariants": [
+    "No change to existing restricted-column guard or RLS policies",
+    "Sourcing cannot decide or activate",
+    "Final decisions and linked/active vendors never overwritten",
+    "Module/active-account checks in public RPCs",
+    "Internal SECURITY DEFINER helpers have no application EXECUTE",
+    "Snapshot evidence is server-only; application reads metadata only",
+    "Request history immutable except terminal invalidation stamp; audit retained",
+    "Concurrent same-request retries create one submission/event",
+    "Evidence fingerprint and optimistic timestamp rechecked under table/candidate locks"
+  ],
+  "operational_limits": [
+    "Migration never backfills existing candidates; writer detail refresh reconciles a legacy candidate with audit",
+    "Direct Storage deletion detected by checklist/monitoring; writer refresh persists invalidation",
+    "No new scheduler or notification delivery",
+    "Normal staff submission requires every checklist item; reasoned management exceptions remain in existing decision flow",
+    "Queue computes checklist per eligible candidate; high-volume load testing not performed",
+    "Production database preflight and fresh verified backup still required before migration approval/execution"
+  ],
+  "production_accessed": false,
+  "production_write_requests": 0,
+  "production_accounts_created": false,
+  "deployed": false,
+  "git_push": false,
+  "release_order": [
+    "Review exact SQL and fresh production read-only preflight",
+    "Fresh database/Storage backup and verified restore",
+    "Separate explicit approval for new migration 202611120001",
+    "Apply/verify schema, ACL/RLS and baseline data",
+    "Separate approval for frontend deployment including PIC defaults",
+    "Authenticated Super Admin/Sourcing UAT with agreed real data; never promote older map artifact"
+  ]
+}

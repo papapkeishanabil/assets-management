@@ -1,0 +1,232 @@
+{
+  "checked_at": "2026-11-12T04:02:28.027Z",
+  "target": "fixed Docker synthetic + loopback",
+  "production_accessed": false,
+  "accounts_cleaned": 7,
+  "results": [
+    {
+      "check": "Migration dua kali tanpa backfill; data dan seluruh fungsi/ACL/RLS/trigger existing identik",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Rollback kosong dua kali mempertahankan baseline dan menghapus hanya objek baru",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Pembaca melihat hasil evaluasi turunan tanpa menulis kandidat lama",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Refresh petugas menyelaraskan kandidat lama yang sudah memiliki sampel",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Kandidat baru tetap Prospek dan pengajuan tanpa bukti ditolak",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Manipulasi status awal/pending/keputusan langsung melalui API ditolak",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Pencatatan kapasitas/harga/legalitas profil memulai Evaluasi tanpa memilih status",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Tahap verifikasi profil otomatis memulai Evaluasi",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Pembuatan brief sampel otomatis Evaluasi dan mencatat aktor otoritatif",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Sourcing/HRD/Super Admin mengelola alur; Direksi membaca",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Finance, Pelaksana dan akun nonaktif ditolak pada RPC maupun RLS tabel",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Direksi tidak mengajukan sebagai staf; anonim ditolak",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "UID-null authenticated bukan service dan tidak dapat refresh",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Module permission off ditolak database meskipun role Sourcing",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Lokasi/GPS/foto terverifikasi dan QC Lulus menghasilkan Siap Diajukan, belum Pending",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Token bukti stale ditolak tanpa pengajuan",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Pengajuan serentak, retry/double request idempoten dan tidak menduplikasi pengajuan",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Petugas membaca metadata audit saja; snapshot bukti dan penggunaan ulang ID lintas kandidat ditolak",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Helper SECURITY DEFINER internal dan TRUNCATE tidak dapat digunakan role aplikasi",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Satu pengajuan menghasilkan satu event audit",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Riwayat pengajuan tidak dapat dibuat palsu, diedit atau dihapus oleh role aplikasi",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Pengajuan tidak memberi Sourcing hak keputusan/aktivasi",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Perubahan kontak membatalkan validitas pengajuan dan kembali ke Evaluasi",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Mengembalikan data lama tidak menghidupkan pengajuan batal; event invalidasi tidak berulang",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Pengajuan ulang menyimpan bukti dan riwayat baru",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Sampel tambahan mengembalikan evaluasi dan memblokir pengajuan sampai bukti lengkap",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Pemindahan kontak menyelaraskan kandidat asal dan tujuan tanpa meninggalkan pengajuan aktif palsu",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "File Storage hilang terdeteksi server dan refresh menutup pengajuan; unggah ulang memerlukan pengajuan baru",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Koreksi QC menjadi Revisi membatalkan pengajuan tanpa menghapus QC/riwayat",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Keputusan sah tetap melalui RPC Fase 5 dan Disetujui tidak otomatis Aktif",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Otomatisasi tidak menimpa keputusan final dan guard aktivasi bukti berubah tetap berlaku",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Monitoring menghitung vendor unik siap diajukan dan menunjukkan checklist berikutnya",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Kandidat arsip tidak dapat diajukan",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Rollback berisi bukti ditolak tanpa kehilangan riwayat",
+      "kind": "database/API",
+      "pass": true
+    },
+    {
+      "check": "Detail staf menampilkan tindakan siap diajukan tanpa dropdown Ubah Kelayakan",
+      "kind": "browser",
+      "pass": true
+    },
+    {
+      "check": "Satu tombol mengajukan melalui server dan menghilangkan tombol setelah Pending",
+      "kind": "browser",
+      "pass": true
+    },
+    {
+      "check": "Browser menolak bukti stale tanpa request baru dan dapat mengajukan ulang setelah refresh",
+      "kind": "browser",
+      "pass": true
+    },
+    {
+      "check": "Panel kelayakan tetap muat pada layar mobile",
+      "kind": "browser",
+      "pass": true
+    },
+    {
+      "check": "Sourcing hanya membaca keputusan dan tidak memperoleh tombol persetujuan akhir",
+      "kind": "browser",
+      "pass": true
+    },
+    {
+      "check": "Dashboard Sourcing menunjukkan tindakan penilaian dan antrian manajemen",
+      "kind": "browser",
+      "pass": true
+    },
+    {
+      "check": "Direksi membaca alur tanpa tombol pengajuan staf",
+      "kind": "browser",
+      "pass": true
+    },
+    {
+      "check": "Migration belum aktif menampilkan fallback aman tanpa tombol atau dropdown status palsu",
+      "kind": "browser",
+      "pass": true
+    },
+    {
+      "check": "Tidak ada error browser atau request database produksi",
+      "kind": "browser",
+      "pass": true
+    },
+    {
+      "check": "Cleanup mengembalikan 17 checksum tabel dan fungsi/ACL/RLS/trigger awal Docker",
+      "kind": "database/API",
+      "pass": true
+    }
+  ],
+  "browser_errors": [],
+  "external_hosts_blocked": [
+    "fonts.googleapis.com"
+  ]
+}

@@ -1,0 +1,26 @@
+// DDL rehearsal in an already restored backup, network none/no ports. Always rolls back.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+const container = 'harmas-ofissio-restore-20261111-05d1c5e6';
+const run = (args, input) => { const r = spawnSync('docker', args, { input, encoding: 'utf8', maxBuffer: 64e6 }); assert.equal(r.status, 0, r.stderr); return r.stdout.trim(); };
+const inspected = JSON.parse(run(['inspect', container]))[0]; assert.equal(inspected.HostConfig.NetworkMode, 'none'); assert.equal(Object.keys(inspected.HostConfig.PortBindings || {}).length, 0);
+const sql = query => run(['exec', '-i', container, 'psql', '-X', '-q', '-A', '-t', '-U', 'supabase_admin', '-d', 'ofissio_restore', '-v', 'ON_ERROR_STOP=1'], query);
+assert.equal(sql("SELECT to_regprocedure('public.vendor_phase5_state(uuid)') IS NOT NULL AND to_regclass('public.vendor_qualification_requests') IS NULL;"), 't');
+const tables = JSON.parse(sql("SELECT jsonb_agg(jsonb_build_object('schema',schemaname,'name',tablename) ORDER BY schemaname,tablename) FROM pg_tables WHERE schemaname IN ('public','storage');"));
+const ident = text => '"' + text.replaceAll('"', '""') + '"';
+const data = 'SELECT jsonb_object_agg(name,hash)::text FROM (' + tables.map(t => `SELECT '${t.schema}.${t.name}' name,md5(coalesce((SELECT string_agg(row::text,'|' ORDER BY row::text COLLATE "C") FROM (SELECT to_jsonb(x) row FROM ${ident(t.schema)}.${ident(t.name)} x) q),'')) hash`).join(' UNION ALL ') + ') t;';
+const originalFunctions = sql("SELECT string_agg(oid::text,',') FROM pg_proc WHERE pronamespace='public'::regnamespace AND prokind='f';");
+const security = `SELECT jsonb_build_object('functions',(SELECT jsonb_agg(jsonb_build_object('name',oid::regprocedure::text,'body',pg_get_functiondef(oid),'acl',proacl,'owner',proowner,'config',proconfig) ORDER BY oid::regprocedure::text) FROM pg_proc WHERE oid IN (${originalFunctions})),'policies',(SELECT jsonb_agg(to_jsonb(p) ORDER BY schemaname,tablename,policyname) FROM pg_policies p WHERE schemaname IN ('public','storage') AND tablename<>'vendor_qualification_requests'),'triggers',(SELECT jsonb_agg(jsonb_build_object('name',tgname,'table',tgrelid::regclass::text,'definition',pg_get_triggerdef(oid)) ORDER BY tgrelid::regclass::text,tgname) FROM pg_trigger WHERE NOT tgisinternal AND tgrelid IN (SELECT oid FROM pg_class WHERE relnamespace='public'::regnamespace) AND tgname NOT LIKE 'trg_vendor_qualification_%'))::text;`;
+const before = sql('BEGIN READ ONLY;' + data + security + 'ROLLBACK;');
+const migrationFile = 'supabase/migrations/202611120001_vendor_qualification_workflow.sql', rollbackFile = 'supabase/rollbacks/202611120001_vendor_qualification_workflow_rollback.sql';
+const body = file => fs.readFileSync(file, 'utf8').replace(/^BEGIN;\s*$/m, '').replace(/^COMMIT;\s*$/m, '');
+const rehearsal = sql('BEGIN;' + body(migrationFile) + body(migrationFile) + data + security + "SELECT count(public.vendor_qualification_state(id)) FROM public.vendor_candidates;" + body(rollbackFile) + body(rollbackFile) + 'ROLLBACK;');
+const lines = rehearsal.split(/\r?\n/); assert.equal(lines[0] + '\n' + lines[1], before);
+assert.equal(sql('BEGIN READ ONLY;' + data + security + 'ROLLBACK;'), before);
+assert.equal(sql("SELECT to_regclass('public.vendor_qualification_requests') IS NULL;"), 't');
+const sha = value => createHash('sha256').update(value).digest('hex');
+const report = { checked_at: new Date().toISOString(), target: 'offline backup clone; network none; no published ports', restored_database: 'ofissio_restore', baseline_tables_checked: tables.length, migration_twice: true, rollback_twice: true, whole_rehearsal_rolled_back: true, all_existing_rows_unchanged: true, existing_functions_owners_acls_configs_policies_triggers_unchanged: true, existing_candidates_read_without_error: Number(lines[2]), baseline_sha256: sha(before), migration_sha256: sha(fs.readFileSync(migrationFile)), rollback_sha256: sha(fs.readFileSync(rollbackFile)), production_accessed: false, production_write_requests: 0 };
+fs.writeFileSync('docs/vendor-management/qualification-workflow-evidence/CLONE_REHEARSAL.json', JSON.stringify(report, null, 2) + '\n');
+console.log(JSON.stringify(report));
