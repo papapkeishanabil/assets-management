@@ -1,0 +1,54 @@
+{
+  "checked_at": "2026-11-12T03:09:57.786Z",
+  "status": "LOCAL_VERIFIED_NOT_DEPLOYED",
+  "default_source": "Existing active user accounts with sourcing role, resolved via role_id like UsersPage",
+  "precedence": [
+    "Active PIC of selected candidate",
+    "Only active sourcing account",
+    "Current active sourcing account when team has multiple members",
+    "Manual selection if no unambiguous default"
+  ],
+  "preserved": [
+    "Manual override including unassigned",
+    "Saved candidate/sample PIC during edit including empty values",
+    "Existing sample PIC during status change",
+    "Server author and audit stamping",
+    "Role/module/RLS/approval/activation guards"
+  ],
+  "source_sha256": {
+    "src/lib/vendor-pic-default.js": "9a8dea05090c0dbb8aa3046368d34f799604e72774cb6691ec7d7b66ed861694",
+    "src/lib/vendor-pic-helpers.js": "0bbae21e530b5ad4df984932d24b33055dee54c94d3b0654bce6593182f84748",
+    "src/hooks/useVendorPicDefault.js": "ad56df2f6183c2c986f788358fa2f9619a3d16221fb3bc15203d164727b49893",
+    "src/components/vendor/VendorFormModal.jsx": "58bac95882c7b9f06cb98abf6c07263cadbd7921774ad22d37c8e4db713752f6",
+    "src/components/vendor/FollowUpModal.jsx": "1f2ea994d3a60c4950fcdf445262bf665c55bed0f365c1975524bf9e66074e6f",
+    "src/components/vendor/SampleFormModal.jsx": "33d943fc1644920ad8480788d08426daaa2be1d058e33d1bab67e1483b11c25c",
+    "src/components/vendor/SampleStatusModal.jsx": "68ce09d5f5973b0c5149b1e236698536edd230d8f7306ac861ce728d713973e8",
+    "src/components/vendor/VendorSamplesPanel.jsx": "ac126a29f7b369dd15179d39f3567c2b1add1c76346141c07f0109c5cf186fbe",
+    "src/lib/vendor-followup-helpers.js": "657031220c75bf0394efa44d50fed434649c405c82228a0cb816c28e37e858ae",
+    "src/lib/vendor-sampling.js": "66caf0b62e95d6752cb2881445f7101b5dc19d4419d25d9c1adc9001198e850a",
+    "src/pages/vendor/VendorDatabasePage.jsx": "f3740b35d41676aaf048493e12d48dbb7f82b4c84a10f4dbfd09f8ba49993b60",
+    "src/pages/vendor/VendorDetailPage.jsx": "41c314e235a6a380314dd78f1a9b553564930d4072b9d14e0bbdb8980fb6355d"
+  },
+  "changed_components": 5,
+  "browser_checks_passed": 16,
+  "build": {
+    "command": "npm.cmd run build",
+    "exit_code": 0,
+    "vite_pwa_passed": true,
+    "existing_large_chunk_warning": true,
+    "scope": "current workspace, including pre-existing unrelated map edits; no deployment artifact promoted"
+  },
+  "migration_required": false,
+  "production_accessed": false,
+  "production_write_requests": 0,
+  "existing_data_backfilled": false,
+  "deployed": false,
+  "git_push": false,
+  "rollback": "Revert this isolated frontend change and rebuild; no SQL rollback needed",
+  "production_uat_pending": [
+    "Admin creates draft with sole active sourcing PIC",
+    "Sample/follow-up inherits candidate PIC",
+    "Manual override remains available",
+    "Existing candidate/sample edit preserves stored PIC"
+  ]
+}

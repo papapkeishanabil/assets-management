@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { X, Plus, Trash2, AlertTriangle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import {
@@ -9,6 +9,8 @@ import {
   DECISION_QUALIFICATION_STATUSES
 } from '../../lib/vendor-constants';
 import { saveVendorCandidate, findDuplicateCandidates } from '../../lib/vendor-helpers';
+import { resolveVendorPic } from '../../lib/vendor-pic-default';
+import { useVendorPicDefault } from '../../hooks/useVendorPicDefault';
 
 const EMPTY_FORM = {
   business_name: '',
@@ -34,6 +36,7 @@ const EMPTY_CONTACT = { contact_name: '', role_title: '', phone: '', whatsapp: '
 
 // Modal tambah/edit calon vendor. Disimpan setelah deteksi duplikat nama/telepon.
 export default function VendorFormModal({ open, onClose, onSaved, editing = null, categories = [], users = [], currentUserId }) {
+  const picFieldId = useId();
   // Persetujuan akhir tidak operasional di Fase 1: nilai keputusan
   // disembunyikan dari semua role (guard DB memblokir UPDATE langsung).
   const qualificationOptions = Object.entries(QUALIFICATION_LABELS).filter(
@@ -44,11 +47,15 @@ export default function VendorFormModal({ open, onClose, onSaved, editing = null
   const [contacts, setContacts] = useState([{ ...EMPTY_CONTACT, is_primary: true }]);
   const [saving, setSaving] = useState(false);
   const [duplicates, setDuplicates] = useState(null); // null = belum dicek / tidak ada
+  const { markPicChosen, resetPicChoice } = useVendorPicDefault({
+    users, currentUserId, enabled: open && !editing, setForm
+  });
 
   const specialties = categories.length > 0 ? (categories.find((c) => c.id === form.category_id)?.specialties || []) : [];
 
   useEffect(() => {
     if (!open) return;
+    resetPicChoice();
     setDuplicates(null);
     if (editing) {
       setForm({
@@ -73,16 +80,17 @@ export default function VendorFormModal({ open, onClose, onSaved, editing = null
       setSpecialtyIds((editing.specialties || []).map((s) => s.id));
       setContacts(editing.contacts?.length ? editing.contacts.map((c) => ({ ...c })) : [{ ...EMPTY_CONTACT, is_primary: true }]);
     } else {
-      setForm({ ...EMPTY_FORM, internal_pic_id: currentUserId || '' });
+      setForm({ ...EMPTY_FORM, internal_pic_id: resolveVendorPic({ users, currentUserId }) });
       setSpecialtyIds([]);
       setContacts([{ ...EMPTY_CONTACT, is_primary: true }]);
     }
-  }, [open, editing, currentUserId]);
+  }, [open, editing, currentUserId, resetPicChoice]);
 
   if (!open) return null;
 
   const set = (key) => (e) => {
     const value = e.target.value;
+    if (key === 'internal_pic_id') markPicChosen();
     setForm((f) => ({ ...f, [key]: value }));
     if (key === 'category_id') setSpecialtyIds([]); // spesialisasi mengikuti kategori
   };
@@ -212,8 +220,8 @@ export default function VendorFormModal({ open, onClose, onSaved, editing = null
                 </select>
               </div>
               <div>
-                <label className="label">PIC Harmas</label>
-                <select className="input" value={form.internal_pic_id} onChange={set('internal_pic_id')}>
+                <label className="label" htmlFor={picFieldId}>PIC Harmas</label>
+                <select id={picFieldId} className="input" value={form.internal_pic_id} onChange={set('internal_pic_id')}>
                   <option value="">— Belum ditugaskan —</option>
                   {users.map((u) => <option key={u.id} value={u.id}>{u.full_name}</option>)}
                 </select>

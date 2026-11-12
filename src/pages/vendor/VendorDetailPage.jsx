@@ -17,6 +17,7 @@ import VendorFormModal from '../../components/vendor/VendorFormModal';
 import VendorFollowupsPanel from '../../components/vendor/VendorFollowupsPanel';
 import VendorLocationsPanel from '../../components/vendor/VendorLocationsPanel';
 import { useRolePermissions } from '../../hooks/useRolePermissions';
+import { fetchVendorPicUsers } from '../../lib/vendor-pic-helpers';
 const VendorSamplesPanel = lazy(() => import('../../components/vendor/VendorSamplesPanel'));
 const VendorDecisionPanel = lazy(() => import('../../components/vendor/VendorDecisionPanel'));
 
@@ -80,11 +81,11 @@ export default function VendorDetailPage() {
     if (!showForm) return;
     Promise.all([
       supabase.from('vendor_categories').select('*, specialties:vendor_specialties(*)').order('display_order'),
-      supabase.from('user_profiles').select('id, full_name').eq('account_status', 'ACTIVE').order('full_name')
+      fetchVendorPicUsers()
     ]).then(([cats, usrs]) => {
       setCategories(cats.data || []);
-      setUsers(usrs.data || []);
-    });
+      setUsers(usrs);
+    }).catch(() => toast.error('Gagal memuat kategori atau PIC vendor'));
   }, [showForm]);
 
   // Ubah dimensi status dari detail — trigger mencatat riwayat otomatis.

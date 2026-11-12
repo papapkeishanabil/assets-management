@@ -13,6 +13,7 @@ import { canArchiveCandidate, fetchVendorCandidates } from '../../lib/vendor-hel
 import { formatDateID } from '../../lib/maintenance-helpers';
 import VendorFormModal from '../../components/vendor/VendorFormModal';
 import CandidateArchiveModal from '../../components/vendor/CandidateArchiveModal';
+import { fetchVendorPicUsers } from '../../lib/vendor-pic-helpers';
 
 // Database Calon Vendor — pipeline kualifikasi (terpisah dari Master Vendor aktif).
 export default function VendorDatabasePage() {
@@ -59,16 +60,17 @@ export default function VendorDatabasePage() {
   }, [search, filterCategory, filterStage, filterQualification, scope]);
 
   const loadMaster = useCallback(async () => {
-    const [{ data: cats, error }, { data: usrs }] = await Promise.all([
-      supabase.from('vendor_categories').select('*, specialties:vendor_specialties(*)').order('display_order'),
-      supabase.from('user_profiles').select('id, full_name').eq('account_status', 'ACTIVE').order('full_name')
-    ]);
-    if (error) {
-      toast.error('Gagal memuat master kategori');
-      return;
+    try {
+      const [{ data: cats, error }, usrs] = await Promise.all([
+        supabase.from('vendor_categories').select('*, specialties:vendor_specialties(*)').order('display_order'),
+        fetchVendorPicUsers()
+      ]);
+      if (error) throw error;
+      setCategories(cats || []);
+      setUsers(usrs);
+    } catch {
+      toast.error('Gagal memuat kategori atau PIC vendor');
     }
-    setCategories(cats || []);
-    setUsers(usrs || []);
   }, []);
 
   useEffect(() => { loadCandidates(); }, [loadCandidates]);

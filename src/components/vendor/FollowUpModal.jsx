@@ -3,22 +3,35 @@ import { X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { FOLLOWUP_CHANNELS, FOLLOWUP_OUTCOMES } from '../../lib/vendor-constants';
 import { saveFollowup, toJakartaInput } from '../../lib/vendor-followup-helpers';
+import { resolveVendorPic } from '../../lib/vendor-pic-default';
+import { useVendorPicDefault } from '../../hooks/useVendorPicDefault';
 
 export default function FollowUpModal({ candidateId = '', candidates, users, currentUserId, onClose, onSaved }) {
   const [form, setForm] = useState(() => ({
-    candidate_id: candidateId, contact_at: toJakartaInput(), internal_pic_id: currentUserId || '',
+    candidate_id: candidateId, contact_at: toJakartaInput(), internal_pic_id: resolveVendorPic({ users, candidatePicId: candidates.find((c) => c.id === candidateId)?.internal_pic_id, currentUserId }),
     channel: 'WHATSAPP', contact_outcome: '', contact_result: '', new_info: '', next_action: '', next_action_due: '', attachment_path: '', notes: ''
   }));
   const [saving, setSaving] = useState(false);
   const dialogRef = useRef(null);
   const savingRef = useRef(false);
+  const { markPicChosen, resetPicChoice } = useVendorPicDefault({
+    users, candidatePicId: candidates.find((c) => c.id === form.candidate_id)?.internal_pic_id,
+    currentUserId, contextKey: form.candidate_id, setForm
+  });
   useEffect(() => {
     const dialog = dialogRef.current;
     dialog.showModal();
     return () => dialog.close();
   }, []);
 
-  const change = (event) => setForm((old) => ({ ...old, [event.target.name]: event.target.value }));
+  const change = (event) => {
+    const { name, value } = event.target;
+    if (name === 'internal_pic_id') markPicChosen();
+    if (name === 'candidate_id') resetPicChoice();
+    setForm((old) => ({ ...old, [name]: value, ...(name === 'candidate_id' ? {
+      internal_pic_id: resolveVendorPic({ users, candidatePicId: candidates.find((c) => c.id === value)?.internal_pic_id, currentUserId })
+    } : {}) }));
+  };
   const submit = async (event) => {
     event.preventDefault();
     if (savingRef.current) return;

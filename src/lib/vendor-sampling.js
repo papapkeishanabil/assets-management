@@ -1,5 +1,6 @@
 import { supabase } from './supabase';
 import { preparePhoto } from './vendor-location-utils';
+import { fetchVendorPicUsers } from './vendor-pic-helpers';
 
 export const SAMPLE_TYPES = { JAHIT_PRODUK: 'Jahit produk', BORDIR: 'Bordir', SWATCH_KAIN: 'Swatch kain', UJI_KAIN: 'Uji kain', PRINTING: 'Printing', CUTTING: 'Cutting', FINISHING: 'Finishing', AKSESORIS: 'Aksesori', LAINNYA: 'Lainnya' };
 export const MATERIAL_SOURCES = { HARMAS: 'HARMAS', VENDOR: 'Vendor', GABUNGAN: 'Gabungan', TIDAK_RELEVAN: 'Tidak relevan' };
@@ -30,8 +31,8 @@ async function all(table, columns, configure = (q) => q) {
 }
 export async function fetchSamplingOptions(canQC) {
   const [candidates, users, categories] = await Promise.all([
-    all('vendor_candidates', 'id,candidate_code,business_name,category_id', (q) => q.is('archived_at', null)),
-    all('user_profiles', 'id,full_name', (q) => q.eq('account_status', 'ACTIVE')),
+    all('vendor_candidates', 'id,candidate_code,business_name,category_id,internal_pic_id', (q) => q.is('archived_at', null)),
+    fetchVendorPicUsers(),
     all('vendor_categories', 'id,name')
   ]);
   let parameters = [], employees = [];

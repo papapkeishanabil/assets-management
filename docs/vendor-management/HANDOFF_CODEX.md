@@ -1,5 +1,29 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**PIC otomatis — selesai lokal 12 November 2026; BELUM deploy.**
+User menyetujui default Resources karena staf saat ini hanya Herman Sopian.
+Calon vendor baru memilih satu akun Sourcing ACTIVE secara otomatis; nama/ID
+tidak di-hardcode. Sumber konfigurasi adalah role/status akun Pengguna existing.
+Sampel dan follow-up baru mendahulukan PIC ACTIVE pada calon vendor, lalu default
+Sourcing. Saat ada beberapa Sourcing, akun Sourcing penginput dipakai; administrator
+memilih manual agar tidak menetapkan staf sembarangan. Daftar akun/role dipaginasi;
+role dipetakan lewat role_id seperti UsersPage, tanpa asumsi relasi PostgREST.
+Pilihan manual (termasuk kosong) bertahan saat opsi berubah. Edit calon vendor/sampel
+mempertahankan PIC tersimpan termasuk kosong; penugasan sampel mempertahankan PIC
+sampel yang sudah ada. Tidak melakukan backfill pada data existing.
+**16/16 browser sintetis loopback PASS**, termasuk pergantian vendor, load opsi,
+override, edit data lama, dua Sourcing, pagination 501 akun dan payload actor ≠ PIC.
+Build/PWA PASS; warning chunk >500 kB lama tetap ada. Build memakai workspace
+dengan perubahan peta lain yang sudah ada; bukan artifact rilis terisolasi.
+Tidak ada akses/penulisan produksi, migration, perubahan guard/RLS, push atau deploy.
+Deployment baru memerlukan persetujuan; jangan membawa perubahan peta yang belum
+disetujui atau mempromosikan artifact lama. Rollback cukup revert frontend.
+[Bukti browser](pic-default-evidence/BROWSER_RESULTS.json),
+[review, daftar file dan hash](pic-default-evidence/BUILD_REVIEW.json).
+Pengguna juga telah mengonfirmasi produk Ofissio sudah muncul pada akun login;
+penyimpanan sampel produksi/UAT seluruh role tetap belum diklaim terverifikasi.
+
+
 **Pembaruan 12 November 2026: database, backend dan frontend tersedia; UAT login menunggu.**
 Pengguna telah deploy fungsi `vendor-ofissio-catalog` melalui Dashboard Supabase HARMAS.
 Probe 2026-11-12T02:15:06.873Z: OPTIONS **200**, header release **ofissio-e1285125**,

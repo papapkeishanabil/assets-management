@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-11-12T03:08:42.581Z",
+  "target": "loopback-only actual components with synthetic intercepted APIs",
+  "production_accessed": false,
+  "database_accessed": false,
+  "credentials_used": false,
+  "browser_errors": [],
+  "external_requests": [],
+  "results": [
+    {
+      "check": "Calon vendor oleh Super Admin memilih satu akun Sourcing aktif, bukan akun pembuat",
+      "pass": true
+    },
+    {
+      "check": "Pilihan manual bertahan ketika data akun berubah menjadi beberapa staf Sourcing",
+      "pass": true
+    },
+    {
+      "check": "Pilihan Belum ditugaskan tidak ditimpa oleh refresh opsi",
+      "pass": true
+    },
+    {
+      "check": "Form baru yang dibuka ulang memakai default baru tanpa membawa pilihan form sebelumnya",
+      "pass": true
+    },
+    {
+      "check": "Edit profil mempertahankan PIC tersimpan dan nilai kosong pada data lama",
+      "pass": true
+    },
+    {
+      "check": "Sampel mendahulukan PIC calon vendor meskipun berbeda dari staf Sourcing tunggal",
+      "pass": true
+    },
+    {
+      "check": "Pergantian vendor pada sampel global memperbarui PIC sesuai vendor yang dipilih",
+      "pass": true
+    },
+    {
+      "check": "PIC sampel yang dipilih manual bertahan saat opsi dimuat ulang",
+      "pass": true
+    },
+    {
+      "check": "Edit sampel tidak mengganti PIC tersimpan atau mengisi PIC kosong secara diam-diam",
+      "pass": true
+    },
+    {
+      "check": "Follow-up detail dan global mengikuti PIC vendor, termasuk saat vendor diganti",
+      "pass": true
+    },
+    {
+      "check": "Penugasan sampel mengisi PIC dari vendor hanya bila belum ada PIC sampel",
+      "pass": true
+    },
+    {
+      "check": "Beberapa staf Sourcing: administrator memilih manual, staf Sourcing memakai akun sendiri",
+      "pass": true
+    },
+    {
+      "check": "Pagination 501 akun membaca staf Sourcing pada halaman kedua dan menolak default ambigu",
+      "pass": true
+    },
+    {
+      "check": "Payload kandidat memisahkan PIC Resources dari identitas Super Admin pembuat",
+      "pass": true
+    },
+    {
+      "check": "Payload sampel baru menyimpan PIC yang diwarisi dari calon vendor",
+      "pass": true
+    },
+    {
+      "check": "Tidak ada error browser atau koneksi eksternal; semua penulisan hanya API sintetis yang dicegat",
+      "pass": true
+    }
+  ]
+}
