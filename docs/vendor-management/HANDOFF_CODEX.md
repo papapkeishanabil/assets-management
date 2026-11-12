@@ -1,5 +1,25 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Migration kelayakan DISETUJUI 12 November; izin deployment frontend belum diberikan.**
+Pengguna menjawab persis: “Setuju migration kelayakan ke produksi”. Izin berlaku
+hanya `202611120001_vendor_qualification_workflow.sql` pada proyek HARMAS
+`uwlxkwyauxwewoexfgwi`, hash
+`c9c487534f8179d459693813d3869d1fe37d61c71ef51ddf7a0e6b74d1afd2e1`.
+Seluruh 22 source pin dan 97 file backup diperiksa lagi sebelum izin dicatat.
+Izin sekali pakai tersimpan privat di `.vercel/qualification-migration-approval.json`;
+saat pencatatan `consumed=false`, belum ada percobaan migration. **Jangan meminta
+persetujuan migration ulang.** Selalu lihat status/consumed/attempted_at sebelum
+melanjutkan atau mencoba ulang; jangan mengulang hasil yang sudah COMMITTED.
+Terminal **HARMAS - Migration Kelayakan Vendor DISETUJUI** dibuka untuk input
+password PostgreSQL baru karena sesi backup telah dibersihkan. Helper melakukan
+live recheck, memperbarui backup dengan sesi sama bila melewati satu jam/berubah,
+lalu menjalankan SQL yang disetujui dalam satu transaksi dan memverifikasi hasil.
+Original privat yang sama dapat dipakai ulang dari cache checksum terverifikasi.
+Tidak ada izin push Git, deployment frontend, akun/fixture produksi atau aktivasi
+vendor. Setelah DB terverifikasi, mintalah persetujuan deployment secara terpisah.
+[Catatan izin](qualification-workflow-evidence/MIGRATION_APPROVAL.json).
+Keterangan menunggu persetujuan pada bagian backup berikut adalah riwayat.
+
 **Rilis kelayakan/PIC: preflight dan backup terverifikasi 12 November; menunggu izin migration.**
 Pengguna mengisi PGPASSWORD untuk tahap READ ONLY. Produksi Fase 1–5 + Ofissio
 lulus pemeriksaan source fungsi/ACL/RLS dan 28 tabel baseline. Backup terbaru

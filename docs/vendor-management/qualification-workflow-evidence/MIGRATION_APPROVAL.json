@@ -1,0 +1,38 @@
+{
+  "approved_at": "2026-11-12T08:46:45.576Z",
+  "target": "https://uwlxkwyauxwewoexfgwi.supabase.co",
+  "user_quote": "Setuju migration kelayakan ke produksi",
+  "explicit_user_approval": true,
+  "sql_files": [
+    {
+      "file": "supabase/migrations/202611120001_vendor_qualification_workflow.sql",
+      "sha256": "c9c487534f8179d459693813d3869d1fe37d61c71ef51ddf7a0e6b74d1afd2e1"
+    }
+  ],
+  "source_sha256": {
+    "scripts/vendor-qualification-release-checks.mjs": "5362f8233109a45ddfa32094f30fe646bd6f521601c4affb2f3ac0a6df90d7ba",
+    "scripts/backup-vendor-qualification-release.mjs": "e60d01e939bab20cc390de72e2e0106990cd33658bfa1aadd68d78c873cb8928",
+    "scripts/start-vendor-qualification-backup.mjs": "ba74ece03610734acdb7fc86dda9463b2de268ecd549394e87e56e3ab4848814",
+    "scripts/prepare-vendor-qualification-frontend.mjs": "44f34fb1904e08e37c1709765198f9ca2970cc8fc107924614b4ee0e0b90ec9a",
+    "scripts/test-vendor-qualification-release.mjs": "d863f93d5658e35c5f5f13b1ec8783207b3f7dacbddd3cfc32ced84cd17b2c49",
+    "scripts/vendor-ofissio-release-checks.mjs": "0f0cff87a47a8b92c0a914f57acd4bf0bb0ca56469cd19042c6924723df5eee0",
+    "scripts/vendor-phase45-release-checks.mjs": "b00a729a304115fa2d2c3b730a8af0151a1a3d807d0b06f96148f68266d2904d",
+    "scripts/vendor-candidate-archive-release-checks.mjs": "70ed58129a3f4ae1cce7a9925ea9dbd7a05454cf974ff86ac122e3cea1f4aa08",
+    "scripts/vendor-storage-backup.mjs": "89ef8548b2f37168f41140616fbebcf34b1953d7077f935003d06c9f768a807d",
+    "supabase/migrations/202611100001_vendor_candidate_archive.sql": "f2ed4b42d2fb77ab8c9e986ff5fd6bead177d28b72d562bb2671ab8d06aeb1c5",
+    "supabase/migrations/202611110001_vendor_management_phase4.sql": "023d8328a677af1a91249759c29461b9dcb3eb9cf66a5f711e7875bebb6996f3",
+    "supabase/migrations/202611110002_vendor_management_phase5.sql": "0cee202a7e2a2d02d0690a8610ce71ef01cbfb9565ba23b0bab62af24e5fd1f9",
+    "supabase/migrations/202611110003_vendor_sample_ofissio_references.sql": "2dc70eecbb64f7198eac55566485c064cd9c148ab041ed6c703e6435de8aa0df",
+    "supabase/migrations/202611120001_vendor_qualification_workflow.sql": "c9c487534f8179d459693813d3869d1fe37d61c71ef51ddf7a0e6b74d1afd2e1",
+    "supabase/rollbacks/202611120001_vendor_qualification_workflow_rollback.sql": "3c04f61b0dbe1d0ec06437ebf33c1e9a599eb62685e85cb036bd30288d8a0f68",
+    "docs/vendor-management/phase45-release-evidence/SQL_REVIEW.json": "8ed3418ff2e777b079a4e2d666482fe1d7e6b8bbd33907f385dab4a611d96575",
+    "docs/vendor-management/ofissio-catalog-evidence/BUILD_AND_REVIEW.json": "5bc826fbebfda6ad93472d104c8741c7bb4ee8bb4ea22c2d877d2e4036c74f91",
+    "docs/vendor-management/qualification-workflow-evidence/BUILD_REVIEW.json": "d5b0bb1a520598d4d42f832fe20201c00c076b89a647df1aa179561491612909",
+    "scripts/finish-vendor-qualification-storage-backup.mjs": "18c17bf04a7f19589f3b14d2d4fd3fee2eedb42f3030ea32a99cec6a50f8e5a9",
+    "scripts/apply-approved-vendor-qualification.mjs": "35fb6f22b13cc4baf4f94c330d1b400ca3d7f6d2b3e659f7bc6fc683e3f2e671",
+    "scripts/start-vendor-qualification-migration.mjs": "d1acd509ef0012adf4096bafc56af86f5b322287d286722815d653a22f7be2ec",
+    "scripts/test-vendor-qualification-approval-guard.mjs": "927887ba6aa1f07c0f61cf5145a82d1b64e6cd8244791f5e7685f2992c9e761a"
+  },
+  "consumed": false,
+  "scope": "Only migration 202611120001; no frontend deployment, Git push, business fixtures, account creation or vendor activation"
+}

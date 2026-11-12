@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-11-12T07:54:29.042Z",
-  "status": "BACKUP_VERIFIED_AWAITING_EXPLICIT_MIGRATION_APPROVAL",
+  "checked_at": "2026-11-12T08:46:45.576Z",
+  "status": "APPROVED_MIGRATION_WAITING_FOR_PASSWORD",
   "feature_commit": "156d67bb18f356e7633e3755f0b409dcf3a49ced",
   "current_main_commit": "64b9442f72673189c5d05c423714661572f14a99",
   "current_main_deployment": "dpl_HvtHKbewBYqJvZFyUxJCNwjfBbrU",
@@ -55,7 +55,7 @@
     "scripts/test-vendor-qualification-approval-guard.mjs": "927887ba6aa1f07c0f61cf5145a82d1b64e6cd8244791f5e7685f2992c9e761a"
   },
   "private_storage_cache_reuse": "Previously verified original only when project/id/path/size/MIME/ETag and disk checksums match",
-  "production_migration_approved": false,
+  "production_migration_approved": true,
   "deployment_approved": false,
   "production_migration_executed": false,
   "production_write_requests": 0,
@@ -82,5 +82,6 @@
   "password_session_finished": true,
   "storage_original_recovery": "Known public KS-003 original matched native MD5/size and SHA-256; existing private photo reused from verified cache",
   "approval_guard_tests": 2,
-  "final_live_recheck_required": true
+  "final_live_recheck_required": true,
+  "migration_approval_quote": "Setuju migration kelayakan ke produksi"
 }
