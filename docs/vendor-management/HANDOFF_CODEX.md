@@ -1,57 +1,35 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
-**Migration kelayakan DISETUJUI 12 November; izin deployment frontend belum diberikan.**
-Pengguna menjawab persis: “Setuju migration kelayakan ke produksi”. Izin berlaku
-hanya `202611120001_vendor_qualification_workflow.sql` pada proyek HARMAS
-`uwlxkwyauxwewoexfgwi`, hash
-`c9c487534f8179d459693813d3869d1fe37d61c71ef51ddf7a0e6b74d1afd2e1`.
-Seluruh 22 source pin dan 97 file backup diperiksa lagi sebelum izin dicatat.
-Izin sekali pakai tersimpan privat di `.vercel/qualification-migration-approval.json`;
-saat pencatatan `consumed=false`, belum ada percobaan migration. **Jangan meminta
-persetujuan migration ulang.** Selalu lihat status/consumed/attempted_at sebelum
-melanjutkan atau mencoba ulang; jangan mengulang hasil yang sudah COMMITTED.
-Terminal **HARMAS - Migration Kelayakan Vendor DISETUJUI** dibuka untuk input
-password PostgreSQL baru karena sesi backup telah dibersihkan. Helper melakukan
-live recheck, memperbarui backup dengan sesi sama bila melewati satu jam/berubah,
-lalu menjalankan SQL yang disetujui dalam satu transaksi dan memverifikasi hasil.
-Original privat yang sama dapat dipakai ulang dari cache checksum terverifikasi.
-Tidak ada izin push Git, deployment frontend, akun/fixture produksi atau aktivasi
-vendor. Setelah DB terverifikasi, mintalah persetujuan deployment secara terpisah.
-[Catatan izin](qualification-workflow-evidence/MIGRATION_APPROVAL.json).
-Keterangan menunggu persetujuan pada bagian backup berikut adalah riwayat.
+**Migration kelayakan LIVE — 12 November 2026 15.49 WIB; frontend menunggu izin deploy.**
+Pengguna menyetujui “Setuju migration kelayakan ke produksi” dan mengisi password
+pada terminal migration. Hanya `202611120001`, hash
+`c9c487534f8179d459693813d3869d1fe37d61c71ef51ddf7a0e6b74d1afd2e1`,
+COMMIT pada proyek HARMAS `uwlxkwyauxwewoexfgwi`; status
+`MIGRATION_COMMITTED_VERIFIED` pada 2026-11-12T08:49:08.965Z.
+Izin privat `.vercel/qualification-migration-approval.json` sudah **consumed**.
+**Jangan menjalankan ulang executor migration atau meminta izin migration ulang.**
+Tujuh post-check PASS: RLS, tabel pengajuan kosong, policy SELECT, sembilan trigger
+aktif, unique request aktif, DML aplikasi ditolak dan metadata-only SELECT.
+Snapshot pasca-commit mempertahankan 28 tabel/data/fungsi/ACL/RLS/policy existing,
+tanpa backfill, akun/fixture produksi, aktivasi vendor atau perubahan master/aset.
+Backup `D:\Backups\harmas-pre-qualification-20261112-074846-02e06200`: 149 tabel/1.858 baris,
+97 file Storage (2 privat), full restore/COPY/rehearsal terverifikasi.
+Password sudah dibersihkan; tidak perlu lagi password DB untuk deploy frontend.
+Frontend utama masih `64b9442f` / `dpl_HvtHKbewBYqJvZFyUxJCNwjfBbrU`;
+dropdown manual lama kini ditolak server. Perlu deployment frontend baru setelah
+persetujuan terpisah. Belum ada izin deployment/push, upload atau promosi baru.
+Artifact terisolasi commit `156d67bb` (termasuk PIC `b022842f`) siap;
+17 file statis di-hash ulang, 14 aset terpilih, seluruh pemeriksaan PASS.
+Ofissio, keputusan/aktivasi, peta gratis/satelit tetap ada; perubahan peta yang belum
+di-commit tidak disertakan. Setelah izin deploy, stage artifact production yang
+sama tanpa domain, verifikasi hash/guard/PWA, lalu promosikan dan UAT pengguna.
+Jangan promosikan staging lama atau cloud rebuild dengan env placeholder.
+[Bukti migration](qualification-workflow-evidence/PRODUCTION_MIGRATION_CHECKS.json),
+[catatan izin](qualification-workflow-evidence/MIGRATION_APPROVAL.json),
+[artifact](qualification-workflow-evidence/ARTIFACT_RECHECK.json),
+[kesiapan](qualification-workflow-evidence/RELEASE_PREPARATION.json).
 
-**Rilis kelayakan/PIC: preflight dan backup terverifikasi 12 November; menunggu izin migration.**
-Pengguna mengisi PGPASSWORD untuk tahap READ ONLY. Produksi Fase 1–5 + Ofissio
-lulus pemeriksaan source fungsi/ACL/RLS dan 28 tabel baseline. Backup terbaru
-`D:\Backups\harmas-pre-qualification-20261112-074846-02e06200`: **149 tabel/1.858 baris**, full logical COPY restore,
-rehearsal migration/rollback dua kali, guard baseline stale PASS; clone dihentikan.
-**97/97 file Storage** lengkap: 95 publik + 2 privat, semuanya diverifikasi SHA-256.
-Foto privat lama dipakai ulang hanya setelah identitas/ETag cocok. Acuan privat
-KS-003 baru 86.460 byte cocok persis ukuran/native MD5 dan SHA-256 original publik
-yang telah tersedia di fixture; diimpor ke backup tanpa meminta key atau unduhan.
-Bucket tetap privat. Backup dump SHA-256 `195c8fb1f118aa5c668cecde9027f362a97af58cd27d7136c938b2e31183d946`.
-Tidak ada migration produksi, fixture/akun baru, push atau deploy. Password sesi
-backup telah dibersihkan. **Belum ada persetujuan migration baru atau deployment**;
-jangan menganggap pengisian password backup sebagai izin menulis produksi.
-SQL tetap `202611120001`, hash `c9c487534f8179d459693813d3869d1fe37d61c71ef51ddf7a0e6b74d1afd2e1`.
-Helper `apply-approved-vendor-qualification.mjs` dan terminal migration baru siap,
-tetapi tidak boleh dijalankan sebelum izin eksplisit; dua entry point diuji
-menolak start tanpa approval file, sebelum kredensial/koneksi. Setelah disetujui,
-rekam izin sekali pakai dengan quote, target, SQL, seluruh 22 source pin dan backup;
-input password baru diperlukan. Executor recheck live dan refresh backup bila stale,
-mengonsumsi izin tepat sebelum percobaan tulis, kemudian verifikasi COMMIT dan RLS.
-Status outcome ambigu/consumed tidak boleh diulang secara buta. Gunakan helper baru,
-bukan approval Ofissio/Fase 4–5 yang telah dikonsumsi. Finisher file tidak memerlukan
-SQL/password; tujuan report dikoreksi ke qualification-workflow-evidence, tanpa
-mengubah SQL atau read-only preflight. Rincian revisi source pin ada pada laporan.
-Artifact terisolasi commit `156d67bb` (PIC `b022842f`) tetap siap, belum upload;
-14 aset terpilih, peta gratis/satelit dan Ofissio utuh, perubahan peta belum commit
-tidak disertakan. Domain utama masih rilis `64b9442f`. Setelah DB diverifikasi,
-deployment frontend memerlukan persetujuan terpisah; jangan push Git.
-[Backup](qualification-workflow-evidence/BACKUP_READINESS.json),
-[pemulihan original](qualification-workflow-evidence/PRIVATE_STORAGE_RECOVERY.json),
-[guard izin](qualification-workflow-evidence/APPROVAL_GUARD_TESTS.json),
-[kesiapan/source pins](qualification-workflow-evidence/RELEASE_PREPARATION.json).
+**Catatan implementasi berikut adalah riwayat sebelum migration produksi:**
 
 **Kelayakan otomatis & Ajukan Persetujuan — selesai lokal 12 November; BELUM produksi.**
 User meminta menghilangkan risiko staf lupa mengganti status. Dropdown kelayakan

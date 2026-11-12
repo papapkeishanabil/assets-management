@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-11-12T08:49:08.965Z",
+  "target": "https://uwlxkwyauxwewoexfgwi.supabase.co",
+  "sql_files": [
+    {
+      "file": "supabase/migrations/202611120001_vendor_qualification_workflow.sql",
+      "sha256": "c9c487534f8179d459693813d3869d1fe37d61c71ef51ddf7a0e6b74d1afd2e1"
+    }
+  ],
+  "backup_directory": "D:\\Backups\\harmas-pre-qualification-20261112-074846-02e06200",
+  "database_dump_sha256": "195c8fb1f118aa5c668cecde9027f362a97af58cd27d7136c938b2e31183d946",
+  "logical_restore_tables": 149,
+  "logical_restore_rows": 1858,
+  "storage_blob_backup_verified": true,
+  "storage_blobs": 97,
+  "baseline_tables_verified": 28,
+  "existing_data_security_and_policies_unchanged": true,
+  "production_migration_executed": true,
+  "production_commit_confirmed": true,
+  "post_checks": {
+    "requests_rls": true,
+    "requests_empty": true,
+    "policy_complete": true,
+    "triggers_enabled": true,
+    "active_request_unique": true,
+    "request_writes_revoked": true,
+    "application_metadata_only": true
+  },
+  "business_fixture_created": false,
+  "accounts_created": false,
+  "git_push": false,
+  "frontend_promoted": false
+}

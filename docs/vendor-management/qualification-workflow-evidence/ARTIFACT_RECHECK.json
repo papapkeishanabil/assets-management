@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-11-12T08:51:07.075Z",
+  "feature_commit": "156d67bb18f356e7633e3755f0b409dcf3a49ced",
+  "project_id": "prj_2MBxDEiNjz80jfB2L0dQ55hUbG0P",
+  "team_id": "team_gulGpJeEXpB77MplKv8w4Ilo",
+  "artifact_checks": {
+    "public_config_valid": true,
+    "qualification_submission": true,
+    "qualification_refresh": true,
+    "qualification_queue": true,
+    "qualification_cta": true,
+    "pic_defaults": true,
+    "satellite_map": true,
+    "ofissio_catalog": true,
+    "ofissio_reference": true,
+    "samples": true,
+    "decisions": true,
+    "activation": true,
+    "free_maps": true,
+    "no_private_artifacts": true
+  },
+  "static_files_rehashed": 17,
+  "selected_assets": 14,
+  "current_main_deployment": "dpl_HvtHKbewBYqJvZFyUxJCNwjfBbrU",
+  "current_main_commit": "64b9442f72673189c5d05c423714661572f14a99",
+  "local_uncommitted_map_edits_excluded": [
+    "src/components/vendor/VendorMap.jsx",
+    "src/lib/vendor-map-loader.js"
+  ],
+  "deployed": false,
+  "deployment_approved": false,
+  "git_push": false
+}

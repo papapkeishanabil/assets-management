@@ -33,6 +33,9 @@
     "scripts/start-vendor-qualification-migration.mjs": "d1acd509ef0012adf4096bafc56af86f5b322287d286722815d653a22f7be2ec",
     "scripts/test-vendor-qualification-approval-guard.mjs": "927887ba6aa1f07c0f61cf5145a82d1b64e6cd8244791f5e7685f2992c9e761a"
   },
-  "consumed": false,
-  "scope": "Only migration 202611120001; no frontend deployment, Git push, business fixtures, account creation or vendor activation"
+  "consumed": true,
+  "scope": "Only migration 202611120001; no frontend deployment, Git push, business fixtures, account creation or vendor activation",
+  "attempted_at": "2026-11-12T08:48:28.942Z",
+  "production_commit_confirmed": true,
+  "production_verified_at": "2026-11-12T08:49:08.965Z"
 }
