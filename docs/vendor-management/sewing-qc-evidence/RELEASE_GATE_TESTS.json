@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-11-13T02:16:15.271Z",
+  "target": "harmas-ofissio-restore-20261111-05d1c5e6",
+  "network": "none",
+  "original_backup_baseline_restored": true,
+  "production_accessed": false,
+  "results": [
+    {
+      "check": "Installed qualification Phase 4/5 and Ofissio preflight passes with 29 protected baseline tables",
+      "pass": true
+    },
+    {
+      "check": "Stale baseline stops before DDL and leaves no guides",
+      "pass": true
+    },
+    {
+      "check": "Atomic instrument commits only reviewed rubric changes and all eight SQL postchecks pass",
+      "pass": true
+    },
+    {
+      "check": "Idempotent migration replay preserves all existing data owners ACL policies and qualification workflow",
+      "pass": true
+    },
+    {
+      "check": "Postchecks detect a weakened guide SELECT policy",
+      "pass": true
+    },
+    {
+      "check": "Post-validation rejects unreviewed recording function changes",
+      "pass": true
+    },
+    {
+      "check": "Rollback twice restores the complete installed baseline and removes only new rubric objects",
+      "pass": true
+    },
+    {
+      "check": "Backup driver uses read-only production connections and keeps DDL on offline clone",
+      "pass": true
+    }
+  ]
+}

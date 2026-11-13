@@ -1,5 +1,27 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Persiapan rilis rubrik Jahit — 13 November: staging READY, produksi belum dipromosikan.**
+Pengguna meminta “deploy”; izin deployment frontend ini tetap berlaku. Jangan
+meminta ulang izin frontend setelah migration; izin migration `202611120002`
+masih harus diberikan terpisah setelah backup terverifikasi. Tidak ada izin push.
+Artifact commit `acd87933b7b82f7c97772cf2b72afd4f4bf85aa0` dibangun terisolasi dengan
+dua env publik tervalidasi, mempertahankan Ofissio, kelayakan/PIC dan peta satelit.
+Deployment staging production tanpa domain: `dpl_Dgx9E54QU5kwdppRtH44zxvdbb4e` /
+`harmas-asset-management-f3ybpzjhm.vercel.app`. Domain utama tetap
+`dpl_ECvEzYZK4Bf59fPqi6WuQbMANRpy` / `156d67bb`. Jangan promosikan sebelum DB siap.
+Delapan gerbang rilis offline PASS; body/ACL/owner/RLS yang diperiksa mencakup
+29 tabel baseline termasuk pengajuan kelayakan yang sudah terpasang. Clone lama
+belum memiliki Ofissio/kelayakan; setup rehearsal sementara sudah dipulihkan.
+Helper baru hanya backup/preflight READ ONLY; executor migration baru belum dibuat.
+Terminal “HARMAS - Backup Rubrik Jahit - READ ONLY” menunggu password PostgreSQL
+HARMAS. Cek `.vercel/sewing-qc-release-status.json` untuk state terbaru; jangan
+menganggap backup sudah berjalan/lulus hanya karena terminal dibuka. Password
+ditangani tersembunyi, di memori, dibersihkan setelah proses; jangan ambil key legacy.
+Helper lama/izin migration kelayakan yang consumed tidak boleh digunakan ulang.
+[Persiapan dan pin sumber](sewing-qc-evidence/RELEASE_PREPARATION.json),
+[8 gerbang rilis](sewing-qc-evidence/RELEASE_GATE_TESTS.json),
+[artifact](sewing-qc-evidence/FRONTEND_PREFLIGHT.json).
+
 **Rubrik QC Jahit, bahan HARMAS — selesai lokal 12 November; BELUM migration/deploy.**
 User menegaskan bahan disediakan HARMAS, lalu meminta “perbaiki”. Enam parameter
 kontekstual: Kesesuaian Model & Detail, Ketepatan Ukuran, Kualitas Jahitan,

@@ -1,5 +1,12 @@
 # Rubrik QC jasa jahit dengan bahan HARMAS
 
+Pembaruan 13 November: pengguna menyetujui deployment dengan “deploy”. Artifact
+commit `acd87933` sudah di staging production tanpa domain, deployment
+`dpl_Dgx9E54QU5kwdppRtH44zxvdbb4e`. Main belum dipromosikan; migration tetap memerlukan
+izin terpisah sesudah backup terbaru. Izin frontend ini tidak perlu diminta ulang.
+Delapan gerbang rilis offline lulus; helper backup read-only baru menunggu password
+pada terminal tersembunyi. [Status dan pin sumber](sewing-qc-evidence/RELEASE_PREPARATION.json).
+
 Status 12 November 2026: **selesai lokal, belum migration produksi atau deployment**.
 Pengguna menjelaskan bahwa bahan disediakan HARMAS dan meminta rubrik diperbaiki.
 

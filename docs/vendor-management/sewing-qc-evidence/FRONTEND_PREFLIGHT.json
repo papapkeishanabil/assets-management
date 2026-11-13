@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-11-13T02:12:05.626Z",
+  "commit": "acd87933b7b82f7c97772cf2b72afd4f4bf85aa0",
+  "project_id": "prj_2MBxDEiNjz80jfB2L0dQ55hUbG0P",
+  "team_id": "team_gulGpJeEXpB77MplKv8w4Ilo",
+  "build_directory": "C:\\Users\\user\\AppData\\Local\\Temp\\harmas-sewing-qc-release-acd87933b7b8",
+  "checks": {
+    "sewing_guides": true,
+    "expected_rubric": true,
+    "sewing_guidance_notice": true,
+    "guide_editor": true,
+    "public_config_valid": true,
+    "qualification_submission": true,
+    "qualification_refresh": true,
+    "qualification_queue": true,
+    "qualification_cta": true,
+    "pic_defaults": true,
+    "satellite_map": true,
+    "ofissio_catalog": true,
+    "ofissio_reference": true,
+    "samples": true,
+    "decisions": true,
+    "activation": true,
+    "free_maps": true,
+    "no_private_artifacts": true
+  },
+  "scanned_files": 86,
+  "entry": "/assets/index-h9OXnBHh.js",
+  "selected": [
+    "/index.html",
+    "/assets/index-h9OXnBHh.js",
+    "/assets/index-Wp_2qkiG.css",
+    "/sw.js",
+    "/assets/leaflet-Dgihpmma.css",
+    "/assets/leaflet-src-BCm-ObcU.js",
+    "/assets/MasterVendorLocationsPanel-CQL7vY28.js",
+    "/assets/vendor-sampling-2dDQvH-3.js",
+    "/assets/VendorApprovalsPage-DkVDbZlh.js",
+    "/assets/VendorDecisionPanel-BR1ax4Oe.js",
+    "/assets/VendorMapPage-CtAZfCmv.js",
+    "/assets/VendorSamplesPage-Bk7abyVy.js",
+    "/assets/VendorSamplesPanel-C01iJ0A5.js",
+    "/assets/VendorSourcingPanel-B9RNa1On.js"
+  ],
+  "excluded_worktree_files": [
+    "src/components/vendor/VendorMap.jsx",
+    "src/lib/vendor-map-loader.js"
+  ],
+  "cloud_environment_changed": false,
+  "production_database_write": false,
+  "git_push": false,
+  "deployed": false
+}
