@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-11-13T03:26:44.811Z",
-  "status": "MIGRATION_LIVE_FRONTEND_BLOCKED_BY_AUTOMATIC_APPROVAL_REVIEW",
+  "checked_at": "2026-11-13T03:30:32.987Z",
+  "status": "MIGRATION_AND_FRONTEND_LIVE_AUTHENTICATED_UAT_PENDING",
   "target": "https://uwlxkwyauxwewoexfgwi.supabase.co",
   "feature_commit": "acd87933b7b82f7c97772cf2b72afd4f4bf85aa0",
-  "current_main_commit": "156d67bb18f356e7633e3755f0b409dcf3a49ced",
-  "current_main_deployment": "dpl_ECvEzYZK4Bf59fPqi6WuQbMANRpy",
+  "current_main_commit": "acd87933b7b82f7c97772cf2b72afd4f4bf85aa0",
+  "current_main_deployment": "dpl_Dgx9E54QU5kwdppRtH44zxvdbb4e",
   "project_id": "prj_2MBxDEiNjz80jfB2L0dQ55hUbG0P",
   "team_id": "team_gulGpJeEXpB77MplKv8w4Ilo",
   "build_directory": "C:\\Users\\user\\AppData\\Local\\Temp\\harmas-sewing-qc-release-acd87933b7b8",
@@ -75,7 +75,7 @@
   "production_migration_executed": true,
   "production_write_requests": 0,
   "uploaded": true,
-  "promoted": false,
+  "promoted": true,
   "git_push": false,
   "staging_deployment": "dpl_Dgx9E54QU5kwdppRtH44zxvdbb4e",
   "staging_url": "https://harmas-asset-management-f3ybpzjhm.vercel.app",
@@ -157,6 +157,15 @@
     "policies_complete": true,
     "unsafe_privileges_revoked": true
   },
-  "exact_frontend_promotion_confirmation_required_by_auto_review": true,
-  "latest_auto_review_rejection": "Production promotion rejected: review did not accept the available prior deploy request as trusted confirmation for exact acd87933 deployment"
+  "exact_frontend_promotion_confirmation_required_by_auto_review": false,
+  "latest_auto_review_rejection": "Production promotion rejected: review did not accept the available prior deploy request as trusted confirmation for exact acd87933 deployment",
+  "frontend_deployment_id": "dpl_Dgx9E54QU5kwdppRtH44zxvdbb4e",
+  "frontend_commit": "acd87933b7b82f7c97772cf2b72afd4f4bf85aa0",
+  "production_frontend_report": "docs/vendor-management/sewing-qc-evidence/PRODUCTION_FRONTEND_CHECKS.json",
+  "previous_main_commit": "156d67bb18f356e7633e3755f0b409dcf3a49ced",
+  "previous_main_deployment": "dpl_ECvEzYZK4Bf59fPqi6WuQbMANRpy",
+  "exact_frontend_promotion_approval_quote": "Setuju promosi acd87933 ke produksi HARMAS",
+  "exact_frontend_promotion_approval_record": "docs/vendor-management/sewing-qc-evidence/EXACT_PROMOTION_APPROVAL.json",
+  "frontend_probe_write_requests": 0,
+  "authenticated_business_uat": false
 }

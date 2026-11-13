@@ -1,5 +1,24 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Rubrik Jahit/HARMAS sudah LIVE — 13 November; input aplikasi dapat dilanjutkan.**
+Setelah auto-review meminta target spesifik, user mengonfirmasi “Setuju promosi
+acd87933 ke produksi HARMAS” pada pertanyaan yang mencantumkan deployment/domain.
+Promosi MCP berhasil tanpa rebuild atau bypass. Main sekarang
+`dpl_Dgx9E54QU5kwdppRtH44zxvdbb4e`, commit
+`acd87933b7b82f7c97772cf2b72afd4f4bf85aa0`, READY.
+**17/17 hash asset, 8/8 SPA/login guard, Auth publik dan bundle PWA PASS**;
+0 error browser dan 0 request tulis probe. Ofissio, kelayakan/PIC dan peta satelit
+tetap tercakup. UAT bisnis setelah login dilakukan pengguna; tidak membuat akun
+atau data dummy produksi. Rubrik baru berlaku QC baru Jahit dengan bahan HARMAS;
+detail/koreksi hasil lama tetap memakai snapshot asli.
+Migration `202611120002` sudah COMMIT/8 postcheck terverifikasi; jangan ulangi atau
+meminta password PostgreSQL untuk frontend. Tidak ada push Git atau perubahan env cloud.
+[Laporan rilis](SEWING_QC_PRODUCTION_RELEASE_20261113.md),
+[bukti frontend](sewing-qc-evidence/PRODUCTION_FRONTEND_CHECKS.json),
+[izin promosi spesifik](sewing-qc-evidence/EXACT_PROMOTION_APPROVAL.json).
+
+**Catatan di bawah adalah checkpoint sebelum promosi berhasil:**
+
 **Migration rubrik LIVE — 13 November 10.23 WIB; frontend tertahan auto-review.**
 `202611120002_vendor_sewing_qc_rubric.sql`, SHA
 `45434d47361ecee6781ffd1717d0e0beec854758f0cde966429083b2c37d1a29`,

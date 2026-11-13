@@ -57,8 +57,7 @@ dan aktivasi operasional adalah tindakan terpisah.
 | 5. Putuskan kelayakan | Direksi/Super Admin | Tinjau hasil profil, lokasi, sampel/QC dan pertimbangan komersial; keputusan Disetujui/Cadangan/Ditolak/Dibekukan disertai alasan | Tersedia di Persetujuan Vendor |
 | 6. Aktifkan untuk operasional | Approver melalui tindakan aktivasi | Persetujuan sah, lokasi utama/GPS/foto dan syarat QC atau pengecualian beralasan; cek duplikasi master dan relasi aset | Tersedia di Persetujuan Vendor |
 
-**Penyesuaian rubrik Jahit — selesai lokal 12 November, belum dirilis.** Setelah
-migration/deployment rubrik disetujui, kategori **Jahit** dengan sumber bahan
+**Penyesuaian rubrik Jahit — sudah aktif 13 November 2026.** Kategori **Jahit** dengan sumber bahan
 **HARMAS** memakai Kesesuaian Model & Detail, Ketepatan Ukuran, Kualitas Jahitan,
 Penanganan Bahan HARMAS, Finishing, serta Ketepatan Pola & Potongan.
 Jenis kain, warna awal dan gramasi adalah spesifikasi bahan HARMAS. Nilai vendor

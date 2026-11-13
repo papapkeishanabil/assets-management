@@ -1,5 +1,9 @@
 # Migration produksi rubrik Jahit — 13 November 2026
 
+Pembaruan: frontend `acd87933` sudah berhasil dipromosikan setelah konfirmasi
+spesifik user. [Laporan rilis lengkap](SEWING_QC_PRODUCTION_RELEASE_20261113.md).
+Bagian kesiapan/promosi berikut merekam checkpoint sebelum konfirmasi tersebut.
+
 Migration `202611120002_vendor_sewing_qc_rubric.sql` berhasil COMMIT dan diverifikasi
 pada 10.23 WIB. Pengguna memberi izin eksplisit “Setuju migration rubrik Jahit ke produksi”.
 SHA-256 SQL: `45434d47361ecee6781ffd1717d0e0beec854758f0cde966429083b2c37d1a29`.

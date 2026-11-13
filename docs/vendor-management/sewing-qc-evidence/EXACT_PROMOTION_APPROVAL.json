@@ -1,0 +1,11 @@
+{
+  "recorded_at": "2026-11-13T03:29:20.018Z",
+  "user_quote": "Setuju promosi acd87933 ke produksi HARMAS",
+  "approved_commit": "acd87933b7b82f7c97772cf2b72afd4f4bf85aa0",
+  "approved_deployment_id": "dpl_Dgx9E54QU5kwdppRtH44zxvdbb4e",
+  "approved_project_id": "prj_2MBxDEiNjz80jfB2L0dQ55hUbG0P",
+  "approved_team_id": "team_gulGpJeEXpB77MplKv8w4Ilo",
+  "approved_domain": "https://harmas-asset-management.vercel.app",
+  "migration_already_committed_verified": true,
+  "git_push_authorized": false
+}

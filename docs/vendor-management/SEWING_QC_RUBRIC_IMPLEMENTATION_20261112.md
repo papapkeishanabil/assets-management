@@ -1,5 +1,9 @@
 # Rubrik QC jasa jahit dengan bahan HARMAS
 
+**Rilis sudah aktif 13 November:** migration dan frontend `acd87933` terverifikasi
+di produksi. Catatan persiapan di bawah adalah riwayat implementasi.
+[Hasil rilis](SEWING_QC_PRODUCTION_RELEASE_20261113.md).
+
 Backup 13 November sudah terverifikasi: 151 tabel/1.889 baris dan 97 file Storage
 (dua privat). Preflight READ ONLY, uji restore/COPY dan rehearsal migration/rollback
 offline lulus; 29 baseline dan security existing tetap utuh. Clone dihentikan dan
