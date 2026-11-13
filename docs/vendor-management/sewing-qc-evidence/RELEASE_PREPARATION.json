@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-11-13T02:19:32.470Z",
-  "status": "STAGING_VERIFIED_BACKUP_CREDENTIAL_REQUIRED",
+  "checked_at": "2026-11-13T02:26:18.552Z",
+  "status": "BACKUP_VERIFIED_WAITING_FOR_EXPLICIT_MIGRATION_APPROVAL",
   "target": "https://uwlxkwyauxwewoexfgwi.supabase.co",
   "feature_commit": "acd87933b7b82f7c97772cf2b72afd4f4bf85aa0",
   "current_main_commit": "156d67bb18f356e7633e3755f0b409dcf3a49ced",
@@ -56,7 +56,10 @@
     "docs/vendor-management/sewing-qc-evidence/BUILD_REVIEW.json": "695ae4907575195b4b97cc8c098d4bc71c01a9986a1e452f738132b9ccdf41be",
     "docs/vendor-management/qualification-workflow-evidence/BUILD_REVIEW.json": "d5b0bb1a520598d4d42f832fe20201c00c076b89a647df1aa179561491612909",
     "docs/vendor-management/ofissio-catalog-evidence/BUILD_AND_REVIEW.json": "5bc826fbebfda6ad93472d104c8741c7bb4ee8bb4ea22c2d877d2e4036c74f91",
-    "docs/vendor-management/phase45-release-evidence/SQL_REVIEW.json": "8ed3418ff2e777b079a4e2d666482fe1d7e6b8bbd33907f385dab4a611d96575"
+    "docs/vendor-management/phase45-release-evidence/SQL_REVIEW.json": "8ed3418ff2e777b079a4e2d666482fe1d7e6b8bbd33907f385dab4a611d96575",
+    "scripts/apply-approved-vendor-sewing-qc.mjs": "b58b7be39bcaf288d67579d9350ae9544a75a01448d56adf38d7e8b2551996dc",
+    "scripts/start-vendor-sewing-qc-migration.mjs": "c21e0f3fd326d6e34f3a81ffd967454167f572f774415756fc2863bc8ea4dfda",
+    "scripts/test-vendor-sewing-qc-approval-guard.mjs": "39f292bc9094efd306f4a7abf8df31b3e4b1c8d79cd18ac65db6fc449c17cbe6"
   },
   "release_gate_tests": 8,
   "database_feature_tests": 34,
@@ -73,5 +76,34 @@
   "staging_url": "https://harmas-asset-management-f3ybpzjhm.vercel.app",
   "staging_assets_verified": 17,
   "staging_routes_verified": 8,
-  "staging_report": "docs/vendor-management/sewing-qc-evidence/STAGING_CHECKS.json"
+  "staging_report": "docs/vendor-management/sewing-qc-evidence/STAGING_CHECKS.json",
+  "backup_attempts": [
+    {
+      "backup_directory": "D:\\Backups\\harmas-pre-sewing-qc-20261113-022251-38916370",
+      "status": "POSTGRES_AUTHENTICATION_REJECTED",
+      "preflight_pass": false,
+      "database_backup_created": false,
+      "production_migration_executed": false,
+      "production_write_requests": 0
+    },
+    {
+      "backup_directory": "D:\\Backups\\harmas-pre-sewing-qc-20261113-022347-14f44657",
+      "status": "BACKUP_VERIFIED",
+      "preflight_pass": true,
+      "database_backup_created": true,
+      "production_migration_executed": false,
+      "production_write_requests": 0
+    }
+  ],
+  "backup_directory": "D:\\Backups\\harmas-pre-sewing-qc-20261113-022347-14f44657",
+  "database_dump_sha256": "7de9b57308f7445038d1cde1e1bc5b40a5fcdd52396dfc6d3f9005ee27a77ac0",
+  "backup_tables": 151,
+  "backup_rows": 1889,
+  "backup_storage_blobs": 97,
+  "backup_private_objects": 2,
+  "production_backup_verified": true,
+  "production_preflight_passed": true,
+  "backup_clone_stopped": true,
+  "baseline_tables_verified": 29,
+  "approval_guard_tests": 2
 }

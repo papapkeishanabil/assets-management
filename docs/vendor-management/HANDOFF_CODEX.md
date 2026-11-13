@@ -1,5 +1,25 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Backup rilis rubrik terverifikasi — 13 November; migration menunggu persetujuan.**
+Percobaan pertama ditolak autentikasi sebelum backup. Input ulang berhasil;
+preflight produksi READ ONLY dan backup logis **151 tabel/1.889 baris** serta
+**97/97 file Storage (dua privat)** terverifikasi. Folder:
+`D:\Backups\harmas-pre-sewing-qc-20261113-022347-14f44657`, dump SHA-256
+`7de9b57308f7445038d1cde1e1bc5b40a5fcdd52396dfc6d3f9005ee27a77ac0`.
+Seluruh COPY tabel dibandingkan, 29 baseline/security dipertahankan, instrumentation
+dan replay/rollback dua kali hanya pada clone offline. Clone sudah dihentikan;
+password sudah dibersihkan. Full restore platform/global roles tidak diklaim.
+Helper eksekusi baru `apply-approved-vendor-sewing-qc.mjs` dan terminal
+`start-vendor-sewing-qc-migration.mjs` sudah disiapkan; dua uji startup menolak
+tanpa izin SEBELUM meminta kredensial/koneksi. 24 pin sumber rilis terkunci.
+**Belum ada file izin migration rubrik; jangan buat tanpa jawaban eksplisit user.**
+Staging `dpl_Dgx9E54QU5kwdppRtH44zxvdbb4e` sudah lulus 17 hash dan delapan guard;
+main masih `156d67bb`. Izin frontend “deploy” tetap berlaku; setelah migration
+disetujui dan terverifikasi, lanjut promosi artifact yang sama tanpa meminta ulang.
+[Bukti backup](sewing-qc-evidence/BACKUP_READINESS.json),
+[guard izin](sewing-qc-evidence/APPROVAL_GUARD_TESTS.json),
+[pin/status](sewing-qc-evidence/RELEASE_PREPARATION.json).
+
 **Persiapan rilis rubrik Jahit — 13 November: staging READY, produksi belum dipromosikan.**
 Pengguna meminta “deploy”; izin deployment frontend ini tetap berlaku. Jangan
 meminta ulang izin frontend setelah migration; izin migration `202611120002`

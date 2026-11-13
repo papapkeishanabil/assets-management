@@ -1,5 +1,12 @@
 # Rubrik QC jasa jahit dengan bahan HARMAS
 
+Backup 13 November sudah terverifikasi: 151 tabel/1.889 baris dan 97 file Storage
+(dua privat). Preflight READ ONLY, uji restore/COPY dan rehearsal migration/rollback
+offline lulus; 29 baseline dan security existing tetap utuh. Clone dihentikan dan
+password dibersihkan. Percobaan autentikasi pertama gagal sebelum backup; percobaan
+ulang berhasil. Helper migration satu izin telah disiapkan dan dua guard startup
+lulus, tetapi belum diberi izin atau dijalankan. [Bukti](sewing-qc-evidence/BACKUP_READINESS.json).
+
 Pembaruan 13 November: pengguna menyetujui deployment dengan “deploy”. Artifact
 commit `acd87933` sudah di staging production tanpa domain, deployment
 `dpl_Dgx9E54QU5kwdppRtH44zxvdbb4e`. Main belum dipromosikan; migration tetap memerlukan

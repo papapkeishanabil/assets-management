@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-11-13T02:25:13.871Z",
+  "target": "https://uwlxkwyauxwewoexfgwi.supabase.co",
+  "backup_directory": "D:\\Backups\\harmas-pre-sewing-qc-20261113-022347-14f44657",
+  "database_dump_sha256": "7de9b57308f7445038d1cde1e1bc5b40a5fcdd52396dfc6d3f9005ee27a77ac0",
+  "logical_restore_tables": 151,
+  "logical_restore_rows": 1889,
+  "baseline_tables_verified": 29,
+  "existing_data_and_security_unchanged": true,
+  "migrations_rehearsed_offline": true,
+  "production_migration_executed": false,
+  "production_write_requests": 0,
+  "storage_blob_backup_verified": true,
+  "private_storage_objects": 2,
+  "supabase_platform_restore_complete": false,
+  "migration_approved": false
+}
