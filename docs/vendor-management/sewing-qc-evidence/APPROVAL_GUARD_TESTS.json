@@ -1,17 +1,22 @@
 {
-  "checked_at": "2026-11-13T02:26:19.626Z",
+  "checked_at": "2026-11-13T02:48:43.435Z",
+  "fault_injected_missing_approval": true,
   "production_accessed": false,
   "credentials_used": false,
-  "approval_created": false,
+  "actual_approval_preserved": true,
   "results": [
     {
       "script": "scripts/apply-approved-vendor-sewing-qc.mjs",
+      "source_sha256": "9d68cb860bc3f00d96d7615d3bf1d6b74adde3286c084a459bcca3e7f08baea5",
       "missing_approval_rejected_before_credentials_or_connection": true,
+      "actual_approval_preserved": true,
       "status_untouched": true
     },
     {
       "script": "scripts/start-vendor-sewing-qc-migration.mjs",
+      "source_sha256": "2b18a76804c28572544e9f2f2761f51f7d3151867ddacd5a89b142ccbe7004b5",
       "missing_approval_rejected_before_credentials_or_connection": true,
+      "actual_approval_preserved": true,
       "status_untouched": true
     }
   ]

@@ -18,12 +18,20 @@ function run(args,input,timeout=180000){const r=spawnSync('docker',args,{input,e
 function production(q,writeMode=false){const options=`-c default_transaction_read_only=${writeMode?'off':'on'} -c client_min_messages=warning -c statement_timeout=120000`;return run(['run','--rm','-i','--env','PGPASSWORD','--env','PGHOST=aws-0-ap-southeast-1.pooler.supabase.com','--env','PGPORT=6543','--env','PGUSER=postgres.uwlxkwyauxwewoexfgwi','--env','PGDATABASE=postgres','--env','PGSSLMODE=require','--env','PGCONNECT_TIMEOUT=20','--env','PGOPTIONS='+options,'postgres:17','psql','-X','-q','-A','-t','-v','ON_ERROR_STOP=1'],writeMode?q:`BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;SET LOCAL timezone='UTC';SET LOCAL search_path=public,pg_temp;${q};ROLLBACK;`).trim();}
 const collect=()=>JSON.parse(production(snapshotSql));
 function backup(){const state=JSON.parse(fs.readFileSync(statusFile,'utf8'));folder=fs.realpathSync(state.backup_directory);assert.match(folder.replaceAll('\\','/'),/^D:\/Backups\/harmas-pre-sewing-qc-\d{8}-\d{6}-[a-f0-9]{8}$/);const m=JSON.parse(fs.readFileSync(path.join(folder,'manifest.json'),'utf8'));assert.equal(m.target,target);assert.equal(m.sha256,hash(fs.readFileSync(path.join(folder,'database.dump'))));assert.ok(m.application_restore_verified&&m.migrations_and_rollbacks_twice_offline&&m.stale_transaction_rejected,'Restore/rehearsal backup belum terverifikasi');assert.ok(m.storage_blob_backup_verified,'Backup Storage belum lengkap; lengkapi file privat melalui Dashboard, lalu verifikasi ulang sebelum migration');assert.ok(same(m.sql_files,approval.sql_files));return m;}
+function diagnose(fresh,manifest,label){
+ write(path.join(folder,'private-final-live-'+label+'.json'),fresh);
+ const previous=manifest.post_dump_baseline;
+ const tables=Object.keys(previous.baseline).filter(name=>!same(previous.baseline[name],fresh.baseline[name])).map(name=>({name,before_count:previous.baseline[name].count,after_count:fresh.baseline[name].count}));
+ const sections=Object.keys(previous).filter(key=>key!=='baseline'&&!same(previous[key],fresh[key]));
+ write('docs/vendor-management/sewing-qc-evidence/FINAL_PREFLIGHT_DIFF.json',{checked_at:new Date().toISOString(),backup_directory:folder,changed_tables:tables,changed_metadata_sections:sections,exact_baseline_matches:same(fresh,previous),production_write_requests:0});
+}
 try{
  let manifest=backup();status('APPROVED_FINAL_READONLY_PREFLIGHT');let fresh=collect(),privileges=JSON.parse(production(privilegesSql));validateBefore(fresh,privileges);
+ diagnose(fresh,manifest,'initial');
  const age=Date.now()-Date.parse(manifest.started_at);
  if(age<0||age>=3600000||!same(fresh,manifest.post_dump_baseline)){
   // Refresh under the same password session; still strictly READ ONLY against production.
-  const refreshed=spawnSync(process.execPath,['scripts/backup-vendor-sewing-qc-release.mjs'],{env:process.env,stdio:'inherit',timeout:1200000});assert.equal(refreshed.status,0,'Backup refresh failed; no migration attempted');manifest=backup();fresh=collect();privileges=JSON.parse(production(privilegesSql));validateBefore(fresh,privileges);
+  const refreshed=spawnSync(process.execPath,['scripts/backup-vendor-sewing-qc-release.mjs'],{env:process.env,stdio:'inherit',timeout:1200000});assert.equal(refreshed.status,0,'Backup refresh failed; no migration attempted');manifest=backup();fresh=collect();privileges=JSON.parse(production(privilegesSql));validateBefore(fresh,privileges);diagnose(fresh,manifest,'refreshed');
  }
  assert.ok(same(fresh,manifest.post_dump_baseline),'Live baseline differs from verified backup');assert.ok(Date.now()-Date.parse(manifest.started_at)<3600000,'Verified backup too old');
  const blobManifest=JSON.parse(fs.readFileSync(path.join(folder,'storage-backup-manifest.json'),'utf8'));for(const f of blobManifest.objects){assert.match(f.file,/^[a-f0-9]{64}\.blob$/);assert.equal(hash(fs.readFileSync(path.join(folder,'storage-blobs',f.file))),f.sha256,'Backup blob changed');}

@@ -1,5 +1,27 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Migration rubrik DISETUJUI — 13 November; belum dieksekusi, tinjau baseline.**
+User menjawab “Setuju migration rubrik Jahit ke produksi”. Izin privat baru ada
+di `.vercel/sewing-qc-migration-approval.json`, **consumed=false**; jangan minta
+persetujuan migration/frontend ulang. Dua final preflight berhenti SEBELUM DDL
+karena baseline berubah. Tambahan sampel/lokasi saat backup pertama teramati;
+perbedaan pada pemeriksaan kedua belum terdiagnosis dan tidak boleh diasumsikan.
+Backup terbaru `D:\Backups\harmas-pre-sewing-qc-20261113-024126-5a43311d`: 151 tabel/
+1.905 baris, 98/98 file Storage (3 privat), clone restore/rehearsal lulus dan berhenti.
+Satu foto Ofissio tambahan direkonstruksi dari URL publik yang tersimpan di backup,
+cocok ukuran/SHA-256/ETag MD5; tidak membuka bucket atau memakai service key.
+Input HARMAS sudah dijeda user. Helper menulis snapshot final privat dan ringkasan
+`FINAL_PREFLIGHT_DIFF.json` agar penyebab mismatch dapat dibedakan dari perubahan data.
+Sesi terminal baru PID 21348 menunggu password; bila preflight gagal sebelum DDL,
+password ditahan hanya di memori maksimal 10 menit sambil menunggu review nonce
+di `.vercel/sewing-qc-review-session.json`. Jangan membaca password/process memory.
+Retry hanya lewat nonce dan action `retry-same-approved-migration`; user consent,
+SQL hash, source pins serta seluruh preflight tetap diperiksa. Tidak ada retry jika
+DDL pernah dicoba/izin consumed. SQL migration/guard DB tidak diubah.
+Tiga helper direvisi hanya diagnostik/sesi/test fault-injection; pin revisi dicatat
+pada RELEASE_PREPARATION dan izin privat diperbarui tanpa mengubah SQL yang disetujui.
+Staging/main tetap seperti catatan sebelumnya; jangan promosikan sampai migration PASS.
+
 **Backup rilis rubrik terverifikasi — 13 November; migration menunggu persetujuan.**
 Percobaan pertama ditolak autentikasi sebelum backup. Input ulang berhasil;
 preflight produksi READ ONLY dan backup logis **151 tabel/1.889 baris** serta

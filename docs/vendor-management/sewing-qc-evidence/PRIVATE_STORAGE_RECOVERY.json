@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-11-13T02:39:54.362Z",
+  "source": "Public Ofissio original URL recorded in offline backup",
+  "source_image_url": "https://woo.ofissio.com/wp-content/uploads/2026/10/white-utility-shirt-product-template-1.webp",
+  "bytes": 43344,
+  "sha256": "45658f4ef1a8af5201e77aa7169b1f74315c10be1e669148e5b20ed6d8593479",
+  "storage_etag_md5_matches": true,
+  "reference_sha256_matches": true,
+  "production_database_accessed": false,
+  "private_bucket_access_changed": false,
+  "credentials_used": false
+}

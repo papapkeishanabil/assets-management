@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-11-13T02:26:18.552Z",
-  "status": "BACKUP_VERIFIED_WAITING_FOR_EXPLICIT_MIGRATION_APPROVAL",
+  "checked_at": "2026-11-13T02:48:43.064Z",
+  "status": "APPROVED_WAITING_FOR_DIAGNOSTIC_PASSWORD_SESSION",
   "target": "https://uwlxkwyauxwewoexfgwi.supabase.co",
   "feature_commit": "acd87933b7b82f7c97772cf2b72afd4f4bf85aa0",
   "current_main_commit": "156d67bb18f356e7633e3755f0b409dcf3a49ced",
@@ -57,16 +57,16 @@
     "docs/vendor-management/qualification-workflow-evidence/BUILD_REVIEW.json": "d5b0bb1a520598d4d42f832fe20201c00c076b89a647df1aa179561491612909",
     "docs/vendor-management/ofissio-catalog-evidence/BUILD_AND_REVIEW.json": "5bc826fbebfda6ad93472d104c8741c7bb4ee8bb4ea22c2d877d2e4036c74f91",
     "docs/vendor-management/phase45-release-evidence/SQL_REVIEW.json": "8ed3418ff2e777b079a4e2d666482fe1d7e6b8bbd33907f385dab4a611d96575",
-    "scripts/apply-approved-vendor-sewing-qc.mjs": "b58b7be39bcaf288d67579d9350ae9544a75a01448d56adf38d7e8b2551996dc",
-    "scripts/start-vendor-sewing-qc-migration.mjs": "c21e0f3fd326d6e34f3a81ffd967454167f572f774415756fc2863bc8ea4dfda",
-    "scripts/test-vendor-sewing-qc-approval-guard.mjs": "39f292bc9094efd306f4a7abf8df31b3e4b1c8d79cd18ac65db6fc449c17cbe6"
+    "scripts/apply-approved-vendor-sewing-qc.mjs": "9d68cb860bc3f00d96d7615d3bf1d6b74adde3286c084a459bcca3e7f08baea5",
+    "scripts/start-vendor-sewing-qc-migration.mjs": "2b18a76804c28572544e9f2f2761f51f7d3151867ddacd5a89b142ccbe7004b5",
+    "scripts/test-vendor-sewing-qc-approval-guard.mjs": "af5fbab475ed7b7a57d4fb150cc60e39cb7ec11ebfb0fa423ff3cfa5d168f96a"
   },
   "release_gate_tests": 8,
   "database_feature_tests": 34,
   "browser_feature_tests": 10,
   "deployment_approved": true,
   "deployment_approval_quote": "deploy",
-  "production_migration_approved": false,
+  "production_migration_approved": true,
   "production_migration_executed": false,
   "production_write_requests": 0,
   "uploaded": true,
@@ -95,15 +95,38 @@
       "production_write_requests": 0
     }
   ],
-  "backup_directory": "D:\\Backups\\harmas-pre-sewing-qc-20261113-022347-14f44657",
-  "database_dump_sha256": "7de9b57308f7445038d1cde1e1bc5b40a5fcdd52396dfc6d3f9005ee27a77ac0",
+  "backup_directory": "D:\\Backups\\harmas-pre-sewing-qc-20261113-024126-5a43311d",
+  "database_dump_sha256": "063efc43ca6061424bd23b03def6d8d57b5b76199daa13fac25e1e73c466924b",
   "backup_tables": 151,
-  "backup_rows": 1889,
-  "backup_storage_blobs": 97,
-  "backup_private_objects": 2,
+  "backup_rows": 1905,
+  "backup_storage_blobs": 98,
+  "backup_private_objects": 3,
   "production_backup_verified": true,
   "production_preflight_passed": true,
   "backup_clone_stopped": true,
   "baseline_tables_verified": 29,
-  "approval_guard_tests": 2
+  "approval_guard_tests": 2,
+  "migration_approval_quote": "Setuju migration rubrik Jahit ke produksi",
+  "migration_approval_consumed": false,
+  "final_live_recheck_required": true,
+  "source_pin_revisions": [
+    {
+      "file": "scripts/apply-approved-vendor-sewing-qc.mjs",
+      "previous_sha256": "b58b7be39bcaf288d67579d9350ae9544a75a01448d56adf38d7e8b2551996dc",
+      "sha256": "9d68cb860bc3f00d96d7615d3bf1d6b74adde3286c084a459bcca3e7f08baea5",
+      "reason": "Add sanitized preflight diagnostics, retain masked password only during reviewed retry window, and non-destructive startup guard testing; migration SQL and all DB guards unchanged"
+    },
+    {
+      "file": "scripts/start-vendor-sewing-qc-migration.mjs",
+      "previous_sha256": "c21e0f3fd326d6e34f3a81ffd967454167f572f774415756fc2863bc8ea4dfda",
+      "sha256": "2b18a76804c28572544e9f2f2761f51f7d3151867ddacd5a89b142ccbe7004b5",
+      "reason": "Add sanitized preflight diagnostics, retain masked password only during reviewed retry window, and non-destructive startup guard testing; migration SQL and all DB guards unchanged"
+    },
+    {
+      "file": "scripts/test-vendor-sewing-qc-approval-guard.mjs",
+      "previous_sha256": "39f292bc9094efd306f4a7abf8df31b3e4b1c8d79cd18ac65db6fc449c17cbe6",
+      "sha256": "af5fbab475ed7b7a57d4fb150cc60e39cb7ec11ebfb0fa423ff3cfa5d168f96a",
+      "reason": "Add sanitized preflight diagnostics, retain masked password only during reviewed retry window, and non-destructive startup guard testing; migration SQL and all DB guards unchanged"
+    }
+  ]
 }
