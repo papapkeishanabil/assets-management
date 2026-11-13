@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-11-13T03:23:13.311Z",
+  "target": "https://uwlxkwyauxwewoexfgwi.supabase.co",
+  "sql_files": [
+    {
+      "file": "supabase/migrations/202611120002_vendor_sewing_qc_rubric.sql",
+      "sha256": "45434d47361ecee6781ffd1717d0e0beec854758f0cde966429083b2c37d1a29"
+    }
+  ],
+  "backup_directory": "D:\\Backups\\harmas-pre-sewing-qc-20261113-032141-03723c98",
+  "database_dump_sha256": "e4559f80ab12a211e1b1e7b8983e3c99352058d0bd054348234cfd1a9849cb8c",
+  "logical_restore_tables": 150,
+  "logical_restore_rows": 1922,
+  "storage_blob_backup_verified": true,
+  "storage_blobs": 98,
+  "baseline_tables_verified": 29,
+  "existing_data_owners_acls_policies_and_guards_preserved": true,
+  "reviewed_recording_function_change_only": true,
+  "production_migration_executed": true,
+  "production_commit_confirmed": true,
+  "confirmation_method": "commit_marker_and_postchecks",
+  "recovered_previously_committed_migration": false,
+  "post_checks": {
+    "guides_rls": true,
+    "sewing_scope": true,
+    "helper_source": true,
+    "private_helper": true,
+    "six_seed_guides": true,
+    "recording_source": true,
+    "policies_complete": true,
+    "unsafe_privileges_revoked": true
+  },
+  "business_fixture_created": false,
+  "accounts_created": false,
+  "git_push": false,
+  "frontend_promoted": false
+}

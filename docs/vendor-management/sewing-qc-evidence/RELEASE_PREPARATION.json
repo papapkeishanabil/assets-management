@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-11-13T02:48:43.064Z",
-  "status": "APPROVED_WAITING_FOR_DIAGNOSTIC_PASSWORD_SESSION",
+  "checked_at": "2026-11-13T03:26:44.811Z",
+  "status": "MIGRATION_LIVE_FRONTEND_BLOCKED_BY_AUTOMATIC_APPROVAL_REVIEW",
   "target": "https://uwlxkwyauxwewoexfgwi.supabase.co",
   "feature_commit": "acd87933b7b82f7c97772cf2b72afd4f4bf85aa0",
   "current_main_commit": "156d67bb18f356e7633e3755f0b409dcf3a49ced",
@@ -59,7 +59,12 @@
     "docs/vendor-management/phase45-release-evidence/SQL_REVIEW.json": "8ed3418ff2e777b079a4e2d666482fe1d7e6b8bbd33907f385dab4a611d96575",
     "scripts/apply-approved-vendor-sewing-qc.mjs": "9d68cb860bc3f00d96d7615d3bf1d6b74adde3286c084a459bcca3e7f08baea5",
     "scripts/start-vendor-sewing-qc-migration.mjs": "2b18a76804c28572544e9f2f2761f51f7d3151867ddacd5a89b142ccbe7004b5",
-    "scripts/test-vendor-sewing-qc-approval-guard.mjs": "af5fbab475ed7b7a57d4fb150cc60e39cb7ec11ebfb0fa423ff3cfa5d168f96a"
+    "scripts/test-vendor-sewing-qc-approval-guard.mjs": "545fb13c8ecfd25ad85cde3a47aa2862df0c0f9d50c97f9983256ba194cb7b6a",
+    "scripts/retry-approved-vendor-sewing-qc-file.mjs": "fc68b5d996fa9f4b3ba23099e5ab6db074cf0efe49954e65e56cedd1377704ce",
+    "scripts/vendor-sewing-qc-cached-instrument.mjs": "d65e42aaeded7eeb248dc2c12a6eba13b3b06edff537450b8e002f7bf6a8d60d",
+    "scripts/test-vendor-sewing-qc-cached-guard.mjs": "c9af46701cff70a85c05fc65376b9f809db5c98d18561b7ff773b9a3ef064af7",
+    "scripts/apply-approved-vendor-sewing-qc-final.mjs": "7a3d9df7f17249bdb733bffb33124125d043a2cafaf78e84236931aad814d402",
+    "scripts/start-vendor-sewing-qc-final.mjs": "0e90121cfb77d2bf5a348aae88188b4929e9f1f732079933c5107468fd3890f1"
   },
   "release_gate_tests": 8,
   "database_feature_tests": 34,
@@ -67,7 +72,7 @@
   "deployment_approved": true,
   "deployment_approval_quote": "deploy",
   "production_migration_approved": true,
-  "production_migration_executed": false,
+  "production_migration_executed": true,
   "production_write_requests": 0,
   "uploaded": true,
   "promoted": false,
@@ -95,20 +100,20 @@
       "production_write_requests": 0
     }
   ],
-  "backup_directory": "D:\\Backups\\harmas-pre-sewing-qc-20261113-024126-5a43311d",
-  "database_dump_sha256": "063efc43ca6061424bd23b03def6d8d57b5b76199daa13fac25e1e73c466924b",
-  "backup_tables": 151,
-  "backup_rows": 1905,
+  "backup_directory": "D:\\Backups\\harmas-pre-sewing-qc-20261113-032141-03723c98",
+  "database_dump_sha256": "e4559f80ab12a211e1b1e7b8983e3c99352058d0bd054348234cfd1a9849cb8c",
+  "backup_tables": 150,
+  "backup_rows": 1922,
   "backup_storage_blobs": 98,
   "backup_private_objects": 3,
   "production_backup_verified": true,
   "production_preflight_passed": true,
   "backup_clone_stopped": true,
   "baseline_tables_verified": 29,
-  "approval_guard_tests": 2,
+  "approval_guard_tests": 4,
   "migration_approval_quote": "Setuju migration rubrik Jahit ke produksi",
-  "migration_approval_consumed": false,
-  "final_live_recheck_required": true,
+  "migration_approval_consumed": true,
+  "final_live_recheck_required": false,
   "source_pin_revisions": [
     {
       "file": "scripts/apply-approved-vendor-sewing-qc.mjs",
@@ -127,6 +132,31 @@
       "previous_sha256": "39f292bc9094efd306f4a7abf8df31b3e4b1c8d79cd18ac65db6fc449c17cbe6",
       "sha256": "af5fbab475ed7b7a57d4fb150cc60e39cb7ec11ebfb0fa423ff3cfa5d168f96a",
       "reason": "Add sanitized preflight diagnostics, retain masked password only during reviewed retry window, and non-destructive startup guard testing; migration SQL and all DB guards unchanged"
+    },
+    {
+      "file": "scripts/test-vendor-sewing-qc-approval-guard.mjs",
+      "previous_sha256": "af5fbab475ed7b7a57d4fb150cc60e39cb7ec11ebfb0fa423ff3cfa5d168f96a",
+      "sha256": "545fb13c8ecfd25ad85cde3a47aa2862df0c0f9d50c97f9983256ba194cb7b6a",
+      "reason": "Extend non-destructive startup guard test to outcome-inspection/final helpers"
     }
-  ]
+  ],
+  "previous_attempt_committed": false,
+  "cached_guard_tests": 5,
+  "source_pins_count": 29,
+  "final_authorization_consumed": true,
+  "last_attempt_commit_confirmed": true,
+  "last_attempt_requires_readonly_inspection": false,
+  "production_commit_confirmed": true,
+  "production_migration_postchecks": {
+    "guides_rls": true,
+    "sewing_scope": true,
+    "helper_source": true,
+    "private_helper": true,
+    "six_seed_guides": true,
+    "recording_source": true,
+    "policies_complete": true,
+    "unsafe_privileges_revoked": true
+  },
+  "exact_frontend_promotion_confirmation_required_by_auto_review": true,
+  "latest_auto_review_rejection": "Production promotion rejected: review did not accept the available prior deploy request as trusted confirmation for exact acd87933 deployment"
 }

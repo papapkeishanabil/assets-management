@@ -1,0 +1,32 @@
+{
+  "target": "https://uwlxkwyauxwewoexfgwi.supabase.co",
+  "basis": "RECOVER_OR_CONTINUE_SAME_APPROVED_MIGRATION",
+  "explicit_user_approval": true,
+  "user_quote": "Setuju migration rubrik Jahit ke produksi",
+  "consumed": true,
+  "recorded_at": "2026-11-13T03:20:17.887Z",
+  "previous_authorizations": [
+    {
+      "file": ".vercel/sewing-qc-migration-approval.json",
+      "sha256": "0dff683526bf2a5fd5d3389f913005d7812a062ff1c3e27e867a7078d2bd90f8"
+    },
+    {
+      "file": ".vercel/sewing-qc-file-retry-authorization.json",
+      "sha256": "d6223a1df9861b5e974961797d5ca58dbe486966544c7dca0f718ef088c91949"
+    }
+  ],
+  "sql_files": [
+    {
+      "file": "supabase/migrations/202611120002_vendor_sewing_qc_rubric.sql",
+      "sha256": "45434d47361ecee6781ffd1717d0e0beec854758f0cde966429083b2c37d1a29"
+    }
+  ],
+  "backup_directory": "D:\\Backups\\harmas-pre-sewing-qc-20261113-032141-03723c98",
+  "inspection_first": true,
+  "sql_migration_file_unchanged": true,
+  "postcheck_snapshot_cached_once": true,
+  "frontend_deployment_already_approved": true,
+  "git_push_authorized": false,
+  "attempted_at": "2026-11-13T03:23:00.973Z",
+  "production_commit_confirmed": true
+}

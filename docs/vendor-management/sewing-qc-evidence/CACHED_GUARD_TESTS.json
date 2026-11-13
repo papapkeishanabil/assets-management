@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-11-13T03:19:27.292Z",
+  "target": "harmas-sewing-qc-restore-20261113-443bb572",
+  "network": "none",
+  "production_accessed": false,
+  "sql_migration_file_changed": false,
+  "checks_removed": false,
+  "results": [
+    {
+      "check": "Cached snapshot preserves all eight postchecks and migration runs inside rolled-back transaction",
+      "pass": true
+    },
+    {
+      "check": "Existing row-data changes are rejected",
+      "pass": true
+    },
+    {
+      "check": "Existing RLS changes are rejected",
+      "pass": true
+    },
+    {
+      "check": "Weakened new SELECT policy is rejected",
+      "pass": true
+    },
+    {
+      "check": "Complete clone baseline restored after every positive and negative test",
+      "pass": true
+    }
+  ]
+}

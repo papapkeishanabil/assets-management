@@ -1,5 +1,56 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Migration rubrik LIVE — 13 November 10.23 WIB; frontend tertahan auto-review.**
+`202611120002_vendor_sewing_qc_rubric.sql`, SHA
+`45434d47361ecee6781ffd1717d0e0beec854758f0cde966429083b2c37d1a29`,
+COMMIT terkonfirmasi 2026-11-13T03:23:13.311Z. **8/8 postcheck PASS**, baseline 29
+tabel/data/owner/ACL/policy/guard dipertahankan. Hanya perubahan RPC rubrik yang
+direview terpasang; hasil QC lama/master parameter tidak diubah. Jangan ulangi SQL.
+Backup final `D:\Backups\harmas-pre-sewing-qc-20261113-032141-03723c98`: restore
+150 tabel/1.922 baris dan 98 file Storage terverifikasi, clone sudah dihentikan.
+Ketiga record izin eksekusi sebelumnya sudah consumed; jangan reset atau minta
+password PostgreSQL lagi untuk frontend. Fase database selesai.
+Staging production READY `dpl_Dgx9E54QU5kwdppRtH44zxvdbb4e`, feature `acd87933`,
+17 hash/8 guard staging lulus; main masih `dpl_ECvEzYZK4Bf59fPqi6WuQbMANRpy` /
+`156d67bb`. **Dua permintaan promosi MCP ditolak pemeriksaan persetujuan otomatis**:
+review menganggap izin tepercaya hanya untuk 156d67bb dan tidak menerima catatan
+agen mengenai permintaan “deploy” untuk acd87933 sebagai konfirmasi target tersebut.
+Jangan bypass lewat CLI/alias langsung. Minta user mengonfirmasi tepat commit
+`acd87933` / deployment `dpl_Dgx9E54QU5kwdppRtH44zxvdbb4e` ke domain utama; jelaskan
+bahwa permintaan konfirmasi ulang berasal dari penolakan auto-review. Setelah jawaban
+eksplisit baru, gunakan promosi MCP yang sama lalu jalankan verifier main.
+Verifier main sebelumnya dicoba setelah penolakan dan gagal karena main memang
+masih versi lama; bukan regresi build staging. Tidak ada PROD_FRONTEND_CHECKS PASS
+yang boleh diklaim sebelum promosi berhasil.
+[Bukti commit DB](sewing-qc-evidence/PRODUCTION_MIGRATION_CHECKS.json),
+[status/pin sumber](sewing-qc-evidence/RELEASE_PREPARATION.json),
+[laporan migration](SEWING_QC_PRODUCTION_MIGRATION_20261113.md).
+
+**Finalisasi rubrik — 13 November: inspeksi outcome dahulu; frontend belum dipromosikan.**
+Kedua record privat `.vercel/sewing-qc-migration-approval.json` dan
+`.vercel/sewing-qc-file-retry-authorization.json` sudah consumed; **jangan reset**.
+Percobaan pertama dikonfirmasi rollback lewat koneksi read-only: helper/tabel baru
+absen, body RPC asli, nol transaksi/lock, seluruh snapshot cocok backup.
+Percobaan file berikutnya terinterupsi sebelum commit terkonfirmasi; Docker Desktop
+kemudian tidak berjalan dan container koneksi otomatis terhapus. Hasil percobaan
+kedua **harus diperiksa read-only**, tidak boleh diasumsikan rollback/commit.
+Docker sudah dinyalakan kembali. Helper final baru membaca outcome sebelum DDL:
+`apply-approved-vendor-sewing-qc-final.mjs`, terminal
+`start-vendor-sewing-qc-final.mjs`, izin kelanjutan di
+`.vercel/sewing-qc-final-authorization.json` mengikat hash kedua record lama dan
+persetujuan SQL yang sama. Tidak ada persetujuan migration/deploy yang perlu diulang.
+Pemeriksaan post-migration dioptimasi agar snapshot dihitung sekali; `SET LOCAL
+jit=off` hanya untuk sesi rilis. **5/5 uji clone PASS**, termasuk menolak perubahan
+data, RLS lama dan policy baru yang dilemahkan; seluruh delapan postcheck tetap.
+File migration/rollback dan guard bisnis/RLS tidak berubah. 29 pin sumber terkunci;
+empat guard startup menolak tanpa izin secara fault-injection tanpa menghapus izin asli.
+Terminal “HARMAS - Finalisasi Rubrik Jahit DISETUJUI” menunggu password karena
+kredensial runtime container lama sudah hilang. Baca state aktual di
+`.vercel/sewing-qc-release-status.json`; jangan menjalankan executor lama.
+Staging masih `dpl_Dgx9E54QU5kwdppRtH44zxvdbb4e`; main masih `156d67bb`.
+[Uji cached guard](sewing-qc-evidence/CACHED_GUARD_TESTS.json),
+[status/pin](sewing-qc-evidence/RELEASE_PREPARATION.json).
+
 **Migration rubrik DISETUJUI — 13 November; belum dieksekusi, tinjau baseline.**
 User menjawab “Setuju migration rubrik Jahit ke produksi”. Izin privat baru ada
 di `.vercel/sewing-qc-migration-approval.json`, **consumed=false**; jangan minta

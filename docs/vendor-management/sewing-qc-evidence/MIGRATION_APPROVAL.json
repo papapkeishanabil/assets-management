@@ -3,14 +3,14 @@
   "explicit_user_approval": true,
   "user_quote": "Setuju migration rubrik Jahit ke produksi",
   "recorded_at": "2026-11-13T02:35:02.401Z",
-  "consumed": false,
+  "consumed": true,
   "sql_files": [
     {
       "file": "supabase/migrations/202611120002_vendor_sewing_qc_rubric.sql",
       "sha256": "45434d47361ecee6781ffd1717d0e0beec854758f0cde966429083b2c37d1a29"
     }
   ],
-  "backup_directory": "D:\\Backups\\harmas-pre-sewing-qc-20261113-024126-5a43311d",
+  "backup_directory": "D:\\Backups\\harmas-pre-sewing-qc-20261113-024937-443bb572",
   "database_dump_sha256": "063efc43ca6061424bd23b03def6d8d57b5b76199daa13fac25e1e73c466924b",
   "feature_commit": "acd87933b7b82f7c97772cf2b72afd4f4bf85aa0",
   "production_domain": "harmas-asset-management.vercel.app",
@@ -22,5 +22,11 @@
       "directory": "D:\\Backups\\harmas-pre-sewing-qc-20261113-023529-5e367d41",
       "reason": "Vendor sample changed during backup; 98 Storage originals now verified, final live recheck required"
     }
-  ]
+  ],
+  "attempted_at": "2026-11-13T02:50:53.473Z",
+  "continuation_records": [
+    ".vercel/sewing-qc-file-retry-authorization.json",
+    ".vercel/sewing-qc-final-authorization.json"
+  ],
+  "last_attempt_outcome": "READONLY_INSPECTION_REQUIRED_AFTER_INTERRUPTION"
 }

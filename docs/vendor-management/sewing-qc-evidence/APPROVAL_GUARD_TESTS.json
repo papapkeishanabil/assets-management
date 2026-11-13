@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-13T02:48:43.435Z",
+  "checked_at": "2026-11-13T03:20:19.057Z",
   "fault_injected_missing_approval": true,
   "production_accessed": false,
   "credentials_used": false,
@@ -15,6 +15,20 @@
     {
       "script": "scripts/start-vendor-sewing-qc-migration.mjs",
       "source_sha256": "2b18a76804c28572544e9f2f2761f51f7d3151867ddacd5a89b142ccbe7004b5",
+      "missing_approval_rejected_before_credentials_or_connection": true,
+      "actual_approval_preserved": true,
+      "status_untouched": true
+    },
+    {
+      "script": "scripts/apply-approved-vendor-sewing-qc-final.mjs",
+      "source_sha256": "7a3d9df7f17249bdb733bffb33124125d043a2cafaf78e84236931aad814d402",
+      "missing_approval_rejected_before_credentials_or_connection": true,
+      "actual_approval_preserved": true,
+      "status_untouched": true
+    },
+    {
+      "script": "scripts/start-vendor-sewing-qc-final.mjs",
+      "source_sha256": "0e90121cfb77d2bf5a348aae88188b4929e9f1f732079933c5107468fd3890f1",
       "missing_approval_rejected_before_credentials_or_connection": true,
       "actual_approval_preserved": true,
       "status_untouched": true

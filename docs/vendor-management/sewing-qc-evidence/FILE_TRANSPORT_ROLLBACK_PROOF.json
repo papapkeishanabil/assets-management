@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-11-13T03:00:24.653Z",
+  "guides_absent": true,
+  "helper_absent": true,
+  "original_recording_function_body": true,
+  "exact_full_baseline_matches_verified_backup": true,
+  "open_transactions": 0,
+  "parent_table_locks": 0,
+  "original_client_frozen": true,
+  "original_approval_preserved_consumed": true,
+  "retry_scope": "Byte-identical SQL, same user consent, file transport only",
+  "password_value_read_or_exported": false
+}
