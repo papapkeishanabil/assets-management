@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-11-14T01:18:38.116Z",
+  "status": "REVIEW_ONLY_NOT_APPROVED_NOT_EXECUTED",
+  "host": "187.53.142.187",
+  "filesystem": {
+    "size": "193G",
+    "used": "189G",
+    "available": "3.9G",
+    "used_percent": 99
+  },
+  "production_release": "/var/www/ofissio.com/releases/20261113-campaign-cta-contrast-6719089d",
+  "scope": "Only Webpack compiler caches from two older releases; do not remove whole releases, node_modules, .next runtime files, fetch-cache, uploads, env, backups or database files",
+  "candidates": [
+    {
+      "path": "/var/www/ofissio.com/releases/20261108-ofistant-sleeves-95af5fff/.next/cache/webpack",
+      "allocated_kib": 745368
+    },
+    {
+      "path": "/var/www/ofissio.com/releases/20261108-ofistant-sleeves-b8f9b8c8/.next/cache/webpack",
+      "allocated_kib": 745468
+    }
+  ],
+  "estimated_reclaim_bytes": 1526616064,
+  "guards": [
+    "Explicit approval binding these two paths and API deployment",
+    "Resolve each absolute path and require it to remain under its exact old release .next/cache directory",
+    "Reject symlinks or targets inside current/candidate release",
+    "Reject concurrent builds using either candidate cache",
+    "After cleanup require at least 4 GiB available before isolated build; abort if insufficient",
+    "Retain previous release as rollback; never clean other paths automatically"
+  ],
+  "deleted": false,
+  "production_data_modified": false
+}

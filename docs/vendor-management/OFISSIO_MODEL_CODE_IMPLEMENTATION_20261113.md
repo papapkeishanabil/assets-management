@@ -1,6 +1,11 @@
 # HARMAS — kode model acuan Ofissio
 
 Status: **selesai dan teruji lokal; belum migration/deploy/push produksi**.
+Persiapan 14 November sudah menghasilkan commit `014e19a7`, full build/typecheck
+upstream dan artifact HARMAS terisolasi. Ada satu kegagalan uji upstream yang
+terbukti juga ada tanpa patch, serta kendala disk VPS. Baca
+[kesiapan rilis terbaru](OFISSIO_MODEL_RELEASE_READINESS_20261114.md) sebelum
+melanjutkan. Detail persiapan di bawah adalah checkpoint implementasi 13 November.
 Pekerjaan ini melanjutkan temuan pemisahan modelCode/SKU pada VPS. Tidak ada SKU,
 stok, mapping Ginee, data bisnis HARMAS atau layanan produksi yang diubah.
 Izin lama mengganti satu SKU WooCommerce tidak digunakan dan tidak menjadi izin

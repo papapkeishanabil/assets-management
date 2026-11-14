@@ -1,5 +1,20 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Persiapan rilis model — 14 November; commit lokal 014e19a7, belum produksi.**
+User “ok lakukan” ditindaklanjuti persiapan rilis. Commit fitur
+`014e19a7b99f95027a254bb22af81ad97342b732`, 37 file relevan, tidak push. Build Vercel
+terisolasi dari commit PASS: 21 cek, 86 file scan, 14 hash asset; artifact privat
+`.vercel/ofissio-model-artifact.json`, belum upload/deploy, perubahan peta lain
+terbukti dikecualikan. Snapshot source Ofissio aktif diuji lokal tanpa env/secret:
+kontrak katalog 4 PASS, Ginee mock PASS, stock mock PASS, full build dan typecheck
+PASS. Satu uji varian gagal fixture checkout kampanye; source ASLI tanpa patch
+mengalami kegagalan identik. Jangan klaim semua uji upstream lulus.
+VPS disk 99%/3,9GB kosong. Dua cache Webpack release lama (~1,5GB) sudah diukur;
+BELUM ada izin hapus. Rencana pembersihan exact-path dan rilis API dipisahkan
+dari migration HARMAS/deploy Edge/frontend. Backup HARMAS baru belum dibuat.
+Bundle patch+rollback lokal siap, source aktif belum disentuh/restart.
+[Kesiapan, risiko disk, bukti dan scope izin](OFISSIO_MODEL_RELEASE_READINESS_20261114.md).
+
 **Integrasi model Ofissio HARMAS — 13 November; implementasi lokal PASS, belum produksi.**
 User meminta melanjutkan HARMAS. Edge menerima modelCode upstream menjadi
 model_code tervalidasi (kontrak Ofissio: <=80 huruf/angka/._-). Frontend memakai

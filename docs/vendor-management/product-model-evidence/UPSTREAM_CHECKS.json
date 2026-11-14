@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-11-14T01:13:46.698Z",
+  "source_release": "20261113-campaign-cta-contrast-6719089d",
+  "source_archive_sha256": "354464a66c405d5633112d9a190ffad6231ae241dff207dc068e29682ff100dc",
+  "mock_environment_only": true,
+  "production_credentials_loaded": false,
+  "production_write": false,
+  "deployed": false,
+  "results": [
+    {
+      "check": "catalog-contract",
+      "pass": true
+    },
+    {
+      "check": "variants",
+      "pass": false,
+      "baseline_failure": true,
+      "failure_summary": "SecurityApiError: Produk kampanye tidak tersedia atau sudah nonaktif."
+    },
+    {
+      "check": "ginee",
+      "pass": true
+    },
+    {
+      "check": "stock",
+      "pass": true
+    },
+    {
+      "check": "build",
+      "pass": true
+    },
+    {
+      "check": "typecheck",
+      "pass": true
+    }
+  ],
+  "patched_sha256": {
+    "src/features/catalog-taxonomy/catalog-product-search.service.ts": "b79f062babafdb45ae78b2278e131b0eab1ae55454f5888d96d8ccd6dcbf5504",
+    "src/features/catalog-taxonomy/catalog-taxonomy.types.ts": "bc8d187e470cfeb4daf05f3ff0dbfec0c2792b7c980bf1528297e9d31924389c"
+  }
+}

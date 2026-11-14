@@ -1,0 +1,33 @@
+{
+  "prepared_at": "2026-11-14T01:16:28.391619+00:00",
+  "status": "PREPARED_NOT_APPROVED_NOT_DEPLOYED",
+  "target_host": "187.53.142.187",
+  "service": "ofissio.service",
+  "domain": "https://ofissio.com",
+  "base_release": "/var/www/ofissio.com/releases/20261113-campaign-cta-contrast-6719089d",
+  "candidate_release": "/var/www/ofissio.com/releases/20261114-catalog-model-code-0aa43d6c",
+  "source_archive_sha256": "354464a66c405d5633112d9a190ffad6231ae241dff207dc068e29682ff100dc",
+  "original_sha256": {
+    "src/features/catalog-taxonomy/catalog-product-search.service.ts": "bb6472b6414813a3c35699b8dc0ad6dad94afec342f1400edfb24a634b76c4ba",
+    "src/features/catalog-taxonomy/catalog-taxonomy.types.ts": "e1cacc1b3cb6a8000b1f8153c476adc7dfe7ca0979fbfed72daf3fd3dc1fd96a"
+  },
+  "patched_sha256": {
+    "src/features/catalog-taxonomy/catalog-product-search.service.ts": "b79f062babafdb45ae78b2278e131b0eab1ae55454f5888d96d8ccd6dcbf5504",
+    "src/features/catalog-taxonomy/catalog-taxonomy.types.ts": "bc8d187e470cfeb4daf05f3ff0dbfec0c2792b7c980bf1528297e9d31924389c"
+  },
+  "patch_sha256": "0aa43d6c4bd4cf9acbdb5d8e36ada104c560cd26a8db4a135f547369a0721338",
+  "scope": "Add optional public catalog modelCode field; preserve sku and all inventory data",
+  "full_local_build": true,
+  "typecheck": true,
+  "known_baseline_failure": "Product variant checkout fixture fails with or without patch: campaign product not found",
+  "production_database_write": false,
+  "requires_separate_harmas_migration_approval": true,
+  "requires_separate_harmas_deployment_approval": true,
+  "disk_preflight_required": true,
+  "cleanup_authorized": false,
+  "bundle_sha256": "3e9063f92f197147f2cd561a7562846dd98160bc3a4e341f91e36edb3b770255",
+  "bundle_bytes": 5933,
+  "disk_preparation_plan": "OFISSIO_DISK_PREP_PLAN.json",
+  "disk_available_before": "3.9G",
+  "required_free_before_build_bytes": 4294967296
+}
