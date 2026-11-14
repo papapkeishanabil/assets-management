@@ -1,6 +1,6 @@
 {
   "checked_at": "2026-11-14T01:18:38.116Z",
-  "status": "REVIEW_ONLY_NOT_APPROVED_NOT_EXECUTED",
+  "status": "EXECUTED_AS_APPROVED",
   "host": "187.53.142.187",
   "filesystem": {
     "size": "193G",
@@ -29,6 +29,13 @@
     "After cleanup require at least 4 GiB available before isolated build; abort if insufficient",
     "Retain previous release as rollback; never clean other paths automatically"
   ],
-  "deleted": false,
-  "production_data_modified": false
+  "deleted": true,
+  "production_data_modified": false,
+  "deleted_paths": [
+    "/var/www/ofissio.com/releases/20261108-ofistant-sleeves-95af5fff/.next/cache/webpack",
+    "/var/www/ofissio.com/releases/20261108-ofistant-sleeves-b8f9b8c8/.next/cache/webpack"
+  ],
+  "free_bytes_after_release": 4119760896,
+  "old_runtime_artifacts_retained": true,
+  "additional_cleanup_authorized": false
 }

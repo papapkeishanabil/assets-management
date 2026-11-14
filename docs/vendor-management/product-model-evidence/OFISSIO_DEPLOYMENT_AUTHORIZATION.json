@@ -1,0 +1,19 @@
+{
+  "approved": true,
+  "consumed": true,
+  "approved_at": "2026-11-14T01:58:39.415010+00:00",
+  "user_confirmation": "Setuju cache terbatas + rilis API Ofissio",
+  "host": "187.53.142.187",
+  "cache_paths": [
+    "/var/www/ofissio.com/releases/20261108-ofistant-sleeves-95af5fff/.next/cache/webpack",
+    "/var/www/ofissio.com/releases/20261108-ofistant-sleeves-b8f9b8c8/.next/cache/webpack"
+  ],
+  "patch_sha256": "0aa43d6c4bd4cf9acbdb5d8e36ada104c560cd26a8db4a135f547369a0721338",
+  "bundle_sha256": "3e9063f92f197147f2cd561a7562846dd98160bc3a4e341f91e36edb3b770255",
+  "executor_sha256": "38ec344004715822c97a2c59213b53c5b8aacc78e36e89a07ef84c2ace2b1f99",
+  "harmas_migration_approved": false,
+  "harmas_deployment_approved": false,
+  "git_push_approved": false,
+  "scope": "Only two approved Webpack caches; add catalog modelCode, build separate latest-release copy, verify and restart ofissio.service; rollback if needed.",
+  "consumed_at": "2026-11-14T01:59:01Z"
+}

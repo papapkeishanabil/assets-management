@@ -1,5 +1,26 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**API modelCode Ofissio LIVE — 14 November 09.00 WIB; HARMAS belum dirilis.**
+User menyetujui cache terbatas + rilis API Ofissio. Executor selesai sukses;
+dua cache Webpack exact-path di release lama dihapus, source/data/media/rollback
+dipertahankan. Latest base saat preflight sudah `20261114-embroidery-review-layout-494c48c4`;
+checksum API/lock sama, kandidat dibangun dari BASE TERBARU itu, tidak kembali ke
+versi 13 November. Release aktif `20261114-catalog-model-code-0aa43d6c`, service
+ofissio aktif. Linux build + candidate checks PASS; **6/6 pemeriksaan produksi
+PASS**. API publik wc-728: modelCode=KK-013, sku=OFS lama tetap. SKU/kode model/stok
+WordPress fingerprint sebelum/sesudah sama. Ginee live tidak di-query.
+Hanya dua file kontrak API source berubah; env tetap di VPS. Tidak ada SQL write,
+SKU/stock/mapping write, HARMAS modification, akun dummy, push Git. Candidate
+loopback sudah dihentikan. Ruang akhir ~4,12GB; tidak ada izin cleanup tambahan.
+Izin `.vercel/ofissio-api-production-approval.json` sudah CONSUMED; jangan reset/
+re-run executor. State privat `.vercel/ofissio-api-release-status.json`, log VPS
+`/var/www/ofissio.com/maintenance/harmas-model-code-20261114/`.
+**Berikut: preflight/backup HARMAS terbaru → izin migration 202611130001 → izin
+deploy Edge/frontend 014e19a7. Belum ada izin SQL/deploy HARMAS atau push.**
+Jangan pakai executor rubrik lama atau env/service key Ofissio untuk HARMAS.
+Tampilan HARMAS publik belum berubah. [Laporan rilis](OFISSIO_API_PRODUCTION_RELEASE_20261114.md),
+[bukti live](product-model-evidence/OFISSIO_PRODUCTION_RESULT.json).
+
 **Persiapan rilis model — 14 November; commit lokal 014e19a7, belum produksi.**
 User “ok lakukan” ditindaklanjuti persiapan rilis. Commit fitur
 `014e19a7b99f95027a254bb22af81ad97342b732`, 37 file relevan, tidak push. Build Vercel

@@ -1,5 +1,12 @@
 # Kesiapan rilis kode model Ofissio — 14 November 2026
 
+**Update: tahap API Ofissio sudah disetujui dan LIVE pada 09.00 WIB.** Dua cache
+Webpack dibersihkan sesuai izin; latest base/release, build Linux dan 6 check
+produksi tercatat pada [laporan rilis](OFISSIO_API_PRODUCTION_RELEASE_20261114.md).
+Migration/deploy HARMAS masih belum disetujui/dijalankan. Bagian persiapan di
+bawah dipertahankan sebagai riwayat sebelum eksekusi; jangan menggunakannya
+untuk mengulang izin/executor yang sudah consumed.
+
 **Tahap persiapan selesai. Belum ada deployment, migration atau penghapusan cache
 produksi.** Commit fitur HARMAS lokal:
 `014e19a7b99f95027a254bb22af81ad97342b732`

@@ -1,6 +1,6 @@
 {
   "prepared_at": "2026-11-14T01:16:28.391619+00:00",
-  "status": "PREPARED_NOT_APPROVED_NOT_DEPLOYED",
+  "status": "LIVE_UPSTREAM_API_HARMAS_NOT_RELEASED",
   "target_host": "187.53.142.187",
   "service": "ofissio.service",
   "domain": "https://ofissio.com",
@@ -24,10 +24,16 @@
   "requires_separate_harmas_migration_approval": true,
   "requires_separate_harmas_deployment_approval": true,
   "disk_preflight_required": true,
-  "cleanup_authorized": false,
+  "cleanup_authorized": true,
   "bundle_sha256": "3e9063f92f197147f2cd561a7562846dd98160bc3a4e341f91e36edb3b770255",
   "bundle_bytes": 5933,
   "disk_preparation_plan": "OFISSIO_DISK_PREP_PLAN.json",
   "disk_available_before": "3.9G",
-  "required_free_before_build_bytes": 4294967296
+  "required_free_before_build_bytes": 4294967296,
+  "actual_base_release": "/var/www/ofissio.com/releases/20261114-embroidery-review-layout-494c48c4",
+  "active_release": "/var/www/ofissio.com/releases/20261114-catalog-model-code-0aa43d6c",
+  "completed_at": "2026-11-14T02:00:59Z",
+  "production_result": "OFISSIO_PRODUCTION_RESULT.json",
+  "authorization_consumed": true,
+  "harmas_modified": false
 }

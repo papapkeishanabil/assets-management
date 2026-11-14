@@ -1,0 +1,170 @@
+{
+  "checked_at": "2026-11-14T02:02:09.211Z",
+  "deployed": true,
+  "checks": [
+    {
+      "check": "Public KK-013 exports modelCode and preserves technical SKU",
+      "pass": true
+    },
+    {
+      "check": "Legacy KS-003 remains searchable by business SKU",
+      "pass": true
+    },
+    {
+      "check": "Shared SN model preserves distinct product IDs and technical SKUs",
+      "pass": true
+    },
+    {
+      "check": "Public homepage and KK-013 detail remain HTTP 200",
+      "pass": true
+    },
+    {
+      "check": "Published LPD/LPJ stock SKU identities are unchanged",
+      "pass": true
+    },
+    {
+      "check": "Read-only WordPress inventory fingerprint matches before and after deployment",
+      "pass": true
+    }
+  ],
+  "public_api_results": [
+    {
+      "url": "https://ofissio.com/api/catalog/search?q=KK-013",
+      "status": 200,
+      "products": [
+        {
+          "id": "wc-728",
+          "name": "Kemeja Kerja KK-013",
+          "sku": "OFS-5003a91c-e364-4474-b66c-1ae8b9816f04",
+          "modelCode": "KK-013"
+        }
+      ]
+    },
+    {
+      "url": "https://ofissio.com/api/catalog/search?q=KS-003",
+      "status": 200,
+      "products": [
+        {
+          "id": "wc-462",
+          "name": "Kemeja Safety KS-003",
+          "sku": "KS-003",
+          "modelCode": null
+        }
+      ]
+    },
+    {
+      "url": "https://ofissio.com/api/catalog/search?q=SN",
+      "status": 200,
+      "products": [
+        {
+          "id": "wc-1707",
+          "name": "Kemeja Kantor Wanita SN-Basic - Pink-Red Series",
+          "sku": "OFS-ba07bcb0-6eff-42cb-b8e2-6e028743c093",
+          "modelCode": "SN"
+        },
+        {
+          "id": "wc-1688",
+          "name": "Kemeja Kantor Wanita SN Basic - Pastel Series",
+          "sku": "OFS-011d3997-813a-4ce5-8c94-6a982461c107",
+          "modelCode": "PR"
+        },
+        {
+          "id": "wc-1603",
+          "name": "Kemeja Kantor Wanita SN Basic - Brown Series",
+          "sku": "OFS-f5eeaaac-bc7b-4c77-ae59-4f2fd64c28af",
+          "modelCode": "SN"
+        },
+        {
+          "id": "wc-1482",
+          "name": "Kemeja Kantor Wanita SN Basic - Green Series",
+          "sku": "SN-Green",
+          "modelCode": null
+        },
+        {
+          "id": "wc-1245",
+          "name": "Kemeja Kantor Wanita SN Basic - Additional Series",
+          "sku": "SN-ADD",
+          "modelCode": null
+        },
+        {
+          "id": "wc-1228",
+          "name": "Kemeja Kantor Wanita SN Basic - Monochrome Series",
+          "sku": "SN",
+          "modelCode": null
+        },
+        {
+          "id": "wc-1188",
+          "name": "Kemeja Kantor Wanita SN Basic - Blue Series",
+          "sku": "SN-Blue",
+          "modelCode": null
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://ofissio.com/",
+      "status": 200
+    },
+    {
+      "url": "https://ofissio.com/product/kemeja-kerja-kk-013",
+      "status": 200
+    }
+  ],
+  "variant_identities": [
+    {
+      "id": 1568,
+      "sku": "KK-013LPD-M"
+    },
+    {
+      "id": 1569,
+      "sku": "KK-013LPJ-M"
+    }
+  ],
+  "executor_result": {
+    "started_at": "2026-11-14T01:58:58Z",
+    "harmas_modified": false,
+    "sql_write_executed": false,
+    "deployed": true,
+    "phase": "LIVE",
+    "updated_at": "2026-11-14T02:00:59Z",
+    "base_release": "/var/www/ofissio.com/releases/20261114-embroidery-review-layout-494c48c4",
+    "previous_plan_base": "/var/www/ofissio.com/releases/20261113-campaign-cta-contrast-6719089d",
+    "rebased_to_latest": true,
+    "inventory_before_sha256": "60277b44a8554291e391fdcc2a4601e74e01b033ffeec6e511e9b994e07f5784",
+    "removed_cache_paths": [
+      "/var/www/ofissio.com/releases/20261108-ofistant-sleeves-95af5fff/.next/cache/webpack",
+      "/var/www/ofissio.com/releases/20261108-ofistant-sleeves-b8f9b8c8/.next/cache/webpack"
+    ],
+    "free_bytes": 4122193920,
+    "candidate_release": "/var/www/ofissio.com/releases/20261114-catalog-model-code-0aa43d6c",
+    "changed_source_files": [
+      "src/features/catalog-taxonomy/catalog-taxonomy.types.ts",
+      "src/features/catalog-taxonomy/catalog-product-search.service.ts"
+    ],
+    "env_values_exported": false,
+    "candidate_pid": 660703,
+    "candidate_port": 18196,
+    "model_code": "KK-013",
+    "active_release": "/var/www/ofissio.com/releases/20261114-catalog-model-code-0aa43d6c",
+    "inventory_after_sha256": "60277b44a8554291e391fdcc2a4601e74e01b033ffeec6e511e9b994e07f5784",
+    "inventory_snapshot_unchanged": true,
+    "technical_sku_preserved": true,
+    "rollback_release": "/var/www/ofissio.com/releases/20261114-embroidery-review-layout-494c48c4",
+    "service_active": true
+  },
+  "sql_write_executed": false,
+  "harmas_modified": false,
+  "ginee_live_queried": false,
+  "git_pushed": false,
+  "final_server_checks": {
+    "active_release": "/var/www/ofissio.com/releases/20261114-catalog-model-code-0aa43d6c",
+    "service": "MainPID=660784\nActiveState=active\nSubState=running\n",
+    "deployment_unit": "Result=success\nActiveState=inactive\n",
+    "temporary_candidate_stopped": true,
+    "approved_caches_absent": true,
+    "old_runtime_artifacts_retained": true,
+    "rollback_release_retained": true,
+    "disk_free_bytes": 4119760896
+  }
+}
