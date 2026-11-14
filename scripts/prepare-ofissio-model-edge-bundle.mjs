@@ -1,0 +1,41 @@
+// Prepare a Dashboard-editable bundle only. No credential/HTTP/deployment access.
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import { hash, assertReleasePins } from './vendor-ofissio-model-release-checks.mjs';
+assertReleasePins();
+const file = 'supabase/functions/vendor-ofissio-catalog/handler.js';
+const raw = fs.readFileSync(file), source = raw.toString('utf8').replaceAll('\r', '');
+const entry = fs.readFileSync('supabase/functions/vendor-ofissio-catalog/index.ts', 'utf8').replaceAll('\r', '');
+const sdk = entry.split('\n')[0];
+assert.equal(sdk, "import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.110.8'");
+const release = 'ofissio-model-' + hash(raw).slice(0, 8);
+const adapter = `\nconst handle = createOfissioCatalogHandler({ createClient, env: (key: string) => Deno.env.get(key) });\nDeno.serve(async request => { const response = await handle(request); response.headers.set('X-Harmas-Catalog-Release', '${release}'); return response; });\n`;
+const bundle = '// Model-code release; exact function name: vendor-ofissio-catalog.\n' + sdk + '\n' + source + adapter;
+const checks = [];
+const test = (name, fn) => { fn(); checks.push({ name, pass: true }); };
+let served;
+const forbidden = () => { throw Error('Real IO forbidden in adapter preparation'); };
+const context = vm.createContext({ Response, Request, Headers, URL, URLSearchParams, TextDecoder, Uint8Array, AbortSignal, fetch: forbidden, createClient: forbidden, console, Deno: { env: { get: () => 'synthetic-test-value' }, serve: handler => { served = handler; } } });
+vm.runInContext(source.replace(/^export /gm, '') + adapter.replace('(key: string)', '(key)'), context);
+const options = await served(new Request('https://fixture.invalid', { method: 'OPTIONS' }));
+test('Generated adapter preserves OPTIONS/CORS and exposes exact release', () => { assert.equal(options.status, 200); assert.equal(options.headers.get('Access-Control-Allow-Origin'), '*'); assert.equal(options.headers.get('X-Harmas-Catalog-Release'), release); });
+const anonymous = await served(new Request('https://fixture.invalid', { method: 'POST', body: '{}' }));
+test('Generated adapter rejects missing login before any IO', () => assert.equal(anonymous.status, 401));
+const get = await served(new Request('https://fixture.invalid'));
+test('Generated adapter preserves method rejection', () => assert.equal(get.status, 405));
+const product = context.normalizeOfissioProduct({ id: 'wc-999', sku: 'OFS-00000000-0000-4000-8000-000000000000', modelCode: 'MODEL-NEW', name: 'Fixture', slug: 'fixture', mainImage: 'https://woo.ofissio.com/wp-content/uploads/2026/11/fixture.webp' });
+test('Bundled source preserves model code and raw technical SKU separately', () => { assert.equal(product.model_code, 'MODEL-NEW'); assert.equal(product.sku, 'OFS-00000000-0000-4000-8000-000000000000'); });
+const bundleFile = '.vercel/ofissio-model-function-bundle.ts'; fs.writeFileSync(bundleFile, bundle);
+const artifact = JSON.parse(fs.readFileSync('.vercel/ofissio-model-artifact.json'));
+assert.equal(artifact.commit, '014e19a7b99f95027a254bb22af81ad97342b732');
+assert.equal(artifact.project_id, 'prj_2MBxDEiNjz80jfB2L0dQ55hUbG0P');
+for (const asset of artifact.assets) {
+  assert.ok(asset.path.startsWith('/') && !asset.path.split('/').includes('..'));
+  assert.equal(hash(fs.readFileSync(path.join(artifact.build_directory, '.vercel/output/static', asset.path.slice(1)))), asset.sha256, 'Prepared frontend asset changed');
+}
+test('Prepared frontend static assets still match tested artifact', () => assert.ok(artifact.assets.length >= 14));
+const report = { checked_at: new Date().toISOString(), function_name: 'vendor-ofissio-catalog', release, bundle_file: bundleFile, bundle_sha256: hash(bundle), handler_sha256: hash(raw), sdk_import: sdk, credentials_included: false, deployed: false, verify_jwt_must_remain_enabled: true, local_checks: checks, frontend_commit: artifact.commit, frontend_asset_hashes_rechecked: artifact.assets.length, frontend_deployed: false, management_token_available: false, preferred_deployment_method: 'Supabase Dashboard (existing function, replace index.ts)' };
+fs.writeFileSync('docs/vendor-management/product-model-evidence/EDGE_BUNDLE_PREPARATION.json', JSON.stringify(report, null, 2) + '\n');
+console.log(JSON.stringify({ release, bundle_sha256: report.bundle_sha256, local_checks: checks.length, frontend_assets_rechecked: artifact.assets.length, deployed: false }));

@@ -1,0 +1,39 @@
+{
+  "checked_at": "2026-11-14T02:55:31.198Z",
+  "function_name": "vendor-ofissio-catalog",
+  "release": "ofissio-model-d624225f",
+  "bundle_file": ".vercel/ofissio-model-function-bundle.ts",
+  "bundle_sha256": "6649bd3a50fabc167bbd6dc6a642f0b7e1755dd8ef23c50090a979934e2ad407",
+  "handler_sha256": "d624225ff1087ec34b74a52c792654f036fa70838d0865a3a16113b17aea2d5b",
+  "sdk_import": "import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.110.8'",
+  "credentials_included": false,
+  "deployed": false,
+  "verify_jwt_must_remain_enabled": true,
+  "local_checks": [
+    {
+      "name": "Generated adapter preserves OPTIONS/CORS and exposes exact release",
+      "pass": true
+    },
+    {
+      "name": "Generated adapter rejects missing login before any IO",
+      "pass": true
+    },
+    {
+      "name": "Generated adapter preserves method rejection",
+      "pass": true
+    },
+    {
+      "name": "Bundled source preserves model code and raw technical SKU separately",
+      "pass": true
+    },
+    {
+      "name": "Prepared frontend static assets still match tested artifact",
+      "pass": true
+    }
+  ],
+  "frontend_commit": "014e19a7b99f95027a254bb22af81ad97342b732",
+  "frontend_asset_hashes_rechecked": 17,
+  "frontend_deployed": false,
+  "management_token_available": false,
+  "preferred_deployment_method": "Supabase Dashboard (existing function, replace index.ts)"
+}

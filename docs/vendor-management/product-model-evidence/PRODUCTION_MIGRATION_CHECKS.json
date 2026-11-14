@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-11-14T02:53:06.932Z",
+  "target": "https://uwlxkwyauxwewoexfgwi.supabase.co",
+  "sql_files": [
+    {
+      "file": "supabase/migrations/202611130001_vendor_ofissio_model_code.sql",
+      "sha256": "3304344de890a497dee11d8aac0ce20e8d461f75389ebc4af658a842aa5eca27"
+    }
+  ],
+  "backup_directory": "D:\\Backups\\harmas-pre-ofissio-model-20261114-024329-f44fa158",
+  "database_dump_sha256": "bf0906bd5e99c36d9af70e2bcba8c52e7ff532175d733a790028ac323bf92a92",
+  "logical_restore_tables": 152,
+  "logical_restore_rows": 1951,
+  "storage_blobs": 98,
+  "storage_blob_backup_verified": true,
+  "baseline_tables_verified": 30,
+  "existing_data_owners_acls_policies_and_guards_preserved": true,
+  "reviewed_model_rpc_body_change_only": true,
+  "production_migration_executed": true,
+  "production_commit_confirmed": true,
+  "post_checks": {
+    "model_body": true,
+    "service_only": true,
+    "reference_rls": true,
+    "reference_immutable": true
+  },
+  "business_fixture_created": false,
+  "accounts_created": false,
+  "git_push": false,
+  "edge_function_deployed": false,
+  "frontend_promoted": false
+}

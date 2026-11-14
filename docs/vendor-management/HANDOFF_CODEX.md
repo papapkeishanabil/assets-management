@@ -1,5 +1,22 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Migration model Ofissio LIVE VERIFIED — 14 November 09.53 WIB.**
+`202611130001` COMMIT terkonfirmasi; 4/4 postcheck produksi PASS. Pembanding
+independen terhadap backup membuktikan 30 tabel baseline, owner/ACL/RLS/policy,
+trigger/view dan fungsi lain sama; hanya body RPC model berubah. Tidak ada
+fixture/akun, SKU/stok/Ginee write, Edge/frontend deploy atau push. Izin privat
+`.vercel/ofissio-model-migration-approval.json` CONSUMED; jangan reset/rerun.
+Status `.vercel/ofissio-model-migration-status.json` MIGRATION_COMMITTED_VERIFIED.
+Password dibersihkan. Backup tetap `...20261114-024329-f44fa158` (152 tabel,
+1.951 baris, 98 blob). Bukti `product-model-evidence/PRODUCTION_MIGRATION_CHECKS.json`.
+Berikut: minta izin deploy Edge + frontend `014e19a7` terpisah. Bundle baru
+`.vercel/ofissio-model-function-bundle.ts`, release `ofissio-model-d624225f`:
+5 cek lokal PASS, 17 hash asset frontend cocok. Belum deploy; jangan pakai bundle
+lama `.vercel/ofissio-function-bundle.ts`. Token management Supabase tidak tersedia;
+metode user sebelumnya Dashboard, edit fungsi EXISTING `vendor-ofissio-catalog`,
+Verify JWT tetap aktif. Jangan ambil key legacy/Ofissio atau membuat akun dummy.
+[Laporan hasil dan rencana deploy](OFISSIO_MODEL_PRODUCTION_MIGRATION_20261114.md).
+
 **Migration model Ofissio DISETUJUI — 14 November; menunggu password terminal.**
 User: “Setuju migration kode model Ofissio ke HARMAS produksi”. Hanya
 `202611130001`, tidak termasuk Edge/frontend/push. Izin privat dipin pada
