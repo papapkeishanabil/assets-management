@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-11-14T05:10:48.860Z",
+  "passed": 17,
+  "results": [
+    {
+      "check": "WIB day boundary, invalid dates and terminal/unknown states handled safely",
+      "pass": true
+    },
+    {
+      "check": "QC example has one prominent next action, PIC and no writes on view",
+      "pass": true
+    },
+    {
+      "check": "Guided QC action opens real rubric form without changing status on open",
+      "pass": true
+    },
+    {
+      "check": "Assignment is explicit, defaults PIC and never invents receipt timestamp",
+      "pass": true
+    },
+    {
+      "check": "Start-work action preserves all dates/notes and optimistic version guard",
+      "pass": true
+    },
+    {
+      "check": "Repeated confirmation cannot submit duplicate updates",
+      "pass": true
+    },
+    {
+      "check": "Receipt requires actual WIB timestamp and sends only intended fields",
+      "pass": true
+    },
+    {
+      "check": "QC starts only after confirmation and preserves receipt metadata",
+      "pass": true
+    },
+    {
+      "check": "Revision keeps audit reason and updates the intended revision target",
+      "pass": true
+    },
+    {
+      "check": "Cancellation requires reason and never overwrites scheduling/PIC",
+      "pass": true
+    },
+    {
+      "check": "Concurrent update rejection remains visible and does not report success",
+      "pass": true
+    },
+    {
+      "check": "Missing QC permission and read-only views never offer unauthorized actions",
+      "pass": true
+    },
+    {
+      "check": "Finished sample never implies QC passed or vendor approval/activation",
+      "pass": true
+    },
+    {
+      "check": "Invalid transition is blocked locally in addition to existing backend guard",
+      "pass": true
+    },
+    {
+      "check": "Mobile dark-mode next-action panel fits without horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "Sample list exposes the next task and PIC before opening detail",
+      "pass": true
+    },
+    {
+      "check": "No browser errors, external requests, production credentials or database access",
+      "pass": true
+    }
+  ],
+  "browser_errors": [],
+  "unexpected_external_requests": [],
+  "production_accessed": false,
+  "credentials_used": false,
+  "api_writes_intercepted_on_loopback": true
+}

@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-11-14T05:12:49.433Z",
+  "status": "LOCAL_VERIFIED_NOT_DEPLOYED",
+  "sample_action_scenarios": 17,
+  "ofissio_regression_checks": 10,
+  "build": "npm.cmd run build PASS including PWA; existing large main chunk warning",
+  "sql_files_changed": [],
+  "production_accessed": false,
+  "credentials_used": false,
+  "production_data_modified": false,
+  "migration_required": false,
+  "deployed": false,
+  "git_push": false,
+  "source_sha256": {
+    "src/lib/vendor-sample-actions.js": "a8c10dfbdd107e03d18bed2d04f46c29da51a07b63dac6071aac8b6387439f91",
+    "src/components/vendor/SampleNextAction.jsx": "9143e9f9fe95ae1a96c4e78089be9642212ba123ab9e7e436c854d593bf7ee38",
+    "src/components/vendor/SampleDetailModal.jsx": "48fa11a20c9bd9ddd741dc464ce37c68d2816b80d1575ff686a3356b46d7046d",
+    "src/components/vendor/SampleStatusModal.jsx": "17bd1c5ab45998e723134a4bff19052eeffce3c93c9a978155d577ca50247d71",
+    "src/components/vendor/VendorSamplesPanel.jsx": "6f7f7d9bc242cdc313a7076b71ad6c092c593e9d90b1207b8d370d1cdced870f",
+    "scripts/test-vendor-sample-actions.mjs": "abbde01014df99b98fb1e51244927934a23c9db0756704779710dc6603532b6a",
+    "scripts/fixtures/vendor-sample-actions-browser.jsx": "94f26f33b204f3f37a039f57a1783c09ba3b6660e25afe8c97b33c062e8f7b82",
+    "scripts/fixtures/vendor-sample-actions-browser.html": "5f86b33b4fdf40ead0c96cdfcc03ea77c720f28d746d084e723bf19a86f12ce3"
+  },
+  "ofissio_regression_harness": {
+    "original_file": "scripts/test-vendor-product-code.mjs",
+    "original_sha256": "aac69063d2772e1a4ecb3afe897b665167e42e38b80f5948c43170b9f7dbfa9b",
+    "run_file": ".vercel/test-vendor-product-code-sample-actions.mjs",
+    "only_change": "evidence directory redirected to sample-action-evidence/ofissio-regression"
+  },
+  "pending_reminder_preference": "in-app at login vs outside-app scheduled reminders; async question pending",
+  "unrelated_worktree_excluded": [
+    "src/components/vendor/VendorMap.jsx",
+    "src/lib/vendor-map-loader.js",
+    "src/contexts/AuthContext.jsx",
+    ".superdesign/",
+    "scripts/check-finance-policies.js"
+  ]
+}

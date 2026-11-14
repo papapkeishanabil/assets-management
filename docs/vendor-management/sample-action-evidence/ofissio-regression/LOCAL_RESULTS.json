@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-11-14T05:08:38.491Z",
+  "results": [
+    {
+      "check": "Authoritative model and verified historical alias display correctly; normal/variant/manual codes remain intact and unknown technical IDs stay hidden",
+      "pass": true
+    },
+    {
+      "check": "Existing snapshot and sample summary both show KK-013 without database writes",
+      "pass": true
+    },
+    {
+      "check": "Existing reference remains readable on mobile without horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "Picker, selection and form show KK-013; create retains exact upstream SKU for backend lookup and immutable capture",
+      "pass": true
+    },
+    {
+      "check": "Legacy business SKU catalog remains compatible alongside a separate model code",
+      "pass": true
+    },
+    {
+      "check": "Future product outside the historical alias list displays its API model while submitting only exact source identity",
+      "pass": true
+    },
+    {
+      "check": "Missing upstream model metadata produces a clear error without claiming the sample was saved",
+      "pass": true
+    },
+    {
+      "check": "Editing notes preserves the locked original SKU and optimistic concurrency guard",
+      "pass": true
+    },
+    {
+      "check": "Searching displayed KK-013 finds old and canonical stored codes while preserving the archive filter",
+      "pass": true
+    },
+    {
+      "check": "No browser exceptions or external traffic; every fixture write was intercepted on loopback",
+      "pass": true
+    }
+  ],
+  "browser_errors": [],
+  "unexpected_external_requests": [],
+  "intercepted_font_requests": 8,
+  "production_accessed": false,
+  "credentials_used": false,
+  "api_requests_intercepted": 22
+}

@@ -1,5 +1,27 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Panduan tindakan sampel lokal — 14 November; BELUM deploy.**
+User mengeluhkan Herman tidak tahu harus memperbarui status. UI lokal sekarang
+menampilkan satu tindakan utama per tahap (penugasan, mulai kerja, penerimaan,
+mulai QC, catat QC, mulai revisi), PIC, dan target terlewat. Dropdown status umum
+dihilangkan; konfirmasi hanya mengirim field yang relevan. Pembatalan terpisah
+wajib alasan; optimistic updated_at, riwayat dan guard backend tetap. QC server
+sudah otomatis mengubah status sesuai hasil; tidak mengarang progres dari waktu.
+17 skenario tindakan + 10 regresi Ofissio PASS, build/PWA PASS. Seluruh request
+browser fixture loopback, envDir kosong, trafik eksternal diblokir. Screenshot
+light/mobile-dark direview, memakai badge existing dan kontras tombol diperbaiki.
+Tidak ada SQL, migration, produksi write, deploy atau push untuk perubahan ini.
+**Question async pending:** pengingat cukup di aplikasi saat Herman login atau
+juga di luar aplikasi (WhatsApp/email)? Jangan klaim task inbox/login reminder,
+notifikasi terjadwal atau push sudah dibuat. Pilihan ini belum dijawab.
+Source 5 file UI/helper + fixture/test; bukti `sample-action-evidence/`.
+Perubahan peta/AuthContext/.superdesign lain tetap di luar scope. Artifact `dist`
+hanya build working tree untuk validasi; jangan deploy working tree langsung.
+Izin deploy Ofissio sebelumnya hanya source 014e19a7, tidak mencakup UI baru ini.
+Executor/pin rilis model lama tidak cocok untuk feature source yang kini berubah;
+jangan mengubah/reset pin/izin lama. Siapkan rilis baru setelah scope selesai.
+[Rincian alur dan bukti](SAMPLE_ACTION_GUIDANCE_20261114.md).
+
 **Kode model Ofissio HARMAS LIVE VERIFIED — 14 November 11.54 WIB.**
 User mengikuti panduan Code/index.ts dan menyatakan “sudah deploy”. Probe baru
 OPTIONS 200 menampilkan `ofissio-model-d624225f`, CORS benar, POST anonim 401;

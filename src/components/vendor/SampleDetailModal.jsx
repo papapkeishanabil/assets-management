@@ -9,22 +9,24 @@ import SampleQCModal from './SampleQCModal';
 import SampleStatusModal from './SampleStatusModal';
 import { fetchSampleProductReference } from '../../lib/vendor-product-catalog';
 import SampleProductReference from './SampleProductReference';
+import SampleNextAction from './SampleNextAction';
 
 export default function SampleDetailModal({ id, canSamples, canQC, canWriteSamples, canWriteQC, readOnly, options, profileId, onClose, onChanged, onRelated }) {
   const ref = useRef(null), pending = useRef(false), prefix = useId();
   const [sample, setSample] = useState(null), [runs, setRuns] = useState([]), [history, setHistory] = useState([]), [loading, setLoading] = useState(true), [error, setError] = useState(''), [version, setVersion] = useState(0);
-  const [edit, setEdit] = useState(false), [status, setStatus] = useState(false), [qc, setQC] = useState(null), [busy, setBusy] = useState(false), [file, setFile] = useState(null), [uploadedPath, setUploadedPath] = useState('');
+  const [edit, setEdit] = useState(false), [status, setStatus] = useState(''), [qc, setQC] = useState(null), [busy, setBusy] = useState(false), [file, setFile] = useState(null), [uploadedPath, setUploadedPath] = useState('');
   useEffect(() => { const d = ref.current; d.showModal(); return () => d.close(); }, []);
   useEffect(() => { let ignore = false; setLoading(true); setError(''); Promise.all([fetchSample(id, canQC), canQC ? fetchSampleQC(id) : Promise.resolve([]), canSamples ? fetchSampleHistory(id) : Promise.resolve([]), fetchSampleProductReference(id)]).then(([s, r, h, reference]) => { if (!ignore) { setSample({ ...s, product_reference: reference }); setRuns(r); setHistory(h); } }).catch((err) => { if (!ignore) setError(err.message); }).finally(() => { if (!ignore) setLoading(false); }); return () => { ignore = true; }; }, [id, canQC, canSamples, version]);
-  const changed = () => { setEdit(false); setStatus(false); setQC(null); setVersion((n) => n + 1); onChanged(); };
+  const changed = () => { setEdit(false); setStatus(''); setQC(null); setVersion((n) => n + 1); onChanged(); };
   const action = async (fn) => { if (pending.current) return; pending.current = true; setBusy(true); setError(''); try { await fn(); changed(); } catch (err) { setError(err.message); } finally { pending.current = false; setBusy(false); } };
   const locked = readOnly || Boolean(sample?.candidate_archived_at);
   return <dialog ref={ref} aria-labelledby={prefix + 'title'} onCancel={(e) => { e.preventDefault(); if (!busy) onClose(); }} className="m-auto w-[calc(100%-2rem)] max-w-5xl max-h-[90vh] overflow-y-auto rounded-xl border border-white/10 bg-ink-900 text-white p-5 backdrop:bg-black/70">
     <div className="flex flex-wrap justify-between items-start gap-3"><div><h2 id={prefix + 'title'} className="text-lg font-semibold">Detail Sampel</h2>{sample && <p className="text-sm text-ink-400 mt-1">{sample.sample_code} · {sample.business_name}</p>}</div><button className="btn-secondary" disabled={busy} onClick={onClose}>Tutup sampel</button></div>
     {loading ? <p role="status" className="p-6 text-ink-400">Memuat sampel dan riwayat…</p> : sample && <div className="space-y-5 mt-5">
       {locked && <p className="badge-gray">Arsip · hanya dapat dilihat</p>}
+      <SampleNextAction sample={sample} picName={options.users.find((u) => u.id === sample.internal_pic_id)?.full_name} canWriteSamples={canWriteSamples} canWriteQC={canWriteQC} locked={locked} busy={busy} onStatus={setStatus} onQC={() => setQC({})} />
       <SampleProductReference reference={sample.product_reference} />
-      <div className="card p-4 space-y-3"><div className="flex flex-wrap justify-between items-center gap-3"><span className="badge-blue">{SAMPLE_STATUSES[sample.status]}</span><div className="flex flex-wrap gap-2">{canWriteSamples && !locked && <><button className="btn-secondary text-xs" onClick={() => setEdit(true)}>Edit Sampel</button>{SAMPLE_TRANSITIONS[sample.status]?.length > 0 && <button className="btn-primary text-xs" onClick={() => setStatus(true)}>Perbarui Status</button>}<button className="btn-secondary text-xs" onClick={() => onRelated(sample)}>Sampel Terkait Baru</button></>}{canWriteQC && !locked && sample.status === 'SAMPEL_DITERIMA' && <button className="btn-primary text-xs" disabled={busy} onClick={() => action(() => updateSample(sample, { status: 'SEDANG_QC' }))}>Mulai QC</button>}{canWriteQC && !locked && sample.status === 'SEDANG_QC' && <button className="btn-primary text-xs" onClick={() => setQC({})}>Catat Hasil QC</button>}</div></div>
+      <div className="card p-4 space-y-3"><div className="flex flex-wrap justify-between items-center gap-3"><span className="badge-blue">{SAMPLE_STATUSES[sample.status]}</span><div className="flex flex-wrap gap-2">{canWriteSamples && !locked && <><button className="btn-secondary text-xs" onClick={() => setEdit(true)}>Edit Sampel</button><button className="btn-secondary text-xs" onClick={() => onRelated(sample)}>Sampel Terkait Baru</button>{SAMPLE_TRANSITIONS[sample.status]?.includes('DIBATALKAN') && <button className="btn-secondary text-xs" onClick={() => setStatus('DIBATALKAN')}>Batalkan Sampel</button>}</>}</div></div>
         <div className="grid sm:grid-cols-3 gap-3 text-sm"><p><span className="text-ink-400 block text-xs">Jenis / produk</span>{SAMPLE_TYPES[sample.sample_type]} · {displayProductCode(sample.product_code) || 'Tanpa kode produk'}</p><p><span className="text-ink-400 block text-xs">Jumlah / bahan</span>{sample.quantity} {sample.unit} · {sample.material_source}</p><p><span className="text-ink-400 block text-xs">Target / PIC</span>{sample.target_date || 'Belum ditetapkan'} · {options.users.find((u) => u.id === sample.internal_pic_id)?.full_name || 'Belum ditugaskan'}</p></div>
         <p className="text-sm whitespace-pre-wrap break-words">{sample.brief}</p>{sample.notes && <p className="text-sm text-ink-400 whitespace-pre-wrap">{sample.notes}</p>}
         {sample.related_sample_id && <p className="text-xs text-ink-400">Memiliki hubungan dengan sampel sebelumnya. Riwayat sampel lama tetap dipertahankan.</p>}
@@ -42,7 +44,7 @@ export default function SampleDetailModal({ id, canSamples, canQC, canWriteSampl
     </div>}
     {error && <p role="alert" className="my-3 text-danger-400 text-sm">{error} <button className="underline" onClick={() => setVersion((n) => n + 1)}>Muat ulang</button></p>}
     {edit && sample && <SampleFormModal editing={sample} options={options} onClose={() => setEdit(false)} onSaved={changed} />}
-    {status && sample && <SampleStatusModal sample={sample} options={options} profileId={profileId} onClose={() => setStatus(false)} onSaved={changed} />}
+    {status && sample && <SampleStatusModal sample={sample} nextStatus={status} options={options} profileId={profileId} onClose={() => setStatus('')} onSaved={changed} />}
     {qc && sample && <SampleQCModal sample={sample} editing={qc.id ? qc : null} options={options} onClose={() => setQC(null)} onSaved={changed} />}
   </dialog>;
 }
