@@ -1,0 +1,173 @@
+{
+  "reviewed_at": "2026-11-14T06:08:33.605Z",
+  "status": "LOCAL_IMPLEMENTED_TESTED_NOT_RELEASED",
+  "production_accessed": false,
+  "production_database_written": false,
+  "production_migration_approved": false,
+  "edge_frontend_deployment_approved": false,
+  "git_pushed": false,
+  "tests": {
+    "database": 25,
+    "browser": 13,
+    "handler": 11,
+    "total": 49,
+    "legacy_handler_subset_counted_twice": false
+  },
+  "build": {
+    "command": "npm.cmd run build",
+    "exit_code": 0,
+    "status": "PASS",
+    "pwa": "PASS",
+    "modules_transformed": 1615,
+    "warning": "Existing main chunk exceeds 500 kB",
+    "artifact_scope": "working tree validation only; unrelated map changes excluded from feature commit; isolated release rebuild required"
+  },
+  "external_reminders": {
+    "status": "DEFERRED_BY_USER",
+    "user_answer": "skip dulu",
+    "sender_service_exists": false,
+    "owned_domain_exists": false,
+    "pending_sender_question": false,
+    "scheduler_created": false,
+    "outbox_created": false,
+    "messages_sent": false
+  },
+  "sources": [
+    {
+      "path": "src/components/vendor/SampleDetailModal.jsx",
+      "sha256_bytes": "db9cd4d13cd80289b4d739b1bd81fdad492dedd6d10b28331094770bed67cfc8",
+      "sha256_lf": "35405a5b2e28609080732eaaa65cf62e64610f0bbc0265f6f819660ebf2a6dd1"
+    },
+    {
+      "path": "src/components/vendor/SampleFormModal.jsx",
+      "sha256_bytes": "a30c2017673cb039c879cbb029aa741c3db059e8c6bd4c4fb4d2027e2c4c4114",
+      "sha256_lf": "5855605894757b7a2540fdb3bdb58a6737354605e767a4dc2c158476d07fcdf8"
+    },
+    {
+      "path": "src/components/vendor/SampleNextAction.jsx",
+      "sha256_bytes": "51834e23956c02095312a3c2ef9c0e0a5b958b2353f744a6f6c55be2a9f9b203",
+      "sha256_lf": "aaeb9ddcb3b4ee5ea6ce7a7aa5b640e4314dcbfc4820844f0a67bdc58779f17f"
+    },
+    {
+      "path": "src/components/vendor/SampleQCModal.jsx",
+      "sha256_bytes": "2c175221f6b2ed066c2a5db1df645468ff0dcb70b89d7446478c94ced8e643f9",
+      "sha256_lf": "2ea1248d736e88daf825da95951268685e47cd917bbbf11f0f0bf58b222f58ba"
+    },
+    {
+      "path": "src/components/vendor/SampleStatusModal.jsx",
+      "sha256_bytes": "de1dffcc357bc3042ad58e431f4313a0531b8605c0f62e74aa8ee9b97c1b38f6",
+      "sha256_lf": "65784f2da47dec31ee7b0e46756c3833a9f23c30937d5691b3d6e59e866be224"
+    },
+    {
+      "path": "src/components/vendor/VendorSamplesPanel.jsx",
+      "sha256_bytes": "9f1efcc0823cdefa71bcfab3fd6ba7535e1a78341595510e5fae5ef2504c973a",
+      "sha256_lf": "3a23c79a24c9cb768b4f9d600be1eb053badd84fbcf2b3519e85743ad9c07238"
+    },
+    {
+      "path": "src/lib/vendor-product-catalog.js",
+      "sha256_bytes": "15d2d0477f9e0b183dd911f85dd73c559e60b6ff9fcec27045f1bff72c965075",
+      "sha256_lf": "a018a10a5832f4cc8ebebceb3533a5be1883b95d72698c6e32c4421d576ce21c"
+    },
+    {
+      "path": "src/lib/vendor-sample-actions.js",
+      "sha256_bytes": "7730b2404f2c08d8548a2642835146be1ffe8b580bfd76ecd93ea251b7d0e0f3",
+      "sha256_lf": "a08c287dd96d0694790e5076a1b35740e60a52d57c359fa2af6ade13e3d0b6ad"
+    },
+    {
+      "path": "src/lib/vendor-sampling.js",
+      "sha256_bytes": "0222afc26903da31bf6d4d27eccf9c1ed49a5d8862e62e8f84cc50b3cd722a8a",
+      "sha256_lf": "8223287741b12520470916ab65cbca4cd93955d2538fc34450629b1c8d8b8438"
+    },
+    {
+      "path": "supabase/functions/vendor-ofissio-catalog/handler.js",
+      "sha256_bytes": "ea6c20178cb3b15523ba611d5f4c95535beaa64c63cd66cb94698eb8eec47ac1",
+      "sha256_lf": "a3722ba4802abd9e32539351098e01765b2571a8946ea7951ed8d64dcc629844"
+    },
+    {
+      "path": "supabase/migrations/202611140001_vendor_sample_two_actions.sql",
+      "sha256_bytes": "40863f8c7fe685cb59bcfd61766f78a1f692ddf1286981f801351fc49dc9529c",
+      "sha256_lf": "40863f8c7fe685cb59bcfd61766f78a1f692ddf1286981f801351fc49dc9529c"
+    },
+    {
+      "path": "supabase/rollbacks/202611140001_vendor_sample_two_actions_rollback.sql",
+      "sha256_bytes": "f3d0d3e952fd52cf16a7a24174c7ac592b51261258ca770e470aaa23f0f08802",
+      "sha256_lf": "f3d0d3e952fd52cf16a7a24174c7ac592b51261258ca770e470aaa23f0f08802"
+    },
+    {
+      "path": "scripts/test-vendor-two-action-samples-db.mjs",
+      "sha256_bytes": "872982c8c9947fc6cb823111722de4641506ccf8a592c7d5637105b3d65e9c4a",
+      "sha256_lf": "8427e5c3e26a995baf1d6e75696ff71e26406e50f226a55e4fb69d161d4660b8"
+    },
+    {
+      "path": "scripts/test-vendor-two-action-samples.mjs",
+      "sha256_bytes": "9f690fe718ef8e876b43014da5bab661adafcc9ee1c43612836172ebad362d94",
+      "sha256_lf": "07524419c85d5c299b56fc6a5d0b435035142a73b7bb407de8e8a43601f3a79f"
+    },
+    {
+      "path": "scripts/test-vendor-two-action-ofissio-handler.mjs",
+      "sha256_bytes": "bea4e606efa1f39122b384ab1b84630dfb3e7523d2300abdbe960f35f5fc7569",
+      "sha256_lf": "5797250133b132d27f73599a44acf1d7bf2db109a5bc6a3636ae33b07c3320e8"
+    },
+    {
+      "path": "scripts/fixtures/vendor-two-action-samples.sql",
+      "sha256_bytes": "6fac87f481c576353e19b8107bad3df5a27c0e0a943f6b507e8b15ae2064f395",
+      "sha256_lf": "75c3ffcc9a59116e2501aaac2865733d213ed6800616e868d736159719d6cfd1"
+    },
+    {
+      "path": "scripts/fixtures/vendor-two-action-db-checks.mjs",
+      "sha256_bytes": "709b55feaa2cfabd050df59566bbd2ca80115260c549bdb572690f862e7b44af",
+      "sha256_lf": "1ec0d9a4e4cba3a6f6855df2daf9ded4344c5f84d0a25fb799cb7d0277440d67"
+    },
+    {
+      "path": "scripts/fixtures/vendor-two-action-browser.html",
+      "sha256_bytes": "7f296843c894bbeafeb769c15230043dde023e41fa080315433e52e8e0d492df",
+      "sha256_lf": "848624174a0626f2c0b3649d887cfbc34f8bcda61cf1463d4c83347d2529fc8b"
+    },
+    {
+      "path": "scripts/fixtures/vendor-two-action-browser.jsx",
+      "sha256_bytes": "d858e71984219155fccbb0d3bfac73a50ead3350352df37c28acafb98665f7e5",
+      "sha256_lf": "a891cc2b38dc51acdbd8ca3709f5822271499fa9d61ddbe65494efed8acc7a2b"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/vendor-management/two-action-sample-evidence/BROWSER_RESULTS.json",
+      "sha256_bytes": "fd08aaeb2c7a1e7ddf16731aab5d5642fe58575f67fe21d38b71c1cbbdd4cbca"
+    },
+    {
+      "path": "docs/vendor-management/two-action-sample-evidence/COMBINED_RECEIPT_QC.png",
+      "sha256_bytes": "313dadd19b6c2d72d466e6003a1daef5ec41b24b08fa15e588a17ab7cefbfe25"
+    },
+    {
+      "path": "docs/vendor-management/two-action-sample-evidence/DATABASE_RESULTS.json",
+      "sha256_bytes": "e032fde6f5311fa9bfe16f2d224027b59284ee20a95a4adce47af4011be237e3"
+    },
+    {
+      "path": "docs/vendor-management/two-action-sample-evidence/HANDLER_RESULTS.json",
+      "sha256_bytes": "fd17e80896beba26c3d88c295c29dda3bd692903b461521e5906b2b6cc53eb96"
+    },
+    {
+      "path": "docs/vendor-management/two-action-sample-evidence/LEGACY_HANDLER_RESULTS.json",
+      "sha256_bytes": "2ee34757d0e0f1c943e23e947fe3b5584ba81d24f119010552bb2f8b2871bfe5"
+    },
+    {
+      "path": "docs/vendor-management/two-action-sample-evidence/TWO_ACTION_DETAIL.png",
+      "sha256_bytes": "60e100b672eec35f946227f930d06a7f3438c27967fd5dfe460875638cb4dc57"
+    },
+    {
+      "path": "docs/vendor-management/two-action-sample-evidence/TWO_ACTION_LIST.png",
+      "sha256_bytes": "7b066db3f3ea9446591a7f41171d578c223f086722bc0684bc9b5acb7ae09798"
+    },
+    {
+      "path": "docs/vendor-management/two-action-sample-evidence/TWO_ACTION_MOBILE_DARK.png",
+      "sha256_bytes": "f892a6585575635e191eb81e678ad5267be68ff837bd0ce7d7470d591217c6aa"
+    }
+  ],
+  "excluded_changes": [
+    "src/components/vendor/VendorMap.jsx",
+    "src/lib/vendor-map-loader.js",
+    "src/contexts/AuthContext.jsx",
+    ".superdesign/",
+    "scripts/check-finance-policies.js"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-11-14T06:07:19.236Z",
+  "passed": 13,
+  "results": [
+    {
+      "check": "One assignment submit defaults today/PIC and atomically assigns without receipt",
+      "pass": true
+    },
+    {
+      "check": "Ofissio picker shows model but submits raw identity through assigned action",
+      "pass": true
+    },
+    {
+      "check": "No intermediate buttons; receipt/inspection confirmation is mandatory",
+      "pass": true
+    },
+    {
+      "check": "One result submit saves receipt/QC together and refreshes final state",
+      "pass": true
+    },
+    {
+      "check": "Existing receipt keeps exact stored timestamp including subsecond precision",
+      "pass": true
+    },
+    {
+      "check": "Double submit sends a single idempotent result request",
+      "pass": true
+    },
+    {
+      "check": "Stale result reports error without claiming success",
+      "pass": true
+    },
+    {
+      "check": "Reinspection records a new receipt and result in one action",
+      "pass": true
+    },
+    {
+      "check": "Legacy draft assignment is supported without creating another sample",
+      "pass": true
+    },
+    {
+      "check": "Read-only or insufficient module permissions cannot offer combined writes",
+      "pass": true
+    },
+    {
+      "check": "Two-action guidance fits mobile dark mode",
+      "pass": true
+    },
+    {
+      "check": "List uses a combined running-work filter without hiding legacy rows",
+      "pass": true
+    },
+    {
+      "check": "No browser errors, credentials or non-loopback requests",
+      "pass": true
+    }
+  ],
+  "browser_errors": [],
+  "external_requests": [],
+  "production_accessed": false,
+  "credentials_used": false
+}

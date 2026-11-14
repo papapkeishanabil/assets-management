@@ -1,6 +1,46 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
-**Panduan tindakan sampel lokal — 14 November; BELUM deploy.**
+**Alur dua kegiatan sampel LOKAL — 14 November 2026; BELUM migration/deploy.**
+User menjelaskan sampel biasanya selesai satu hari dan menyetujui penyederhanaan:
+buat penugasan, lalu catat penerimaan + hasil/QC dalam satu simpan. Ini menggantikan
+UI banyak langkah lokal `caf8d8d6` di checkpoint berikut. Tidak meminta staf
+mengubah Ditugaskan/Dikerjakan/Diterima/Sedang QC satu per satu. Status berjalan
+lama dikelompokkan "Menunggu hasil / QC"; riwayat internal tetap dipertahankan.
+Penugasan baru default target hari ini (WIB), tetap bisa diubah, PIC wajib.
+Hasil wajib mengonfirmasi barang diterima/diperiksa dan waktu penerimaan aktual.
+Revisi cukup catat hasil pemeriksaan ulang, bukan mulai revisi manual.
+
+Migration additive `202611140001_vendor_sample_two_actions.sql` menambah RPC
+vendor_assign_sample, vendor_complete_sample, vendor_create_assigned_ofissio_sample
+dan tabel immutable vendor_sample_workflow_requests beserta helper/RLS sendiri.
+Guard, policy, RPC QC dan model Ofissio existing tidak diganti. Atomic result
+menyimpan penerimaan/QC/status akhir bersama, invalid QC rollback semuanya;
+tidak membuat kejadian DIKERJAKAN fiktif. Audit actor, stale version, strict payload
+dan idempotensi dipertahankan. RPC Ofissio service-only tetap memanggil validasi
+model/SKU existing. Tidak mengubah SKU/stok/Ginee. QC tidak menyetujui/mengaktifkan
+vendor. Rollback terpisah di supabase/rollbacks, menolak jika bukti request terisi.
+
+25 DB + 13 browser + 11 handler = 49 skenario PASS; build/PWA PASS.
+DB memakai clone Docker network none tanpa published ports; 138 tabel baseline,
+fungsi/security lama dan sequence tetap. Browser memakai envDir kosong, loopback
+dan blokir request eksternal. Bukti `two-action-sample-evidence/`, laporan
+[SAMPLE_TWO_ACTIONS_20261114.md](SAMPLE_TWO_ACTIONS_20261114.md).
+
+**Pengingat eksternal DITUNDA atas jawaban user "skip dulu".** User belum punya
+layanan email/WhatsApp maupun domain. Tidak ada pertanyaan pengirim pending,
+akun/channel, outbox/cron atau pengiriman nyata yang dibuat. Rancangan masa depan
+tetap ada di TWO_ACTION_OVERDUE_REMINDER_DESIGN.md; jangan klaim reminder otomatis
+sudah aktif. Peringatan target pada UI memerlukan pengguna membuka aplikasi.
+
+Seluruh pekerjaan ini lokal: tidak ada akses/write produksi, push atau deploy.
+Izin rilis model sebelumnya sudah selesai/consumed, tidak mencakup fitur ini.
+Rilis baru memerlukan fresh preflight/backup dan persetujuan migration serta
+deployment terpisah. Urutan teknis: migration baru, Edge yang menerima assign_sample
+(tetap menerima create_sample lama), kemudian frontend. Jangan deploy working tree:
+perubahan peta/AuthContext/.superdesign lain di luar scope; bangun artifact dari
+commit fitur yang terisolasi. Jangan reset/reuse pin atau izin rilis model lama.
+
+**Checkpoint historis berikut: panduan tindakan sampel lokal — 14 November; BELUM deploy saat dicatat.**
 User mengeluhkan Herman tidak tahu harus memperbarui status. UI lokal sekarang
 menampilkan satu tindakan utama per tahap (penugasan, mulai kerja, penerimaan,
 mulai QC, catat QC, mulai revisi), PIC, dan target terlewat. Dropdown status umum

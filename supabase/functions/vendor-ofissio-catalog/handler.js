@@ -117,7 +117,7 @@ export function createOfissioCatalogHandler({ createClient, env, fetchImpl = fet
         if (permission.error || !permission.data?.can_access) throw fail('Akses modul sampel belum diaktifkan.', 403);
       }
       let payload; try { payload = JSON.parse(new TextDecoder().decode(await boundedBody(request, 131072))); } catch (error) { if (error.status) throw error; throw fail('Data permintaan tidak valid.'); }
-      if (!only(payload, ['action', 'query', 'product_id', 'sku', 'sample', 'request_id']) || !['search', 'create_sample'].includes(payload.action)) throw fail('Tindakan tidak valid.');
+      if (!only(payload, ['action', 'query', 'product_id', 'sku', 'sample', 'request_id']) || !['search', 'create_sample', 'assign_sample'].includes(payload.action)) throw fail('Tindakan tidak valid.');
       if (payload.action === 'search') {
         if (!only(payload, ['action', 'query'])) throw fail('Data pencarian tidak valid.');
         const query = string(payload.query, 160); if (query.length < 2) throw fail('Ketik minimal dua karakter.');
@@ -126,6 +126,7 @@ export function createOfissioCatalogHandler({ createClient, env, fetchImpl = fet
       if (!['sourcing', 'hrd', 'super_admin'].includes(roleName)) throw fail('Hanya petugas berwenang dapat membuat sampel.', 403);
       if (!only(payload, ['action', 'product_id', 'sku', 'sample', 'request_id']) || !uuid.test(payload.request_id || '') || !/^wc-\d+$/.test(payload.product_id || '')) throw fail('Permintaan sampel tidak valid.');
       const sample = samplePayload(payload.sample), sku = string(payload.sku, 100);
+      if (payload.action === 'assign_sample' && (!sample.assigned_at || !sample.target_date || !sample.internal_pic_id || sample.received_at)) throw fail('Isi tanggal penugasan, target dan PIC; penerimaan dicatat bersama hasil QC.');
       const requestValue = { sample, product_id: payload.product_id, sku };
       const previous = await admin.from('vendor_sample_product_references').select('sample_id,captured_by,request_payload').eq('sample_id', payload.request_id).maybeSingle();
       if (previous.error) throw fail('Penyimpanan acuan katalog belum tersedia. Hubungi administrator.', 503);
@@ -158,7 +159,7 @@ export function createOfissioCatalogHandler({ createClient, env, fetchImpl = fet
         const old = await admin.storage.from(bucket).download(path);
         if (old.error || await hash(await old.data.arrayBuffer()) !== sha) throw fail('Salinan foto bentrok. Muat ulang daftar sampel.', 409);
       }
-      const saved = await admin.rpc('vendor_create_ofissio_sample', { p_actor_auth_id: authId, p_sample: sample, p_request_id: payload.request_id,
+      const saved = await admin.rpc(payload.action === 'assign_sample' ? 'vendor_create_assigned_ofissio_sample' : 'vendor_create_ofissio_sample', { p_actor_auth_id: authId, p_sample: sample, p_request_id: payload.request_id,
         p_reference: { id: product.id, sku: product.sku, ...(product.model_code ? { model_code: product.model_code } : {}), name: product.name, material: product.material, product_url: product.product_url, image_url: product.image_url, image_path: path, image_sha256: sha, image_mime: mime, image_size: bytes.length } });
       if (saved.error) {
         // Never delete after an ambiguous RPC outcome: COMMIT may already have succeeded.

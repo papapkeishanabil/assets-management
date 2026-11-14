@@ -1,0 +1,112 @@
+{
+  "checked_at": "2026-11-14T05:56:05.550Z",
+  "network": "none",
+  "published_ports": [],
+  "production_accessed": false,
+  "baseline_tables_checked": 138,
+  "passed": 25,
+  "checks": [
+    {
+      "name": "Existing verified dump restores with production driver role/extension settings",
+      "pass": true
+    },
+    {
+      "name": "Migration twice preserves all existing data/functions/RLS/ACL/owners",
+      "pass": true
+    },
+    {
+      "name": "Manual assignment is immediately assigned",
+      "pass": true
+    },
+    {
+      "name": "Assignment retry is idempotent",
+      "pass": true
+    },
+    {
+      "name": "Changed assignment retry rejected",
+      "pass": true
+    },
+    {
+      "name": "Missing receipt leaves assignment untouched",
+      "pass": true
+    },
+    {
+      "name": "Invalid QC rolls back receipt and intermediate status",
+      "pass": true
+    },
+    {
+      "name": "One result closes sample and retry adds no second QC",
+      "pass": true
+    },
+    {
+      "name": "Batched receipt and result have actor audit without fictitious start-work event",
+      "pass": true
+    },
+    {
+      "name": "Conflicting retry and stale new result rejected",
+      "pass": true
+    },
+    {
+      "name": "QC revision needs no manual status updates",
+      "pass": true
+    },
+    {
+      "name": "One reinspection retains both QC rounds",
+      "pass": true
+    },
+    {
+      "name": "Direct final-status and request manipulation denied",
+      "pass": true
+    },
+    {
+      "name": "direksi cannot assign or read private requests",
+      "pass": true
+    },
+    {
+      "name": "finance cannot assign or read private requests",
+      "pass": true
+    },
+    {
+      "name": "hrd assigns with permission and reads only own requests",
+      "pass": true
+    },
+    {
+      "name": "super_admin assigns with permission and reads only own requests",
+      "pass": true
+    },
+    {
+      "name": "Disabled module blocks workflow RPC",
+      "pass": true
+    },
+    {
+      "name": "QC never approves or activates vendor",
+      "pass": true
+    },
+    {
+      "name": "Ofissio assignment wrapper remains backend-only",
+      "pass": true
+    },
+    {
+      "name": "Ofissio creates and assigns atomically with authoritative model",
+      "pass": true
+    },
+    {
+      "name": "Ofissio retry keeps raw SKU and adds no duplicate assignment history",
+      "pass": true
+    },
+    {
+      "name": "Populated rollback preserves request evidence",
+      "pass": true
+    },
+    {
+      "name": "Fixture rollback restores all existing data/security and sequences",
+      "pass": true
+    },
+    {
+      "name": "Empty rollback twice removes only new objects",
+      "pass": true
+    }
+  ],
+  "baseline_data_unchanged": true,
+  "baseline_security_unchanged": true
+}

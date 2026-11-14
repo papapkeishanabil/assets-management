@@ -1,3 +1,4 @@
+import { RUNNING_SAMPLE_STATUSES } from './vendor-sample-actions';
 import { legacyProductCodesForSearch } from './vendor-product-code';
 import { supabase } from './supabase';
 import { preparePhoto } from './vendor-location-utils';
@@ -15,7 +16,8 @@ export async function fetchSamples({ candidateId = '', status = '', search = '',
   let q = supabase.from('vendor_sample_monitor').select(baseColumns + (canQC ? ',latest_decision,latest_score,latest_revision_due' : ''), { count: 'exact' });
   if (!includeArchived) q = q.is('candidate_archived_at', null);
   if (candidateId) q = q.eq('candidate_id', candidateId);
-  if (status) q = q.eq('status', status);
+  if (status === 'BERJALAN') q = q.in('status', RUNNING_SAMPLE_STATUSES);
+  else if (status) q = q.eq('status', status);
   if (search.trim()) {
     const text = search.replace(/[(),]/g, '');
     const filters = [`business_name.ilike.%${text}%`, `sample_code.ilike.%${text}%`, `product_code.ilike.%${text}%`,
@@ -49,11 +51,11 @@ export async function fetchSamplingOptions(canQC) {
   }
   return { candidates, users, categories, parameters, parameterGuides, employees };
 }
-export async function saveSample(form, editing = null) {
+export async function saveSample(form, editing = null, requestId) {
   const payload = Object.fromEntries(['candidate_id', 'sample_type', 'product_code', 'brief', 'material_source', 'unit', 'notes', 'revision_note'].map((k) => [k, form[k]?.trim() || (['notes', 'revision_note', 'product_code'].includes(k) ? null : '')]));
   payload.quantity = Number(form.quantity); payload.cost = form.cost === '' ? null : Number(form.cost); payload.internal_pic_id = form.internal_pic_id || null;
   payload.target_date = form.target_date || null; payload.assigned_at = form.assigned_at || null; payload.received_at = form.received_at || null;
-  if (!editing) { payload.related_sample_id = form.related_sample_id || null; payload.status = 'BRIEF_DIBUAT'; }
+  if (!editing) { payload.related_sample_id = form.related_sample_id || null; delete payload.received_at; return assignSample(payload, requestId); }
   return updateOrCreateSample(payload, editing);
 }
 async function updateOrCreateSample(payload, editing) {
@@ -61,12 +63,23 @@ async function updateOrCreateSample(payload, editing) {
   const r = await q.select('*').maybeSingle(); if (r.error) throw r.error; if (!r.data) throw new Error('Data sampel sudah berubah. Muat ulang sebelum menyimpan.'); return r.data;
 }
 export async function updateSample(sample, payload) { return updateOrCreateSample(payload, sample); }
+export async function assignSample(payload, requestId, sample = null) {
+  const r = await supabase.rpc('vendor_assign_sample', { p_request_id: requestId, p_payload: payload, p_sample_id: sample?.id || null, p_expected_updated_at: sample?.updated_at || null });
+  if (r.error) throw r.error; return r.data;
+}
+
 export async function fetchSampleQC(sampleId) {
   const r = await supabase.from('vendor_sample_qc_runs').select('*,input_user:user_profiles!vendor_sample_qc_runs_input_by_fkey(full_name),revisions:vendor_qc_run_revisions(*,editor:user_profiles!vendor_qc_run_revisions_edited_by_fkey(full_name))').eq('sample_id', sampleId).order('run_no', { ascending: false });
   if (r.error) throw r.error; return r.data;
 }
-export async function saveSampleQC(sampleId, payload, editing) {
-  const r = await supabase.rpc('vendor_record_sample_qc', { p_sample_id: sampleId, p_payload: payload, p_qc_id: editing?.id || null, p_expected_updated_at: editing?.updated_at || null });
+export async function saveSampleQC(sampleId, payload, editing, sample, requestId) {
+  if (!editing) {
+    const { edit_reason: _reason, ...result } = payload;
+    const r = await supabase.rpc('vendor_complete_sample', { p_sample_id: sampleId, p_payload: result, p_request_id: requestId, p_expected_updated_at: sample.updated_at });
+    if (r.error) throw r.error; return r.data;
+  }
+  const { received_at: _received, ...correction } = payload;
+  const r = await supabase.rpc('vendor_record_sample_qc', { p_sample_id: sampleId, p_payload: correction, p_qc_id: editing?.id || null, p_expected_updated_at: editing?.updated_at || null });
   if (r.error) throw r.error; return r.data;
 }
 export async function fetchSamplingDashboard(category = '', pic = '') {

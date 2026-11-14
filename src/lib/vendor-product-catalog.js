@@ -17,7 +17,7 @@ export async function searchOfissioProducts(query) {
 }
 export async function createOfissioSample(sample, product, requestId) {
   const { product_code: _code, ...payload } = sample;
-  const data = await invokeProductCatalog({ action: 'create_sample', product_id: product.id, sku: product.sku, sample: payload, request_id: requestId });
+  const data = await invokeProductCatalog({ action: 'assign_sample', product_id: product.id, sku: product.sku, sample: payload, request_id: requestId });
   if (!data?.sample?.id) throw new Error('Status simpan belum pasti. Muat ulang daftar sampel sebelum membuat ulang.');
   return data.sample;
 }

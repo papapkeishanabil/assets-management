@@ -1,12 +1,12 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { SAMPLE_STATUSES, SAMPLE_TRANSITIONS, updateSample } from '../../lib/vendor-sampling';
+import { SAMPLE_STATUSES, SAMPLE_TRANSITIONS, updateSample, assignSample } from '../../lib/vendor-sampling';
 import { getSampleAction } from '../../lib/vendor-sample-actions';
 import { toJakartaInput, fromJakartaInput } from '../../lib/vendor-followup-helpers';
 import { resolveVendorPic } from '../../lib/vendor-pic-default';
 import { useVendorPicDefault } from '../../hooks/useVendorPicDefault';
 
 export default function SampleStatusModal({ sample, nextStatus, options, profileId, onClose, onSaved }) {
-  const ref = useRef(null), pending = useRef(false), prefix = useId();
+  const ref = useRef(null), pending = useRef(false), requestId = useRef(crypto.randomUUID()), prefix = useId();
   const candidatePicId = options.candidates.find((c) => c.id === sample.candidate_id)?.internal_pic_id;
   const cancel = nextStatus === 'DIBATALKAN', guide = getSampleAction(sample);
   const allowed = SAMPLE_TRANSITIONS[sample.status]?.includes(nextStatus);
@@ -28,7 +28,8 @@ export default function SampleStatusModal({ sample, nextStatus, options, profile
         if (receiving) payload.received_at = fromJakartaInput(form.received_at);
       }
       if (cancel || sample.status === 'PERLU_REVISI') payload.revision_note = form.revision_note.trim();
-      await updateSample(sample, payload); onSaved();
+      if (nextStatus === 'DITUGASKAN') { const { status: _status, ...assignment } = payload; await assignSample(assignment, requestId.current, sample); }
+      else await updateSample(sample, payload); onSaved();
     } catch (err) { setError(err.message); }
     finally { pending.current = false; setBusy(false); }
   };
