@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-11-13T05:35:35.446Z",
+  "results": [
+    {
+      "check": "Only the owner-confirmed legacy SKU is corrected; valid, variant, manual and unknown codes remain intact",
+      "pass": true
+    },
+    {
+      "check": "Existing snapshot and sample summary both show KK-013 without database writes",
+      "pass": true
+    },
+    {
+      "check": "Existing reference remains readable on mobile without horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "Picker, selection and form show KK-013; create retains exact upstream SKU for backend lookup and immutable capture",
+      "pass": true
+    },
+    {
+      "check": "After the upstream SKU is corrected, the same form sends canonical KK-013 without another frontend change",
+      "pass": true
+    },
+    {
+      "check": "Editing notes preserves the locked original SKU and optimistic concurrency guard",
+      "pass": true
+    },
+    {
+      "check": "Searching displayed KK-013 finds old and canonical stored codes while preserving the archive filter",
+      "pass": true
+    },
+    {
+      "check": "No browser exceptions or external traffic; every fixture write was intercepted on loopback",
+      "pass": true
+    }
+  ],
+  "browser_errors": [],
+  "unexpected_external_requests": [],
+  "intercepted_font_requests": 6,
+  "production_accessed": false,
+  "credentials_used": false,
+  "api_requests_intercepted": 18
+}

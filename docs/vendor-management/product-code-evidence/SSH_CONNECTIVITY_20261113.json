@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-11-13T08:06:16.295Z",
+  "user_provided_target": {
+    "host": "31.97.50.105",
+    "user": "root",
+    "port_assumed": 22
+  },
+  "ssh": {
+    "mode": "BatchMode=yes, StrictHostKeyChecking=yes",
+    "connected": false,
+    "result": "CONNECTION_TIMEOUT_BEFORE_AUTHENTICATION",
+    "remote_commands_executed": false
+  },
+  "tcp_probes": [
+    {
+      "port": 22,
+      "reachable": false,
+      "result": "TIMEOUT"
+    },
+    {
+      "port": 443,
+      "reachable": true
+    }
+  ],
+  "dns_observation": {
+    "method": "system lookup",
+    "hostname": "woo.ofissio.com",
+    "address": "187.53.142.187",
+    "direct_dns_resolve4_result": "ECONNREFUSED",
+    "conclusion": "Resolver observation only; hosting relationship/proxy not verified"
+  },
+  "credentials_read": false,
+  "production_writes": false,
+  "next_requirement": "Confirm SSH port/access using VPS panel or provider console"
+}

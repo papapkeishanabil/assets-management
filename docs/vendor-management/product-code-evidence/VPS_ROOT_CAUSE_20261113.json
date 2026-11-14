@@ -1,0 +1,139 @@
+{
+  "checked_at": "2026-11-13T08:40:29.494Z",
+  "mode": "SSH_READ_ONLY",
+  "host": "187.53.142.187",
+  "host_name": "srv1989643",
+  "wordpress_path": "/var/www/ofissio-woocommerce/public",
+  "active_ofissio_release": "/var/www/ofissio.com/releases/20261113-campaign-cta-contrast-6719089d",
+  "parent": {
+    "id": 728,
+    "raw_sku": "OFS-5003a91c-e364-4474-b66c-1ae8b9816f04",
+    "model_meta": "ofissio_model_code",
+    "model_code": "KK-013",
+    "default_variant_sku": "KK-013LPD-3XL",
+    "import_source": "woocommerce_csv",
+    "import_source_id": "10404"
+  },
+  "source_evidence": {
+    "generator": {
+      "path": "/var/www/ofissio.com/current/src/features/products/woocommerce/woocommerce-product-admin.service.ts",
+      "line": 471,
+      "code": "sku: payload.productKind === \"variable\" ? current?.sku || `OFS-${randomUUID()}` : payload.sku,",
+      "meaning": "Variable product without an existing SKU gets an OFS-prefixed UUID; existing SKU is preserved."
+    },
+    "display_helper": {
+      "path": "/var/www/ofissio.com/current/src/features/products/admin-product-display-code.ts",
+      "comment": "The model is the human-facing code; OFS SKUs identify catalog records only.",
+      "behavior": "Prefer modelCode; hide an OFS SKU when modelCode is missing."
+    },
+    "catalog_contract": {
+      "path": "/var/www/ofissio.com/current/src/features/catalog-taxonomy/catalog-product-search.service.ts",
+      "exports_sku": true,
+      "exports_model_code": false
+    },
+    "local_repo_difference": "Local Ofissio source inspected earlier lacks this generator; deployed VPS source is newer/different."
+  },
+  "published_variants": [
+    {
+      "id": 1564,
+      "sku": "KK-013LPD-3XL",
+      "qty": 2
+    },
+    {
+      "id": 1565,
+      "sku": "KK-013LPJ-3XL",
+      "qty": 5
+    },
+    {
+      "id": 1566,
+      "sku": "KK-013LPD-L",
+      "qty": 6
+    },
+    {
+      "id": 1567,
+      "sku": "KK-013LPJ-L",
+      "qty": 11
+    },
+    {
+      "id": 1568,
+      "sku": "KK-013LPD-M",
+      "qty": 15
+    },
+    {
+      "id": 1569,
+      "sku": "KK-013LPJ-M",
+      "qty": 7
+    },
+    {
+      "id": 1570,
+      "sku": "KK-013LPD-S",
+      "qty": 6
+    },
+    {
+      "id": 1571,
+      "sku": "KK-013LPJ-S",
+      "qty": 6
+    },
+    {
+      "id": 1572,
+      "sku": "KK-013LPD-XL",
+      "qty": 11
+    },
+    {
+      "id": 1573,
+      "sku": "KK-013LPJ-XL",
+      "qty": 10
+    },
+    {
+      "id": 1574,
+      "sku": "KK-013LPD-XXL",
+      "qty": 4
+    },
+    {
+      "id": 1575,
+      "sku": "KK-013LPJ-XXL",
+      "qty": 9
+    }
+  ],
+  "private_legacy_variants": {
+    "count": 6,
+    "ids": [
+      729,
+      730,
+      731,
+      732,
+      733,
+      734
+    ],
+    "sku_pattern": "KK-013-{size}",
+    "manage_stock": false,
+    "quantities": null
+  },
+  "other_technical_parent_examples": [
+    {
+      "id": 1603,
+      "model_code": "SN"
+    },
+    {
+      "id": 1688,
+      "model_code": "PR"
+    },
+    {
+      "id": 1707,
+      "model_code": "SN"
+    },
+    {
+      "id": 1776,
+      "model_code": "KM"
+    }
+  ],
+  "limitations": [
+    "Historical operation/actor that first changed product 728 was not proven.",
+    "Ginee inventory and live mapping were not queried; quantities are WooCommerce only.",
+    "No claim of successful end-to-end Ginee synchronization."
+  ],
+  "credentials_exported": false,
+  "production_writes": false,
+  "services_restarted": false,
+  "frontend_deployed": false
+}

@@ -1,0 +1,76 @@
+{
+  "checked_at": "2026-11-13T08:03:35.966Z",
+  "results": [
+    {
+      "label": "woo-parent",
+      "status": 200,
+      "products": [
+        {
+          "id": 728,
+          "name": "Kemeja Kerja KK-013",
+          "sku": "OFS-5003a91c-e364-4474-b66c-1ae8b9816f04",
+          "type": "variable"
+        }
+      ],
+      "headers": {}
+    },
+    {
+      "label": "woo-parent-fresh",
+      "status": 200,
+      "products": [
+        {
+          "id": 728,
+          "name": "Kemeja Kerja KK-013",
+          "sku": "OFS-5003a91c-e364-4474-b66c-1ae8b9816f04",
+          "type": "variable"
+        }
+      ],
+      "headers": {}
+    },
+    {
+      "label": "ofissio-catalog",
+      "status": 200,
+      "products": [
+        {
+          "id": "wc-728",
+          "name": "Kemeja Kerja KK-013",
+          "sku": "OFS-5003a91c-e364-4474-b66c-1ae8b9816f04"
+        }
+      ],
+      "headers": {
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "label": "ofissio-catalog-fresh",
+      "status": 200,
+      "products": [
+        {
+          "id": "wc-728",
+          "name": "Kemeja Kerja KK-013",
+          "sku": "OFS-5003a91c-e364-4474-b66c-1ae8b9816f04"
+        }
+      ],
+      "headers": {
+        "cache-control": "no-store"
+      }
+    },
+    {
+      "label": "woo-variant",
+      "status": 200,
+      "products": [
+        {
+          "id": 1564,
+          "name": "Kemeja Kerja KK-013",
+          "sku": "KK-013LPD-3XL",
+          "type": "variation"
+        }
+      ],
+      "headers": {}
+    }
+  ],
+  "credentials_used": false,
+  "production_writes": false,
+  "database_accessed": false,
+  "ginee_accessed": false
+}

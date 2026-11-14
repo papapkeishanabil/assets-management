@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-11-13T09:55:05.016Z",
+  "results": [
+    {
+      "check": "Authoritative optional modelCode is validated independently from immutable source SKU",
+      "pass": true
+    },
+    {
+      "check": "Search exports model separately; creation resolves exact ID/source SKU and passes only server model to RPC",
+      "pass": true
+    },
+    {
+      "check": "Retry retains raw SKU identity and original captured result without recataloging",
+      "pass": true
+    },
+    {
+      "check": "Technical product without model metadata stops before photo upload or database write",
+      "pass": true
+    },
+    {
+      "check": "Legacy catalog with a business SKU remains compatible without model metadata",
+      "pass": true
+    },
+    {
+      "check": "Duplicate model codes never replace exact product ID and raw SKU matching",
+      "pass": true
+    },
+    {
+      "check": "Browser cannot supply or forge model metadata in either request object",
+      "pass": true
+    },
+    {
+      "check": "Read-only/other roles, inactive profiles and disabled module cannot create samples",
+      "pass": true
+    }
+  ],
+  "passed": 8,
+  "network_accessed": false,
+  "credentials_used": false,
+  "production_accessed": false
+}

@@ -1,3 +1,4 @@
+import { displayProductCode } from '../../lib/vendor-product-code';
 import { useEffect, useId, useRef, useState } from 'react';
 import { SAMPLE_TYPES, MATERIAL_SOURCES, saveSample } from '../../lib/vendor-sampling';
 import { fromJakartaInput, toJakartaInput } from '../../lib/vendor-followup-helpers';
@@ -8,7 +9,7 @@ import { useVendorPicDefault } from '../../hooks/useVendorPicDefault';
 import { resolveVendorPic } from '../../lib/vendor-pic-default';
 export default function SampleFormModal({ editing, candidateId, related, options, currentUserId, onClose, onSaved }) {
   const dialog = useRef(null), pending = useRef(false), prefix = useId();
-  const [form, setForm] = useState(() => ({ candidate_id: editing?.candidate_id || candidateId || related?.candidate_id || '', sample_type: editing?.sample_type || related?.sample_type || 'JAHIT_PRODUK', product_code: editing?.product_code || related?.product_code || '', brief: editing?.brief || '', material_source: editing?.material_source || 'HARMAS', quantity: editing?.quantity || 1, unit: editing?.unit || 'pcs', cost: editing?.cost ?? '', internal_pic_id: editing?.internal_pic_id || '', assigned_at: editing?.assigned_at ? toJakartaInput(editing.assigned_at) : '', target_date: editing?.target_date || '', received_at: editing?.received_at ? toJakartaInput(editing.received_at) : '', notes: editing?.notes || '', revision_note: editing?.revision_note || '', related_sample_id: related?.id || '' }));
+  const [form, setForm] = useState(() => ({ candidate_id: editing?.candidate_id || candidateId || related?.candidate_id || '', sample_type: editing?.sample_type || related?.sample_type || 'JAHIT_PRODUK', product_code: editing?.product_code || displayProductCode(related?.product_code), brief: editing?.brief || '', material_source: editing?.material_source || 'HARMAS', quantity: editing?.quantity || 1, unit: editing?.unit || 'pcs', cost: editing?.cost ?? '', internal_pic_id: editing?.internal_pic_id || '', assigned_at: editing?.assigned_at ? toJakartaInput(editing.assigned_at) : '', target_date: editing?.target_date || '', received_at: editing?.received_at ? toJakartaInput(editing.received_at) : '', notes: editing?.notes || '', revision_note: editing?.revision_note || '', related_sample_id: related?.id || '' }));
   const [busy, setBusy] = useState(false), [error, setError] = useState(''); const locked = Number(editing?.qc_count) > 0;
   const [source, setSource] = useState('MANUAL'), [product, setProduct] = useState(null);
   const requestId = useRef(crypto.randomUUID());
@@ -25,7 +26,7 @@ export default function SampleFormModal({ editing, candidateId, related, options
       internal_pic_id: resolveVendorPic({ users: options.users, candidatePicId: options.candidates.find((c) => c.id === value)?.internal_pic_id, currentUserId })
     } : {}) }));
   };
-  const field = (name, label, type = 'text', props = {}) => <div key={name}><label className="label" htmlFor={prefix + name}>{label}</label><input {...props} id={prefix + name} name={name} type={type} className="input" value={form[name]} onChange={change} disabled={busy || (name === 'product_code' && (source === 'OFISSIO' || editing?.product_reference)) || (locked && ['product_code', 'quantity', 'unit'].includes(name))} /></div>;
+  const field = (name, label, type = 'text', props = {}) => <div key={name}><label className="label" htmlFor={prefix + name}>{label}</label><input {...props} id={prefix + name} name={name} type={type} className="input" value={name === 'product_code' && (source === 'OFISSIO' || editing?.product_reference) ? displayProductCode(form[name], source === 'OFISSIO' ? product?.model_code : undefined) : form[name]} onChange={change} disabled={busy || (name === 'product_code' && (source === 'OFISSIO' || editing?.product_reference)) || (locked && ['product_code', 'quantity', 'unit'].includes(name))} /></div>;
   const select = (name, label, entries, disabled = false) => <div><label className="label" htmlFor={prefix + name}>{label}</label><select id={prefix + name} name={name} className="input" disabled={busy || disabled} value={form[name]} onChange={change}>{entries.map(([key, text]) => <option key={key} value={key}>{text}</option>)}</select></div>;
   const submit = async (e) => {
     e.preventDefault(); if (pending.current) return;

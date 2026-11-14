@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-11-13T05:36:35.962Z",
+  "endpoints": {
+    "catalog": "https://ofissio.com/api/catalog/search?q=KK-013",
+    "woo": "https://woo.ofissio.com/wp-json/wc/store/v1/products/728"
+  },
+  "product": {
+    "id": 728,
+    "catalog_id": "wc-728",
+    "name": "Kemeja Kerja KK-013",
+    "slug": "kemeja-kerja-kk-013",
+    "sku": "OFS-5003a91c-e364-4474-b66c-1ae8b9816f04"
+  },
+  "confirmed_sku": "KK-013",
+  "source_correction_pending": true,
+  "credentials_used": false,
+  "database_accessed": false,
+  "production_writes": false
+}

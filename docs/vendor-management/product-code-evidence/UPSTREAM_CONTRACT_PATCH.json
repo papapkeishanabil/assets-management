@@ -1,0 +1,10 @@
+{
+  "source_release": "20261113-campaign-cta-contrast-6719089d",
+  "source_sha256": {
+    "src/features/catalog-taxonomy/catalog-product-search.service.ts": "bb6472b6414813a3c35699b8dc0ad6dad94afec342f1400edfb24a634b76c4ba",
+    "src/features/catalog-taxonomy/catalog-taxonomy.types.ts": "e1cacc1b3cb6a8000b1f8153c476adc7dfe7ca0979fbfed72daf3fd3dc1fd96a"
+  },
+  "field_added": "modelCode (optional)",
+  "sku_changed": false,
+  "production_modified": false
+}

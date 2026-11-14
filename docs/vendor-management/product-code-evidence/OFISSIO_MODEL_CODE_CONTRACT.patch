@@ -1,0 +1,20 @@
+--- a/src/features/catalog-taxonomy/catalog-product-search.service.ts
++++ b/src/features/catalog-taxonomy/catalog-product-search.service.ts
+@@ -40,6 +40,7 @@
+       slug: product.slug,
+       name: product.name,
+       sku: product.sku,
++      modelCode: product.modelCode || undefined,
+       category: product.category,
+       industries: product.industries,
+       regularPrice: product.priceFrom,
+--- a/src/features/catalog-taxonomy/catalog-taxonomy.types.ts
++++ b/src/features/catalog-taxonomy/catalog-taxonomy.types.ts
+@@ -105,6 +105,7 @@
+     slug: string;
+     name: string;
+     sku: string;
++    modelCode?: string;
+     category: string;
+     industries: string[];
+     regularPrice: number;

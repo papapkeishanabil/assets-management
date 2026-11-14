@@ -1,0 +1,67 @@
+{
+  "status": "NOT_EXECUTED_TECHNICAL_PARENT_SKU_CONFIRMED_REVIEW_OLD_PLAN_BEFORE_ANY_WRITE",
+  "service": "WooCommerce Ofissio (separate from HARMAS Supabase)",
+  "preflight": {
+    "product_id": 728,
+    "name": "Kemeja Kerja KK-013",
+    "slug": "kemeja-kerja-kk-013",
+    "current_sku": "OFS-5003a91c-e364-4474-b66c-1ae8b9816f04",
+    "required": [
+      "Explicit approval for this production product SKU correction",
+      "Authenticated fresh GET of product 728 and its variations; save private backup outside Git",
+      "Check parent and variation products for another owner of KK-013; stop on any conflict",
+      "Recheck exact ID, slug, name and original SKU immediately before update"
+    ]
+  },
+  "change": {
+    "method": "PUT",
+    "endpoint": "https://woo.ofissio.com/wp-json/wc/v3/products/728",
+    "body": {
+      "sku": "KK-013"
+    }
+  },
+  "verify": [
+    "Authenticated product GET returns KK-013 with unchanged identity",
+    "Compare other product fields with backup, allowing WooCommerce modification timestamps",
+    "Verify variation raw SKUs and product IDs unchanged; review inherited display SKU behavior",
+    "Public WooCommerce and Ofissio catalog search both return KK-013",
+    "Fresh HARMAS catalog selection sends KK-013; previously selected forms may need catalog refresh"
+  ],
+  "rollback": {
+    "requires_review": true,
+    "method": "PUT",
+    "endpoint": "https://woo.ofissio.com/wp-json/wc/v3/products/728",
+    "body": {
+      "sku": "OFS-5003a91c-e364-4474-b66c-1ae8b9816f04"
+    }
+  },
+  "harmas_database_migration_required": false,
+  "rewrite_historical_sample_snapshots": false,
+  "rewrite_orders_or_quotes": false,
+  "credentials": "Use authorized environment credentials or the existing administrator UI; never store secrets in this plan or chat",
+  "approval": {
+    "approved_at": "2026-11-13T05:47:08.814Z",
+    "user_confirmation": "Setuju koreksi SKU produksi Ofissio",
+    "scope": {
+      "product_id": 728,
+      "from": "OFS-5003a91c-e364-4474-b66c-1ae8b9816f04",
+      "to": "KK-013",
+      "method": "PUT",
+      "endpoint": "https://woo.ofissio.com/wp-json/wc/v3/products/728",
+      "body": {
+        "sku": "KK-013"
+      }
+    },
+    "required_before_write": [
+      "Authenticated backup of product and variations",
+      "SKU conflict check and unchanged identity/baseline"
+    ],
+    "frontend_deployment_approved": false,
+    "consumed": false
+  },
+  "latest_findings": {
+    "evidence": "VPS_ROOT_CAUSE_20261113.json",
+    "recommendation": "Do not automatically apply the earlier SKU replacement. Export modelCode separately and use it for HARMAS presentation; preserve actual variation SKUs for inventory matching.",
+    "reason": "The OFS parent SKU is an intentional internal catalog identifier in deployed Ofissio source; KK-013 is already stored in modelCode."
+  }
+}

@@ -1,3 +1,4 @@
+import { legacyProductCodesForSearch } from './vendor-product-code';
 import { supabase } from './supabase';
 import { preparePhoto } from './vendor-location-utils';
 import { fetchVendorPicUsers } from './vendor-pic-helpers';
@@ -15,7 +16,12 @@ export async function fetchSamples({ candidateId = '', status = '', search = '',
   if (!includeArchived) q = q.is('candidate_archived_at', null);
   if (candidateId) q = q.eq('candidate_id', candidateId);
   if (status) q = q.eq('status', status);
-  if (search.trim()) q = q.or(`business_name.ilike.%${search.replace(/[(),]/g, '')}%,sample_code.ilike.%${search.replace(/[(),]/g, '')}%,product_code.ilike.%${search.replace(/[(),]/g, '')}%`);
+  if (search.trim()) {
+    const text = search.replace(/[(),]/g, '');
+    const filters = [`business_name.ilike.%${text}%`, `sample_code.ilike.%${text}%`, `product_code.ilike.%${text}%`,
+      ...legacyProductCodesForSearch(text).map(code => `product_code.eq.${code}`)];
+    q = q.or(filters.join(','));
+  }
   const r = await q.order('created_at', { ascending: false }).order('id').range(page * 25, page * 25 + 24);
   if (r.error) throw r.error; return { rows: r.data, count: r.count };
 }

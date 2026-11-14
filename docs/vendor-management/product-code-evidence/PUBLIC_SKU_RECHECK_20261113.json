@@ -1,0 +1,311 @@
+{
+  "checked_at": "2026-11-13T07:09:01.351Z",
+  "mode": "PUBLIC_GET_ONLY",
+  "parent": {
+    "id": 728,
+    "name": "Kemeja Kerja KK-013",
+    "sku": "OFS-5003a91c-e364-4474-b66c-1ae8b9816f04",
+    "type": "variable"
+  },
+  "catalog": {
+    "query": "KK",
+    "reported_result_count": 15,
+    "returned_count": 12,
+    "products": [
+      {
+        "id": "wc-1165",
+        "name": "Kemeja Kerja KK-004",
+        "sku": "KK-004"
+      },
+      {
+        "id": "wc-828",
+        "name": "Kemeja Kerja KK-014",
+        "sku": "KK-014"
+      },
+      {
+        "id": "wc-812",
+        "name": "Kemeja Kerja KK-015",
+        "sku": "KK-015"
+      },
+      {
+        "id": "wc-728",
+        "name": "Kemeja Kerja KK-013",
+        "sku": "OFS-5003a91c-e364-4474-b66c-1ae8b9816f04"
+      },
+      {
+        "id": "wc-707",
+        "name": "Kemeja Kerja KK-017",
+        "sku": "KK-017"
+      },
+      {
+        "id": "wc-544",
+        "name": "Kemeja Kerja KK-016",
+        "sku": "KK-016"
+      },
+      {
+        "id": "wc-484",
+        "name": "Kemeja Kerja KK-012",
+        "sku": "KK-012"
+      },
+      {
+        "id": "wc-477",
+        "name": "Kemeja Kerja KK-011",
+        "sku": "KK-011"
+      },
+      {
+        "id": "wc-261",
+        "name": "Kemeja Lapangan KK-010",
+        "sku": "KK-010"
+      },
+      {
+        "id": "wc-254",
+        "name": "Kemeja Lapangan KK-009",
+        "sku": "KK-009"
+      },
+      {
+        "id": "wc-240",
+        "name": "Kemeja Kerja KK-008",
+        "sku": "KK-008"
+      },
+      {
+        "id": "wc-214",
+        "name": "Kemeja Kerja KK-007",
+        "sku": "KK-007"
+      }
+    ]
+  },
+  "variants": [
+    {
+      "id": 1564,
+      "sku": "KK-013LPD-3XL",
+      "type": "variation",
+      "attributes": [
+        {
+          "name": "Lengan",
+          "value": "Pendek"
+        },
+        {
+          "name": "Warna",
+          "value": "Putih"
+        },
+        {
+          "name": "Ukuran",
+          "value": "3XL"
+        }
+      ]
+    },
+    {
+      "id": 1565,
+      "sku": "KK-013LPJ-3XL",
+      "type": "variation",
+      "attributes": [
+        {
+          "name": "Lengan",
+          "value": "Panjang"
+        },
+        {
+          "name": "Warna",
+          "value": "Putih"
+        },
+        {
+          "name": "Ukuran",
+          "value": "3XL"
+        }
+      ]
+    },
+    {
+      "id": 1566,
+      "sku": "KK-013LPD-L",
+      "type": "variation",
+      "attributes": [
+        {
+          "name": "Lengan",
+          "value": "Pendek"
+        },
+        {
+          "name": "Warna",
+          "value": "Putih"
+        },
+        {
+          "name": "Ukuran",
+          "value": "L"
+        }
+      ]
+    },
+    {
+      "id": 1567,
+      "sku": "KK-013LPJ-L",
+      "type": "variation",
+      "attributes": [
+        {
+          "name": "Lengan",
+          "value": "Panjang"
+        },
+        {
+          "name": "Warna",
+          "value": "Putih"
+        },
+        {
+          "name": "Ukuran",
+          "value": "L"
+        }
+      ]
+    },
+    {
+      "id": 1568,
+      "sku": "KK-013LPD-M",
+      "type": "variation",
+      "attributes": [
+        {
+          "name": "Lengan",
+          "value": "Pendek"
+        },
+        {
+          "name": "Warna",
+          "value": "Putih"
+        },
+        {
+          "name": "Ukuran",
+          "value": "M"
+        }
+      ]
+    },
+    {
+      "id": 1569,
+      "sku": "KK-013LPJ-M",
+      "type": "variation",
+      "attributes": [
+        {
+          "name": "Lengan",
+          "value": "Panjang"
+        },
+        {
+          "name": "Warna",
+          "value": "Putih"
+        },
+        {
+          "name": "Ukuran",
+          "value": "M"
+        }
+      ]
+    },
+    {
+      "id": 1570,
+      "sku": "KK-013LPD-S",
+      "type": "variation",
+      "attributes": [
+        {
+          "name": "Lengan",
+          "value": "Pendek"
+        },
+        {
+          "name": "Warna",
+          "value": "Putih"
+        },
+        {
+          "name": "Ukuran",
+          "value": "S"
+        }
+      ]
+    },
+    {
+      "id": 1571,
+      "sku": "KK-013LPJ-S",
+      "type": "variation",
+      "attributes": [
+        {
+          "name": "Lengan",
+          "value": "Panjang"
+        },
+        {
+          "name": "Warna",
+          "value": "Putih"
+        },
+        {
+          "name": "Ukuran",
+          "value": "S"
+        }
+      ]
+    },
+    {
+      "id": 1572,
+      "sku": "KK-013LPD-XL",
+      "type": "variation",
+      "attributes": [
+        {
+          "name": "Lengan",
+          "value": "Pendek"
+        },
+        {
+          "name": "Warna",
+          "value": "Putih"
+        },
+        {
+          "name": "Ukuran",
+          "value": "XL"
+        }
+      ]
+    },
+    {
+      "id": 1573,
+      "sku": "KK-013LPJ-XL",
+      "type": "variation",
+      "attributes": [
+        {
+          "name": "Lengan",
+          "value": "Panjang"
+        },
+        {
+          "name": "Warna",
+          "value": "Putih"
+        },
+        {
+          "name": "Ukuran",
+          "value": "XL"
+        }
+      ]
+    },
+    {
+      "id": 1574,
+      "sku": "KK-013LPD-XXL",
+      "type": "variation",
+      "attributes": [
+        {
+          "name": "Lengan",
+          "value": "Pendek"
+        },
+        {
+          "name": "Warna",
+          "value": "Putih"
+        },
+        {
+          "name": "Ukuran",
+          "value": "XXL"
+        }
+      ]
+    },
+    {
+      "id": 1575,
+      "sku": "KK-013LPJ-XXL",
+      "type": "variation",
+      "attributes": [
+        {
+          "name": "Lengan",
+          "value": "Panjang"
+        },
+        {
+          "name": "Warna",
+          "value": "Putih"
+        },
+        {
+          "name": "Ukuran",
+          "value": "XXL"
+        }
+      ]
+    }
+  ],
+  "credentials_used": false,
+  "production_writes": false,
+  "ginee_accessed": false,
+  "raw_database_skus_verified": false
+}

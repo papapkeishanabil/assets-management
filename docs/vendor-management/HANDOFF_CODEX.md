@@ -1,5 +1,96 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Integrasi model Ofissio HARMAS — 13 November; implementasi lokal PASS, belum produksi.**
+User meminta melanjutkan HARMAS. Edge menerima modelCode upstream menjadi
+model_code tervalidasi (kontrak Ofissio: <=80 huruf/angka/._-). Frontend memakai
+model untuk kartu/form; request ID+SKU teknis tetap. SQL baru
+`202611130001_vendor_ofissio_model_code.sql` hanya memperluas JSON RPC service-only
+dan menyimpan kode model pada dua INSERT product_code; source SKU tetap pada
+request_payload.sku. Tidak ada perubahan tabel/policy/ACL/data existing/backfill.
+Rollback terpisah di rollbacks. Guard body/privilege, actor, storage, audit dan
+snapshot tetap. Produk OFS tanpa model ditolak sebelum upload; legacy SKU biasa
+kompatibel. Alias KK-013 lama tetap untuk snapshot historis saja; model produk
+baru tidak hardcode. **28 DB + 8 handler + 10 browser PASS**, build/PWA PASS,
+137 tabel clone network-none unchanged dan seluruh fixture/sequence dipulihkan.
+Patch additive Ofissio API modelCode dua baris disiapkan/check PASS dari source
+VPS; belum diterapkan/full Ofissio build/deploy. Rilis harus upstream API model
+siap → backup/preflight/izin SQL HARMAS → izin Edge/frontend. Jangan memakai izin
+SKU parent lama; tidak ada perubahan Woo/Ginee atau write produksi pada tugas ini.
+Jangan deploy artifact working tree karena ada perubahan peta lain. Belum commit/
+push/deploy untuk integrasi model ini. [Laporan lengkap dan urutan rilis](OFISSIO_MODEL_CODE_IMPLEMENTATION_20261113.md).
+
+**Akar masalah SKU TERBUKTI di VPS — 13 November; tidak ada tulis produksi.**
+User berhasil SSH root@187.53.142.187; agent juga berhasil BatchMode. WordPress
+Ofissio `/var/www/ofissio-woocommerce/public`; app aktif release
+`20261113-campaign-cta-contrast-6719089d`. Source aktif LEBIH BARU dari repo lokal:
+`woocommerce-product-admin.service.ts:471` membentuk `OFS-${randomUUID()}` untuk
+variable tanpa SKU existing. Kode manusia disimpan terpisah `ofissio_model_code`.
+Raw DB produk 728: SKU teknis OFS+UUID, **modelCode=KK-013**, default varian
+KK-013LPD-3XL. 12 varian publish punya SKU LPD/LPJ dan stok Woo terisi (M:15/7);
+6 varian lama private/no-stock dipertahankan. Ada parent OFS lain dengan modelCode.
+API katalog hanya mengekspor sku, tidak modelCode; HARMAS menampilkan source SKU
+teknis. **Koreksi diagnosis lama: OFS tidak otomatis berarti SKU salah.** Perbaikan
+kontrak API/tampilan dengan modelCode, bukan mengubah SKU stok. Izin lama mengganti
+parent belum dipakai; rencana ditandai perlu tinjau, jangan otomatis eksekusi.
+Ginee live belum dibaca, qty adalah WooCommerce. Query READ ONLY, tidak ada
+stock/SKU/plugin/service/env write atau deploy. Alias lokal masih sementara,
+belum deploy. [Temuan lengkap](OFISSIO_SKU_GINEE_INVESTIGATION_20261113.md),
+[bukti source/data](product-code-evidence/VPS_ROOT_CAUSE_20261113.json).
+
+**SSH Ofissio — 13 November; target diberikan, port 22 timeout sebelum login.**
+User memberi `ssh root@31.97.50.105`. SSH BatchMode/host-key strict dan TCP 22
+timeout; HTTPS 443 pada IP itu bisa tersambung. Belum ada sesi/perintah remote,
+credential read atau tulis produksi. Menunggu perintah/port SSH dari panel VPS
+atau konfirmasi login web console; jangan meminta password/private key di chat.
+Resolver sistem sempat memberi IP Woo berbeda, DNS resolve langsung kemudian
+ECONNREFUSED; tidak menyimpulkan host salah sebelum memastikan proxy/lokasi WP.
+[Bukti koneksi](product-code-evidence/SSH_CONNECTIVITY_20261113.json).
+
+**Cek ulang SKU publik — 13 November; parent masih OFS, varian memakai LPD/LPJ.**
+Public GET berhasil kembali. Produk 728 punya 12 variasi, semua dibaca: SKU
+`KK-013LPD-{S,M,L,XL,XXL,3XL}` dan `KK-013LPJ-{S,M,L,XL,XXL,3XL}`. Parent dan
+katalog masih OFS+UUID. Dari 12 produk yang dikembalikan pencarian KK (API
+melaporkan total 15), hanya wc-728 berformat panjang. Jangan menebak SKU Ginee
+sebagai KK-013-M: kode lengan LPD/LPJ harus dipertahankan. `_sku` mentah/Ginee
+belum diperiksa, asal perubahan parent belum terbukti. Asumsi inferParentSku
+dan pembentukan SKU order lokal juga perlu diuji terhadap format berkode lengan;
+koreksi parent saja tidak membuktikan semua jalur stok beres. Tidak ada tulis
+produksi/deploy. [Bukti publik](product-code-evidence/PUBLIC_SKU_RECHECK_20261113.json).
+
+**Investigasi SKU/Ginee — 13 November; tunggu detail SSH VPS.**
+User menjelaskan SKU diperlukan untuk stok Ginee dan meminta sebab perubahan.
+Tahan eksekusi koreksi produk 728 selama pemeriksaan baca saja. Izin satu SKU
+tetap berlaku, bukan izin massal/variasi/stok/mapping/plugin/deploy. Repo dan Git
+tidak menemukan literal pembentuk `OFS-`; admin/import meneruskan SKU sumber.
+Bandingkan `_sku` mentah WordPress dengan API sebelum menyimpulkan data tersimpan
+salah: plugin bisa mengubah getter/REST. Ginee checker mencocokkan Stock SKU atau
+mapping eksplisit; monitoring operasional membaca stok WooCommerce. Parent SKU
+dan SKU variasi harus dibedakan. Alias tampilan HARMAS tidak menyelesaikan stok.
+User memilih SSH VPS; SSH tersedia, config lokal hanya GitHub. Menunggu **host/IP,
+user dan port SSH**, jangan minta password/key di chat. Akses publik tambahan
+gagal DNS; belum ada bukti cakupan produk lain. Tidak ada perubahan produksi.
+[Temuan dan langkah audit](OFISSIO_SKU_GINEE_INVESTIGATION_20261113.md).
+
+**Koreksi SKU KK-013 — 13 November; selesai lokal, belum produksi.**
+User mengonfirmasi SKU benar KK-013 lalu meminta perbaikan. GET publik WooCommerce
+produk 728 dan katalog Ofissio wc-728 sama-sama masih mengirim
+`OFS-5003a91c-e364-4474-b66c-1ae8b9816f04`; asal historis SKU panjang belum terbukti.
+HARMAS menampilkan alias eksplisit KK-013 pada picker/form/detail/daftar dan
+pencarian kode ini menemukan sampel lama. SKU sumber asli tetap dikirim ke backend
+untuk lookup; edit kode snapshot terkunci tidak ditulis ulang. Tidak menebak SKU
+produk lain dari nama. **8/8 skenario lokal + build/PWA PASS**, tanpa akses DB/
+kredensial; bukti live hanya GET publik. Rencana koreksi SKU sumber hanya produk
+728, payload `{"sku":"KK-013"}`. User sudah menjawab **“Setuju koreksi SKU produksi
+Ofissio”**; izin tetap berlaku, record `.vercel/ofissio-kk013-sku-approval.json`
+belum consumed. Belum dieksekusi: akses WooCommerce belum tersedia; pertanyaan
+terminal key tersembunyi atau koreksi lewat UI admin sedang menunggu jawaban.
+Backup/cek konflik/variasi wajib sebelum tulis. Tidak perlu migration HARMAS.
+Deployment frontend/push belum disetujui untuk perubahan ini. Pisahkan artifact
+rilis dari perubahan peta working tree yang tidak terkait. Repo Ofissio tidak diubah.
+[Laporan dan rencana](OFISSIO_SKU_CORRECTION_20261113.md),
+[bukti lokal](product-code-evidence/LOCAL_RESULTS.json),
+[bukti sumber](product-code-evidence/PUBLIC_SOURCE_PROBE.json).
+
 **Rubrik Jahit/HARMAS sudah LIVE — 13 November; input aplikasi dapat dilanjutkan.**
 Setelah auto-review meminta target spesifik, user mengonfirmasi “Setuju promosi
 acd87933 ke produksi HARMAS” pada pertanyaan yang mencantumkan deployment/domain.

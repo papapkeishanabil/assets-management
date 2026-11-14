@@ -40,12 +40,14 @@ export function normalizeOfissioProduct(product) {
   if (!object(product) || !/^wc-\d+$/.test(product.id || '')) return null; // Reject mock/demo products.
   try {
     const id = string(product.id, 80), sku = string(product.sku, 100), name = string(product.name, 300);
+    const modelCode = string(product.modelCode, 80, false);
+    if (modelCode && !/^[A-Za-z0-9._-]+$/.test(modelCode)) return null;
     const slug = string(product.slug, 200);
     if (!/^[a-z0-9-]+$/.test(slug)) return null;
     const image = new URL(product.mainImage);
     if (image.origin !== 'https://woo.ofissio.com' || image.username || image.password || image.search || image.hash
       || !/^\/wp-content\/uploads\/[A-Za-z0-9_./%~-]+\.(webp|png|jpe?g)$/.test(image.pathname)) return null;
-    return { id, sku, name, material: string(product.material || '', 500, false) || '', image_url: image.href, product_url: `https://ofissio.com/product/${slug}` };
+    return { id, sku, model_code: modelCode, name, material: string(product.material || '', 500, false) || '', image_url: image.href, product_url: `https://ofissio.com/product/${slug}` };
   } catch { return null; }
 }
 function samplePayload(raw) {
@@ -139,6 +141,9 @@ export function createOfissioCatalogHandler({ createClient, env, fetchImpl = fet
       const products = await search(sku), exact = products.filter(p => p.id === payload.product_id && p.sku === sku);
       if (exact.length !== 1) throw fail('Produk acuan sudah berubah/tidak tersedia. Cari dan pilih kembali.', 409);
       const product = exact[0];
+      if (/^OFS-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(product.sku) && !product.model_code) {
+        throw fail('Kode model belum tersedia dari katalog Ofissio. Hubungi administrator atau gunakan acuan manual.', 409);
+      }
       let imageResponse;
       try { imageResponse = await fetchImpl(product.image_url, { redirect: 'error', signal: AbortSignal.timeout(15000) }); }
       catch { throw fail('Foto produk belum dapat disalin. Coba lagi.', 502); }
@@ -154,7 +159,7 @@ export function createOfissioCatalogHandler({ createClient, env, fetchImpl = fet
         if (old.error || await hash(await old.data.arrayBuffer()) !== sha) throw fail('Salinan foto bentrok. Muat ulang daftar sampel.', 409);
       }
       const saved = await admin.rpc('vendor_create_ofissio_sample', { p_actor_auth_id: authId, p_sample: sample, p_request_id: payload.request_id,
-        p_reference: { id: product.id, sku: product.sku, name: product.name, material: product.material, product_url: product.product_url, image_url: product.image_url, image_path: path, image_sha256: sha, image_mime: mime, image_size: bytes.length } });
+        p_reference: { id: product.id, sku: product.sku, ...(product.model_code ? { model_code: product.model_code } : {}), name: product.name, material: product.material, product_url: product.product_url, image_url: product.image_url, image_path: path, image_sha256: sha, image_mime: mime, image_size: bytes.length } });
       if (saved.error) {
         // Never delete after an ambiguous RPC outcome: COMMIT may already have succeeded.
         if (saved.error.code === '40001' || saved.error.code === '23505') throw fail('Permintaan berbenturan. Muat ulang daftar atau coba simpan kembali.', 409);

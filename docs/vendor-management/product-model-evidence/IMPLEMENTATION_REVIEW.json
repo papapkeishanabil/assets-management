@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-11-13T09:56:38.829Z",
+  "status": "LOCAL_VERIFIED_NOT_RELEASED",
+  "build": "npm.cmd run build PASS including PWA",
+  "database_tests": 28,
+  "handler_tests": 8,
+  "browser_tests": 10,
+  "source_sha256": {
+    "supabase/migrations/202611130001_vendor_ofissio_model_code.sql": "3304344de890a497dee11d8aac0ce20e8d461f75389ebc4af658a842aa5eca27",
+    "supabase/rollbacks/202611130001_vendor_ofissio_model_code_rollback.sql": "301359cf922e2c0860a4344bb0380a57f9690823384089ff99f175c15e8a739a",
+    "supabase/functions/vendor-ofissio-catalog/handler.js": "d624225ff1087ec34b74a52c792654f036fa70838d0865a3a16113b17aea2d5b",
+    "src/lib/vendor-product-code.js": "18a0dabf1067bc105d71eff610e8599f100f14986c26891d8b0b55320a454a3b",
+    "src/lib/vendor-sampling.js": "c488cb16500aa8fc7a8f0656abb1c07adbe54d4a1bead91c94380aca77b007e5",
+    "src/components/vendor/OfissioProductPicker.jsx": "a3f18c752328c0bbe0ee8a3c3bf164abe13ed79598cb0f638d565bc913f1f8f2",
+    "src/components/vendor/SampleFormModal.jsx": "0051edc997587acc4f28252f5b9a48d675a40992eda8b70dacc2f092c05b05da",
+    "src/components/vendor/SampleProductReference.jsx": "f3e986d3c1aec2b5bd7302454c4ec66716b9c4e04c13b95bb2ef4bc281c54d67",
+    "src/components/vendor/SampleDetailModal.jsx": "9b7eccc0b511f026b388e1e1e60bae207006829c63d454fac17e572eed2c441a",
+    "src/components/vendor/VendorSamplesPanel.jsx": "be763e72b56fb4e3dbc07ec1d53273deebab7f1aa4c8353889189f32ced1a16f",
+    "scripts/test-vendor-ofissio-model-db.mjs": "88692976655178f239e6795f64457d467d74783f13c6333cc1a60da98e9c1135",
+    "scripts/test-vendor-ofissio-model-handler.mjs": "c639350e74389a0ce9c4bee3fc149990777c508237f957e91d80b6292f454213",
+    "scripts/test-vendor-product-code.mjs": "aac69063d2772e1a4ecb3afe897b665167e42e38b80f5948c43170b9f7dbfa9b",
+    "docs/vendor-management/product-code-evidence/OFISSIO_MODEL_CODE_CONTRACT.patch": "0aa43d6c4bd4cf9acbdb5d8e36ada104c560cd26a8db4a135f547369a0721338"
+  },
+  "upstream_patch_apply_check": true,
+  "upstream_full_build": false,
+  "unrelated_dirty_files_excluded_from_scope": [
+    "src/components/vendor/VendorMap.jsx",
+    "src/lib/vendor-map-loader.js",
+    "src/contexts/AuthContext.jsx",
+    ".superdesign/",
+    "scripts/check-finance-policies.js"
+  ],
+  "artifact_safe_to_promote": false,
+  "requires_isolated_source_build": true,
+  "production_database_modified": false,
+  "ofissio_deployed": false,
+  "edge_function_deployed": false,
+  "frontend_deployed": false,
+  "git_pushed": false
+}
