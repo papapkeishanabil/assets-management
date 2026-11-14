@@ -1,0 +1,21 @@
+{
+  "prepared_at": "2026-11-14T02:50:48.332Z",
+  "target": "https://uwlxkwyauxwewoexfgwi.supabase.co",
+  "sql_files": [
+    {
+      "file": "supabase/migrations/202611130001_vendor_ofissio_model_code.sql",
+      "sha256": "3304344de890a497dee11d8aac0ce20e8d461f75389ebc4af658a842aa5eca27"
+    }
+  ],
+  "source_sha256": {
+    "scripts/apply-approved-vendor-ofissio-model.mjs": "c95ff0de8b6c3f9603597d039193c59dadf73d42b1cac88d0949961ae0ecbd82",
+    "scripts/start-vendor-ofissio-model-migration.mjs": "b42039927866e66111ba18b1656e74abc9772f3b31146f07cce994618862c45c",
+    "scripts/vendor-ofissio-model-migration-plan.mjs": "db987015ebbf9dda55c976deea2419c0d40e292cea1c1653e8e6defc92c771c9",
+    "scripts/test-vendor-ofissio-model-migration-plan.mjs": "0db2608e7d9fee3073f9c4a138df9e72adc0ebf1fcc4c5607fde70c8a8502a36"
+  },
+  "backup_directory": "D:\\Backups\\harmas-pre-ofissio-model-20261114-024329-f44fa158",
+  "backup_dump_sha256": "bf0906bd5e99c36d9af70e2bcba8c52e7ff532175d733a790028ac323bf92a92",
+  "authorization_scope": "202611130001 only; no Edge/frontend/Git push",
+  "helper_tests": 18,
+  "transaction_guard_offline_tests": 14
+}

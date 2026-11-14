@@ -2,6 +2,11 @@
 
 **14 November 2026, 09.46 WIB — backup verified, migration belum disetujui.**
 
+Pembaruan setelah checkpoint backup: user menyetujui migration secara eksplisit,
+“Setuju migration kode model Ofissio ke HARMAS produksi”. Helper eksekusi khusus
+dan pin sumber siap; 18/18 uji izin/backup lulus. Menunggu input password terminal
+migration, belum ada SQL produksi. Izin deploy Edge/frontend/push belum diberikan.
+
 Target: proyek HARMAS `uwlxkwyauxwewoexfgwi`. Login PostgreSQL pertama ditolak;
 tidak ada backup/query preflight yang berhasil pada percobaan itu. Percobaan
 ulang berhasil melalui password terminal tersembunyi, tanpa service key.

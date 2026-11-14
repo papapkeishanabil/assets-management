@@ -1,5 +1,19 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Migration model Ofissio DISETUJUI — 14 November; menunggu password terminal.**
+User: “Setuju migration kode model Ofissio ke HARMAS produksi”. Hanya
+`202611130001`, tidak termasuk Edge/frontend/push. Izin privat dipin pada
+`.vercel/ofissio-model-migration-approval.json`, belum consumed. Helper baru
+`start-vendor-ofissio-model-migration.mjs` → `apply-approved-vendor-ofissio-model.mjs`.
+18/18 uji rencana/izin/backup lulus; SQL transaksi sudah lulus 14 uji offline.
+Fresh preflight READ ONLY wajib; backup diperbarui read-only bila usang/data/blob
+berubah, schema/security berubah menghentikan proses. Izin dikonsumsi sebelum
+pengiriman SQL; outcome ambigu wajib direview, tidak blind retry/reset izin.
+Status `.vercel/ofissio-model-migration-status.json`. Backup password sebelumnya
+sudah dibersihkan; terminal interaktif baru diperlukan. Belum migration produksi.
+[Pin helper](product-model-evidence/MIGRATION_PREPARATION.json),
+[18 uji](product-model-evidence/MIGRATION_HELPER_TESTS.json).
+
 **Backup model Ofissio HARMAS VERIFIED — 14 November 09.46 WIB.**
 Percobaan password pertama ditolak sebelum preflight/backup; percobaan ulang
 berhasil. Backup `D:/Backups/harmas-pre-ofissio-model-20261114-024329-f44fa158`:
