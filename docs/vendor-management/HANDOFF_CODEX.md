@@ -1,5 +1,28 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Deploy model DISETUJUI; staging VERIFIED — 14 November 10.04 WIB.**
+User: “Setuju deploy Edge dan frontend kode model Ofissio”, termasuk staging
+dan promosi sesudah verifikasi, tanpa push. Izin privat
+`.vercel/ofissio-model-deployment-approval.json`; jangan meminta izin deploy ulang.
+Artifact `014e19a7` diunggah prebuilt --prod --skip-domain, tidak rebuild/relink:
+`dpl_ETPBAvRxuM3FE5q3dLpGE5L1WfvG`,
+`https://harmas-asset-management-hnk8gtstd.vercel.app`, READY, alias kosong.
+Project/tim benar via konektor Vercel + CLI project inspect. 21/21 staging PASS
+(14 hash aset exact dan 7 app shell rute), melalui vercel curl berautentikasi.
+Main masih deployment rubrik `dpl_Dgx9E54QU5kwdppRtH44zxvdbb4e`.
+**MENUNGGU tindakan user di Dashboard Supabase**, bukan izin tambahan:
+Notepad dibuka dengan `.vercel/ofissio-model-function-bundle.ts`; ganti seluruh
+index.ts fungsi EXISTING `vendor-ofissio-catalog`, Verify JWT tetap aktif,
+Deploy updates. Probe terakhir OPTIONS 200 masih header `ofissio-e1285125`.
+Harus header `ofissio-model-d624225f` + anonim ditolak sebelum promosi.
+Question async pending: user memberi tahu fungsi sudah deploy atau perlu panduan.
+Setelah backend verified, lanjut promosi STAGING YANG SAMA sesuai izin user;
+jangan jalankan perintah deploy baru dari hint CLI. Tidak perlu SQL/password DB.
+Status privat `.vercel/ofissio-model-deploy-status.json`, bukti
+`product-model-evidence/STAGING_CHECKS.json`. UAT akun operasional tetap pending;
+21 cek bukan uji UI login/CRUD. Jangan buat akun/data dummy atau ambil key legacy.
+[Rincian staging dan langkah Dashboard](OFISSIO_MODEL_STAGING_20261114.md).
+
 **Migration model Ofissio LIVE VERIFIED — 14 November 09.53 WIB.**
 `202611130001` COMMIT terkonfirmasi; 4/4 postcheck produksi PASS. Pembanding
 independen terhadap backup membuktikan 30 tabel baseline, owner/ACL/RLS/policy,
