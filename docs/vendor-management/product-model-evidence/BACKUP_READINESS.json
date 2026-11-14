@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-11-14T02:45:45.049Z",
+  "target": "https://uwlxkwyauxwewoexfgwi.supabase.co",
+  "backup_directory": "D:\\Backups\\harmas-pre-ofissio-model-20261114-024329-f44fa158",
+  "database_dump_sha256": "bf0906bd5e99c36d9af70e2bcba8c52e7ff532175d733a790028ac323bf92a92",
+  "logical_restore_tables": 152,
+  "logical_restore_rows": 1951,
+  "baseline_tables_verified": 30,
+  "schema_and_security_stable": true,
+  "logical_dump_restore_matches": true,
+  "point_in_time_backup": true,
+  "live_data_changed_during_verification": false,
+  "migrations_rehearsed_offline": true,
+  "production_migration_executed": false,
+  "production_write_requests": 0,
+  "storage_blob_backup_verified": true,
+  "private_storage_objects": 3,
+  "supabase_platform_restore_complete": false,
+  "migration_approved": false
+}

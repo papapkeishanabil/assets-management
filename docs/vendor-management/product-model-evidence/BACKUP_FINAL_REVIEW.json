@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-11-14T02:46:12.814Z",
+  "dump_and_all_blob_hashes_rechecked": true,
+  "tables": 152,
+  "rows": 1951,
+  "storage_objects": 98,
+  "private_storage_objects": 3,
+  "storage_bytes": 29300680,
+  "storage_methods": {
+    "public_get": 95,
+    "verified_previous_backup": 3
+  },
+  "public_originals_recovered": 2,
+  "offline_clone_stopped": true,
+  "offline_clone_network": "none",
+  "published_ports": [],
+  "production_migration_executed": false,
+  "production_write_requests": 0,
+  "source_pins_pass": true
+}

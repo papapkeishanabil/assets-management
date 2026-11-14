@@ -1,5 +1,19 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Backup model Ofissio HARMAS VERIFIED — 14 November 09.46 WIB.**
+Percobaan password pertama ditolak sebelum preflight/backup; percobaan ulang
+berhasil. Backup `D:/Backups/harmas-pre-ofissio-model-20261114-024329-f44fa158`:
+152 tabel/1.951 baris, 98/98 blob (95 publik, 3 privat dari cache terverifikasi).
+Dump dan seluruh blob dicek ulang; restore COPY match, 30 tabel baseline,
+RLS/ACL/fungsi/policy/owner/view lulus. Migration model dan rollback dua kali
+OFFLINE lulus; stale baseline ditolak. Clone network-none sudah berhenti.
+Tidak ada perbedaan data live selama verifikasi; produksi write=0. Bukti:
+`product-model-evidence/BACKUP_READINESS.json`, `BACKUP_FINAL_REVIEW.json`.
+Password dibersihkan oleh wrapper. Migration `202611130001`, Edge/frontend
+HARMAS dan push BELUM dijalankan/disetujui. Minta izin migration terpisah;
+fresh preflight wajib diulang sebelum SQL. Jangan memakai approval rilis Ofissio.
+[Laporan backup dan review migration](OFISSIO_MODEL_BACKUP_VERIFIED_20261114.md).
+
 **Backup model Ofissio HARMAS siap — 14 November; belum dieksekusi.**
 Helper khusus baseline produksi setelah kelayakan + rubrik Jahit selesai:
 14/14 uji DB offline dan 9/9 uji pemulihan foto PASS. Helper produksi hanya
