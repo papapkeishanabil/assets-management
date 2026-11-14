@@ -1,0 +1,128 @@
+{
+  "checked_at": "2026-11-14T04:54:20.024Z",
+  "production_url": "https://harmas-asset-management.vercel.app",
+  "deployment_id": "dpl_ETPBAvRxuM3FE5q3dLpGE5L1WfvG",
+  "previous_deployment_id": "dpl_Dgx9E54QU5kwdppRtH44zxvdbb4e",
+  "source_commit": "014e19a7b99f95027a254bb22af81ad97342b732",
+  "same_tested_staging_promoted": true,
+  "rebuild_performed": false,
+  "frontend_promoted": true,
+  "backend_release": "ofissio-model-d624225f",
+  "backend_checks_passed": 6,
+  "passed": 22,
+  "checks": [
+    {
+      "path": "/",
+      "http_status": 200,
+      "expected_app_shell": true
+    },
+    {
+      "path": "/assets/index-DlnPcxag.js",
+      "http_status": 200,
+      "sha256_matches_tested_artifact": true
+    },
+    {
+      "path": "/assets/index-Wp_2qkiG.css",
+      "http_status": 200,
+      "sha256_matches_tested_artifact": true
+    },
+    {
+      "path": "/assets/leaflet-Dgihpmma.css",
+      "http_status": 200,
+      "sha256_matches_tested_artifact": true
+    },
+    {
+      "path": "/assets/leaflet-src-CkbGsasC.js",
+      "http_status": 200,
+      "sha256_matches_tested_artifact": true
+    },
+    {
+      "path": "/assets/MasterVendorLocationsPanel-7TdRKFgZ.js",
+      "http_status": 200,
+      "sha256_matches_tested_artifact": true
+    },
+    {
+      "path": "/assets/vendor-sampling-DU8Dxu3B.js",
+      "http_status": 200,
+      "sha256_matches_tested_artifact": true
+    },
+    {
+      "path": "/assets/VendorApprovalsPage-Cl2XAxN2.js",
+      "http_status": 200,
+      "sha256_matches_tested_artifact": true
+    },
+    {
+      "path": "/assets/VendorDecisionPanel-CyhnmiK1.js",
+      "http_status": 200,
+      "sha256_matches_tested_artifact": true
+    },
+    {
+      "path": "/assets/VendorMapPage-Cw6epDQa.js",
+      "http_status": 200,
+      "sha256_matches_tested_artifact": true
+    },
+    {
+      "path": "/assets/VendorSamplesPage-JbEJi3vs.js",
+      "http_status": 200,
+      "sha256_matches_tested_artifact": true
+    },
+    {
+      "path": "/assets/VendorSamplesPanel-BZaJxKk5.js",
+      "http_status": 200,
+      "sha256_matches_tested_artifact": true
+    },
+    {
+      "path": "/assets/VendorSourcingPanel-BYj7p6SS.js",
+      "http_status": 200,
+      "sha256_matches_tested_artifact": true
+    },
+    {
+      "path": "/index.html",
+      "http_status": 200,
+      "sha256_matches_tested_artifact": true
+    },
+    {
+      "path": "/sw.js",
+      "http_status": 200,
+      "sha256_matches_tested_artifact": true
+    },
+    {
+      "path": "/vendor",
+      "http_status": 200,
+      "expected_app_shell": true
+    },
+    {
+      "path": "/vendor/approvals",
+      "http_status": 200,
+      "expected_app_shell": true
+    },
+    {
+      "path": "/vendor/database",
+      "http_status": 200,
+      "expected_app_shell": true
+    },
+    {
+      "path": "/vendor/followups",
+      "http_status": 200,
+      "expected_app_shell": true
+    },
+    {
+      "path": "/vendor/map",
+      "http_status": 200,
+      "expected_app_shell": true
+    },
+    {
+      "path": "/vendor/samples",
+      "http_status": 200,
+      "expected_app_shell": true
+    },
+    {
+      "path": "/vendors",
+      "http_status": 200,
+      "expected_app_shell": true
+    }
+  ],
+  "authenticated_user_uat": "pending actual Super Admin/Sourcing accounts; no dummy account or production business writes",
+  "edge_source_byte_for_byte_verified": false,
+  "git_push": false
+}

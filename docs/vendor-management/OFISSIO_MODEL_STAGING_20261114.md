@@ -1,11 +1,17 @@
 # Staging kode model Ofissio HARMAS
 
+**Pembaruan akhir 14 November 11.54 WIB: rilis LIVE VERIFIED.** Backend baru
+`ofissio-model-d624225f` lulus 6/6 pemeriksaan. Deployment staging yang sama
+dipromosikan ke domain utama tanpa rebuild; alias completed dan 22/22 pemeriksaan
+produksi lulus. [Laporan rilis](OFISSIO_MODEL_PRODUCTION_RELEASE_20261114.md).
+Catatan di bawah adalah checkpoint historis sebelum rilis selesai.
+
 **Pembaruan 14 November 11.48 WIB:** user melaporkan fungsi sudah diperbarui dan
 deploy. Probe OPTIONS/CORS dan penolakan POST anonim lulus, tetapi header release
 masih `ofissio-e1285125`. Probe kedua dengan query unik/no-cache mendapat nilai
 sama, cache DYNAMIC/no-store dan project ref HARMAS benar. Versi bundle baru belum
 terverifikasi; tidak menyatakan body fungsi pasti lama hanya dari header ini.
-Frontend tetap belum dipromosikan. [Bukti](product-model-evidence/EDGE_DEPLOYMENT_CHECKS.json)
+Frontend tetap belum dipromosikan saat itu. [Bukti historis](product-model-evidence/EDGE_DEPLOYMENT_MISMATCH_20261114.json)
 mencatat `expected_release=false`.
 
 Agent memeriksa hash bundle lokal, memastikan string release lama tidak ada, lalu

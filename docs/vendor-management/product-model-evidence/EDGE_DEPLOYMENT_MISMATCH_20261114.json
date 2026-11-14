@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-11-14T04:47:52.152Z",
+  "endpoint": "https://uwlxkwyauxwewoexfgwi.supabase.co/functions/v1/vendor-ofissio-catalog",
+  "expected_release": "ofissio-model-d624225f",
+  "observed_release": "ofissio-e1285125",
+  "options_http_status": 200,
+  "anonymous_post_http_status": 401,
+  "checks": {
+    "options_200": true,
+    "cors_origin": true,
+    "cors_post_allowed": true,
+    "expected_release": false,
+    "anonymous_post_rejected": true,
+    "anonymous_gateway_rejection": true
+  },
+  "authenticated_uat": "pending actual user account; no accounts/fixtures/production CRUD created",
+  "management_deploy_method": "user updated existing function via Supabase Dashboard"
+}

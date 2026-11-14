@@ -1,12 +1,32 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Kode model Ofissio HARMAS LIVE VERIFIED — 14 November 11.54 WIB.**
+User mengikuti panduan Code/index.ts dan menyatakan “sudah deploy”. Probe baru
+OPTIONS 200 menampilkan `ofissio-model-d624225f`, CORS benar, POST anonim 401;
+6/6 backend PASS. Izin deploy Edge/frontend termasuk staging/promosi sudah ada.
+Vercel request_promote berhasil tanpa rebuild untuk staging SAME ID
+`dpl_ETPBAvRxuM3FE5q3dLpGE5L1WfvG`; alias main completed dan lookup domain
+`harmas-asset-management.vercel.app` menunjuk ID ini. Source artifact `014e19a7`.
+22/22 pemeriksaan produksi PASS: 14 hash aset exact + 8 app shell termasuk root.
+Main sekarang entry `/assets/index-DlnPcxag.js`. Backend/migration/ frontend
+selesai; jangan meminta deploy Dashboard lagi atau menjalankan ulang SQL.
+Status privat `.vercel/ofissio-model-deploy-status.json`:
+MIGRATION_EDGE_AND_FRONTEND_LIVE_AUTHENTICATED_UAT_PENDING. Tidak ada push,
+akun/fixture produksi, CRUD bisnis uji atau perubahan SKU/stok/Ginee.
+UAT akun Super Admin/Sourcing masih pending user; hash/rute bukan UI login test.
+Byte-for-byte source Edge remote tidak diunduh; header versi/security terverifikasi.
+Rollback frontend lama tersedia `dpl_Dgx9E54QU5kwdppRtH44zxvdbb4e`.
+[Laporan rilis](OFISSIO_MODEL_PRODUCTION_RELEASE_20261114.md), bukti
+`product-model-evidence/PRODUCTION_FRONTEND_CHECKS.json` dan EDGE_DEPLOYMENT_CHECKS.
+Mismatch sebelumnya dipertahankan di EDGE_DEPLOYMENT_MISMATCH_20261114.json.
+
 **Edge dilaporkan deploy, tetapi version gate belum lulus — 14 November 11.48 WIB.**
 User menyatakan fungsi existing sudah diperbarui/deploy. Probe OPTIONS 200/CORS
 dan POST anonim 401 lulus, tetapi header masih `ofissio-e1285125` (lama).
 Probe ulang query unik + Cache-Control no-cache sama; cf-cache-status=DYNAMIC,
 cache-control=no-store, sb-project-ref benar. Tidak menyimpulkan user belum deploy
 atau seluruh body pasti lama; versi bundle teruji belum dapat diverifikasi.
-Frontend TIDAK dipromosikan. Bukti `product-model-evidence/EDGE_DEPLOYMENT_CHECKS.json`
+Frontend TIDAK dipromosikan saat checkpoint ini. Bukti `product-model-evidence/EDGE_DEPLOYMENT_MISMATCH_20261114.json`
 memuat expected_release=false. Izin deploy tetap berlaku; jangan minta izin ulang.
 Bundle lokal hash benar dan tidak mengandung string release lama. Salinan identik
 dengan nama tab unik `.vercel/index.ofissio-model-d624225f.ts` dibuka di Notepad.
