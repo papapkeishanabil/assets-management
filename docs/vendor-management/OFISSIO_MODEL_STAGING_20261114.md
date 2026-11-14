@@ -1,5 +1,21 @@
 # Staging kode model Ofissio HARMAS
 
+**Pembaruan 14 November 11.48 WIB:** user melaporkan fungsi sudah diperbarui dan
+deploy. Probe OPTIONS/CORS dan penolakan POST anonim lulus, tetapi header release
+masih `ofissio-e1285125`. Probe kedua dengan query unik/no-cache mendapat nilai
+sama, cache DYNAMIC/no-store dan project ref HARMAS benar. Versi bundle baru belum
+terverifikasi; tidak menyatakan body fungsi pasti lama hanya dari header ini.
+Frontend tetap belum dipromosikan. [Bukti](product-model-evidence/EDGE_DEPLOYMENT_CHECKS.json)
+mencatat `expected_release=false`.
+
+Agent memeriksa hash bundle lokal, memastikan string release lama tidak ada, lalu
+membuka salinan identik di Notepad bernama `index.ofissio-model-d624225f.ts` pada
+folder `.vercel`. User diminta mengganti seluruh index.ts melalui Ctrl+A di fungsi
+existing, mencocokkan `ofissio-model-d624225f` pada baris terakhir, mempertahankan
+Verify JWT, lalu Deploy updates dan melaporkan selesai. Izin deploy tetap berlaku;
+ini kebutuhan tindakan Dashboard, bukan permintaan persetujuan ulang. Staging
+yang sama tetap READY dan menunggu backend version gate.
+
 14 November 2026. User menyetujui: **“Setuju deploy Edge dan frontend kode model
 Ofissio”**, termasuk staging dan promosi setelah verifikasi. Push Git tidak termasuk.
 

@@ -1,5 +1,23 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Edge dilaporkan deploy, tetapi version gate belum lulus — 14 November 11.48 WIB.**
+User menyatakan fungsi existing sudah diperbarui/deploy. Probe OPTIONS 200/CORS
+dan POST anonim 401 lulus, tetapi header masih `ofissio-e1285125` (lama).
+Probe ulang query unik + Cache-Control no-cache sama; cf-cache-status=DYNAMIC,
+cache-control=no-store, sb-project-ref benar. Tidak menyimpulkan user belum deploy
+atau seluruh body pasti lama; versi bundle teruji belum dapat diverifikasi.
+Frontend TIDAK dipromosikan. Bukti `product-model-evidence/EDGE_DEPLOYMENT_CHECKS.json`
+memuat expected_release=false. Izin deploy tetap berlaku; jangan minta izin ulang.
+Bundle lokal hash benar dan tidak mengandung string release lama. Salinan identik
+dengan nama tab unik `.vercel/index.ofissio-model-d624225f.ts` dibuka di Notepad.
+Question async pending: minta user Ctrl+A ganti seluruh index.ts fungsi EXISTING
+vendor-ofissio-catalog pada proyek HARMAS, pastikan baris terakhir berisi
+`ofissio-model-d624225f`, Verify JWT tetap aktif, lalu Deploy updates dan kabari.
+Setelah user selesai, ulangi version/security gate; baru promosi staging SAME ID
+`dpl_ETPBAvRxuM3FE5q3dLpGE5L1WfvG` sesuai izin yang sudah ada. Tidak perlu SQL,
+password DB, Git push, akun dummy atau key dari legacy/Ofissio. Status privat
+`.vercel/ofissio-model-deploy-status.json` menyimpan mismatch dan path paste baru.
+
 **Deploy model DISETUJUI; staging VERIFIED — 14 November 10.04 WIB.**
 User: “Setuju deploy Edge dan frontend kode model Ofissio”, termasuk staging
 dan promosi sesudah verifikasi, tanpa push. Izin privat
