@@ -1,5 +1,18 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Backup model Ofissio HARMAS siap — 14 November; belum dieksekusi.**
+Helper khusus baseline produksi setelah kelayakan + rubrik Jahit selesai:
+14/14 uji DB offline dan 9/9 uji pemulihan foto PASS. Helper produksi hanya
+READ ONLY/pg_dump; SQL model/rollback hanya pada clone network-none. SHA sumber
+dipin sebelum input password/koneksi. Backup memakai snapshot dump konsisten;
+perubahan data biasa dicatat, skema/security tetap dibandingkan ketat. Jangan
+gunakan helper backup rubrik lama untuk baseline sekarang. Tunggu password
+Database PostgreSQL HARMAS melalui terminal tersembunyi; jangan ambil key dari
+legacy/env Ofissio. Status privat `.vercel/ofissio-model-backup-status.json`.
+Belum ada izin migration/deploy HARMAS atau push. Setelah backup verified,
+minta izin SQL `202611130001` terpisah; Edge/frontend sesudahnya.
+[Rincian helper dan bukti](OFISSIO_MODEL_BACKUP_PREPARATION_20261114.md).
+
 **API modelCode Ofissio LIVE — 14 November 09.00 WIB; HARMAS belum dirilis.**
 User menyetujui cache terbatas + rilis API Ofissio. Executor selesai sukses;
 dua cache Webpack exact-path di release lama dihapus, source/data/media/rollback

@@ -1,0 +1,70 @@
+{
+  "checked_at": "2026-11-14T02:40:22.176Z",
+  "network": "none",
+  "published_ports": [],
+  "production_connections": 0,
+  "production_writes": 0,
+  "passed": 14,
+  "checks": [
+    {
+      "name": "Existing verified dump restores with production driver role/extension settings",
+      "pass": true
+    },
+    {
+      "name": "Installed qualification + sewing baseline accepted",
+      "pass": true
+    },
+    {
+      "name": "Stale baseline aborts before DDL",
+      "pass": true
+    },
+    {
+      "name": "Wrong database aborts",
+      "pass": true
+    },
+    {
+      "name": "Wrong executor aborts",
+      "pass": true
+    },
+    {
+      "name": "RLS weakening rolls back",
+      "pass": true
+    },
+    {
+      "name": "RPC privilege widening rolls back",
+      "pass": true
+    },
+    {
+      "name": "Unexpected existing data write rolls back",
+      "pass": true
+    },
+    {
+      "name": "Rejected attempts leave baseline unchanged",
+      "pass": true
+    },
+    {
+      "name": "Instrumented migration preserves all 30 baseline tables/security",
+      "pass": true
+    },
+    {
+      "name": "Second migration is idempotent",
+      "pass": true
+    },
+    {
+      "name": "Rollback twice preserves installed qualification/sewing baseline",
+      "pass": true
+    },
+    {
+      "name": "Preflight rejects exposed source RPC",
+      "pass": true
+    },
+    {
+      "name": "Production connector restricted to read-only snapshots/privileges and pg_dump",
+      "pass": true
+    }
+  ],
+  "source_sha256": {
+    "scripts/vendor-ofissio-model-release-checks.mjs": "616b8670c141670278afaf8a90b129d394b26509fff651933b232c31b1480849",
+    "scripts/backup-vendor-ofissio-model.mjs": "7a209b6bd2ff61ab5419ab9a1df32fd86c4a189300a9ef7d630b2379e8d51245"
+  }
+}

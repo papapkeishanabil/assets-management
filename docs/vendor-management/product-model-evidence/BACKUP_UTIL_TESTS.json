@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-11-14T02:39:11.774Z",
+  "production_connections": 0,
+  "production_writes": 0,
+  "passed": 9,
+  "checks": [
+    {
+      "name": "Recorded public original requires exact saved bytes/SHA256/MIME/ETag",
+      "pass": true
+    },
+    {
+      "name": "Repeated recovery is idempotent",
+      "pass": true
+    },
+    {
+      "name": "Changed image rejected",
+      "pass": true
+    },
+    {
+      "name": "MIME mismatch rejected",
+      "pass": true
+    },
+    {
+      "name": "Storage ETag mismatch rejected",
+      "pass": true
+    },
+    {
+      "name": "Other host rejected before request",
+      "pass": true
+    },
+    {
+      "name": "Credential-bearing URL rejected before request",
+      "pass": true
+    },
+    {
+      "name": "Unavailable original permits verified-cache fallback",
+      "pass": true
+    },
+    {
+      "name": "Recovery restricted to recorded private reference objects",
+      "pass": true
+    }
+  ]
+}
