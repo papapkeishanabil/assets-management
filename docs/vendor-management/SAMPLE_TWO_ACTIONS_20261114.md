@@ -1,5 +1,11 @@
 # Penyederhanaan sampel menjadi dua kegiatan
 
+**Pembaruan 14 November 2026 14.26 WIB: sudah dirilis dan diverifikasi di produksi.**
+Migration 8/8, backend 6/6, staging 21/21 dan frontend produksi 22/22 PASS.
+UAT akun Super Admin/Sourcing masih pending. Lihat
+[laporan rilis produksi](SAMPLE_TWO_ACTION_PRODUCTION_RELEASE_20261114.md).
+Catatan implementasi lokal di bawah dipertahankan sebagai riwayat sebelum rilis.
+
 Status 14 November 2026: implementasi dan pengujian **lokal selesai**, belum
 migration, pembaruan Edge Function, atau deployment frontend ke produksi.
 Pengingat email/WhatsApp **ditunda** atas permintaan user "skip dulu"; HARMAS belum

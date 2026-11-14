@@ -1,0 +1,120 @@
+{
+  "checked_at": "2026-11-14T07:25:33.348Z",
+  "deployment_id": "dpl_4uNbe7R3B6qRDNDFLRt2PG8E4wY8",
+  "deployment_url": "https://harmas-asset-management-a9rvq0zzd.vercel.app",
+  "target": "production",
+  "production_domain_assigned": false,
+  "frontend_commit": "f5a5aaa7dcc08e6ccf2f7475eacf870bfed15609",
+  "artifact_hash": "e919411c300a5b3adcb76a66b63e2f50566942595b75ce4d220795e6c62110d0",
+  "passed": 21,
+  "results": [
+    {
+      "path": "/assets/index-D4xgKdJc.js",
+      "http_status": 200,
+      "sha256_matches": true
+    },
+    {
+      "path": "/assets/index-DqfqRtt_.css",
+      "http_status": 200,
+      "sha256_matches": true
+    },
+    {
+      "path": "/assets/leaflet-Dgihpmma.css",
+      "http_status": 200,
+      "sha256_matches": true
+    },
+    {
+      "path": "/assets/leaflet-src-B3RCm37m.js",
+      "http_status": 200,
+      "sha256_matches": true
+    },
+    {
+      "path": "/assets/MasterVendorLocationsPanel-C4ZrIK3l.js",
+      "http_status": 200,
+      "sha256_matches": true
+    },
+    {
+      "path": "/assets/vendor-sampling-BYNz46dW.js",
+      "http_status": 200,
+      "sha256_matches": true
+    },
+    {
+      "path": "/assets/VendorApprovalsPage-DaWILUOY.js",
+      "http_status": 200,
+      "sha256_matches": true
+    },
+    {
+      "path": "/assets/VendorDecisionPanel-DRQVmY10.js",
+      "http_status": 200,
+      "sha256_matches": true
+    },
+    {
+      "path": "/assets/VendorMapPage-E0VaipwD.js",
+      "http_status": 200,
+      "sha256_matches": true
+    },
+    {
+      "path": "/assets/VendorSamplesPage-X4lCuiVn.js",
+      "http_status": 200,
+      "sha256_matches": true
+    },
+    {
+      "path": "/assets/VendorSamplesPanel-B6yqVfRq.js",
+      "http_status": 200,
+      "sha256_matches": true
+    },
+    {
+      "path": "/assets/VendorSourcingPanel-DGp6njMe.js",
+      "http_status": 200,
+      "sha256_matches": true
+    },
+    {
+      "path": "/index.html",
+      "http_status": 200,
+      "sha256_matches": true
+    },
+    {
+      "path": "/sw.js",
+      "http_status": 200,
+      "sha256_matches": true
+    },
+    {
+      "path": "/vendor",
+      "http_status": 200,
+      "expected_app_shell": true
+    },
+    {
+      "path": "/vendor/approvals",
+      "http_status": 200,
+      "expected_app_shell": true
+    },
+    {
+      "path": "/vendor/database",
+      "http_status": 200,
+      "expected_app_shell": true
+    },
+    {
+      "path": "/vendor/followups",
+      "http_status": 200,
+      "expected_app_shell": true
+    },
+    {
+      "path": "/vendor/map",
+      "http_status": 200,
+      "expected_app_shell": true
+    },
+    {
+      "path": "/vendor/samples",
+      "http_status": 200,
+      "expected_app_shell": true
+    },
+    {
+      "path": "/vendors",
+      "http_status": 200,
+      "expected_app_shell": true
+    }
+  ],
+  "authenticated_app_uat": "pending user account; no dummy accounts or production CRUD",
+  "backend_version_gate_required_before_promotion": true,
+  "git_push": false
+}

@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-11-14T07:27:33.605Z",
+  "production_url": "https://harmas-asset-management.vercel.app",
+  "passed": 2,
+  "checks": [
+    {
+      "viewport": "desktop",
+      "app_boot": true,
+      "protected_sample_route_redirects_to_login": true,
+      "login_form_visible": true,
+      "no_horizontal_overflow": true
+    },
+    {
+      "viewport": "mobile",
+      "app_boot": true,
+      "protected_sample_route_redirects_to_login": true,
+      "login_form_visible": true,
+      "no_horizontal_overflow": true
+    }
+  ],
+  "page_errors": [],
+  "blocked_writes": [],
+  "production_business_writes": 0,
+  "authenticated_user_uat": "Pending actual Super Admin/Sourcing accounts; this checks anonymous app boot and login guard only."
+}

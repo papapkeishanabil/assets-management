@@ -1,0 +1,22 @@
+{
+  "reviewed_at": "2026-11-14T07:18:25.406Z",
+  "target": "https://uwlxkwyauxwewoexfgwi.supabase.co",
+  "backup_directory": "D:\\Backups\\harmas-pre-two-action-20261114-071541-2ed8b61c",
+  "database_dump_sha256": "572f04f15ec486bd82850049c015f362448888c14ff64285145c786ed2372736",
+  "logical_restore_tables": 151,
+  "logical_restore_rows": 1953,
+  "storage_blobs": 98,
+  "private_objects": 3,
+  "dump_and_all_blobs_rehashed": true,
+  "restore_container_stopped": true,
+  "offline_migration_and_rollback_verified": true,
+  "production_write_requests": 0,
+  "continuation_authorization_recorded": false,
+  "old_approvals_reused": false,
+  "explicit_production_authorization_required": false,
+  "production_migration_executed": false,
+  "auto_review_rejection": "Auto-review rejected opening the migration terminal: the vague continuation did not explicitly authorize the production database write. No terminal, migration, or deployment ran.",
+  "explicit_production_authorization_received": true,
+  "user_quote": "Setuju migration dan deploy ke produksi HARMAS",
+  "authorization_recorded_at": "2026-11-14T07:20:22.022Z"
+}

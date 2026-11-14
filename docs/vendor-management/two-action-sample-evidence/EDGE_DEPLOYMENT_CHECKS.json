@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-11-14T07:25:47.360Z",
+  "target": "https://uwlxkwyauxwewoexfgwi.supabase.co",
+  "function_name": "vendor-ofissio-catalog",
+  "expected_release": "two-action-a3722ba4",
+  "observed_release": "two-action-a3722ba4",
+  "checks": {
+    "options_ok": true,
+    "expected_release": true,
+    "cors_origin": true,
+    "cors_methods": true,
+    "cache_disabled": true,
+    "anonymous_rejected": true
+  },
+  "passed": 6,
+  "production_business_writes": 0,
+  "edge_source_byte_for_byte_verified": false,
+  "authenticated_user_uat": false
+}

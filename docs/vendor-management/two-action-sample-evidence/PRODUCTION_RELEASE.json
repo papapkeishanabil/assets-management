@@ -1,0 +1,39 @@
+{
+  "completed_at": "2026-11-14T07:28:35.638Z",
+  "status": "MIGRATION_EDGE_AND_FRONTEND_LIVE_AUTHENTICATED_UAT_PENDING",
+  "production_url": "https://harmas-asset-management.vercel.app",
+  "deployment_id": "dpl_4uNbe7R3B6qRDNDFLRt2PG8E4wY8",
+  "source_commit": "f5a5aaa7dcc08e6ccf2f7475eacf870bfed15609",
+  "previous_deployment_id": "dpl_ETPBAvRxuM3FE5q3dLpGE5L1WfvG",
+  "entry": "/assets/index-D4xgKdJc.js",
+  "backend_release": "two-action-a3722ba4",
+  "migration_postchecks": 8,
+  "backend_checks": 6,
+  "staging_checks": 21,
+  "production_frontend_checks": 22,
+  "anonymous_browser_checks": 2,
+  "same_tested_staging_promoted": true,
+  "rebuild_performed": false,
+  "main_domain_alias_completed": true,
+  "authenticated_user_uat": "pending actual Super Admin/Sourcing accounts",
+  "edge_source_byte_for_byte_verified": false,
+  "vercel_error_log_scan": {
+    "environment": "production",
+    "deployment_id": "dpl_4uNbe7R3B6qRDNDFLRt2PG8E4wY8",
+    "since": "15m",
+    "levels": [
+      "error",
+      "fatal"
+    ],
+    "group_by": "level",
+    "returned_groups": 0,
+    "scope": "Initial Vercel runtime aggregate only; excludes Supabase backend logs",
+    "drains_inspected": false
+  },
+  "business_fixture_created": false,
+  "accounts_created": false,
+  "git_pushed": false,
+  "external_reminders": "DEFERRED_BY_USER",
+  "unrelated_worktree_changes_deployed": false,
+  "sku_stock_ginee_writes": false
+}

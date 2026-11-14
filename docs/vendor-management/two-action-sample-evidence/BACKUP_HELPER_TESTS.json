@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-11-14T07:14:04.440Z",
+  "network": "none",
+  "published_ports": [],
+  "production_connections": 0,
+  "production_writes": 0,
+  "passed": 16,
+  "checks": [
+    {
+      "name": "Existing verified dump restores with production driver role/extension settings",
+      "pass": true
+    },
+    {
+      "name": "Installed model-code baseline accepted",
+      "pass": true
+    },
+    {
+      "name": "Stale baseline aborts before DDL",
+      "pass": true
+    },
+    {
+      "name": "Wrong database aborts",
+      "pass": true
+    },
+    {
+      "name": "Wrong executor aborts",
+      "pass": true
+    },
+    {
+      "name": "RLS weakening rolls back",
+      "pass": true
+    },
+    {
+      "name": "RPC privilege widening rolls back",
+      "pass": true
+    },
+    {
+      "name": "Unexpected existing data write rolls back",
+      "pass": true
+    },
+    {
+      "name": "New result RPC service-role exposure rolls back",
+      "pass": true
+    },
+    {
+      "name": "New workflow RLS weakening rolls back",
+      "pass": true
+    },
+    {
+      "name": "Rejected attempts leave baseline unchanged",
+      "pass": true
+    },
+    {
+      "name": "Instrumented migration preserves all 30 baseline tables/security",
+      "pass": true
+    },
+    {
+      "name": "Second migration is idempotent",
+      "pass": true
+    },
+    {
+      "name": "Rollback twice preserves installed model-code baseline",
+      "pass": true
+    },
+    {
+      "name": "Preflight rejects exposed source RPC",
+      "pass": true
+    },
+    {
+      "name": "Production connector restricted to read-only snapshots/privileges and pg_dump",
+      "pass": true
+    }
+  ],
+  "source_sha256": {
+    "scripts/vendor-two-action-release-checks.mjs": "ee4c38e64cb150490221df1be90cbc4d6d1ad08c79a96d2888b33530f8b539e2",
+    "scripts/backup-vendor-two-action-samples.mjs": "98a9dd540c8e6468af8fbea14ba1c93d1b4ff0166705e343c22f3f1d20232094"
+  }
+}

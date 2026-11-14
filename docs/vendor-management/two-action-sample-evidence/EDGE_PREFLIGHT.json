@@ -1,0 +1,13 @@
+{
+  "prepared_at": "2026-11-14T07:14:12.589Z",
+  "source_commit": "f5a5aaa7dcc08e6ccf2f7475eacf870bfed15609",
+  "function_name": "vendor-ofissio-catalog",
+  "handler_sha256_lf": "a3722ba4802abd9e32539351098e01765b2571a8946ea7951ed8d64dcc629844",
+  "release": "two-action-a3722ba4",
+  "bundle_sha256": "b521ddf6699894cbb20e1afff7a501d4e0e701d022099d5fe7dafd2e850805fb",
+  "bundle_file": ".vercel/two-action-function-bundle.ts",
+  "old_action_supported": true,
+  "new_action_supported": true,
+  "verify_jwt_must_remain_enabled": true,
+  "deployed": false
+}

@@ -1,5 +1,49 @@
 # HANDOFF — Modul Manajemen Vendor HARMAS Asset Management
 
+**Sampel & QC dua langkah LIVE VERIFIED — 14 November 2026 14.26 WIB.**
+User menjawab eksplisit “Setuju migration dan deploy ke produksi HARMAS”, kemudian
+memasukkan password migration dan menyatakan Edge Dashboard selesai. Input pertama
+ditolak sebelum SQL; input ulang berhasil. Migration `202611140001` COMMIT dan
+8/8 postcheck PASS; data/security 30 tabel baseline utuh. Izin migration CONSUMED,
+jangan reset/rerun. Password dibersihkan. Backup tetap `...20261114-071541-2ed8b61c`.
+Backend runtime `two-action-a3722ba4`: 6/6 PASS, POST anonim 401.
+Frontend source `f5a5aaa7`, deployment `dpl_4uNbe7R3B6qRDNDFLRt2PG8E4wY8`:
+21/21 staging PASS, dipromosikan SAME ID tanpa rebuild; main alias completed dan
+lookup domain menunjuk ID sama. Entry `/assets/index-D4xgKdJc.js`, produksi 22/22 PASS.
+Browser produksi anonim desktop/mobile 2/2 PASS: app boot/login guard tanpa page
+error; bukan UAT akun. Agregat log Vercel error/fatal deployment baru tidak ada hasil.
+**UAT akun Super Admin/Sourcing masih pending user**; tidak ada akun/fixture atau
+CRUD bisnis uji produksi. Tidak ada push, reminder eksternal, peta/AuthContext lain,
+atau SKU/stok/Ginee write. Source Edge remote tidak diunduh byte-for-byte.
+Status `.vercel/two-action-deploy-status.json`:
+MIGRATION_EDGE_AND_FRONTEND_LIVE_AUTHENTICATED_UAT_PENDING.
+Izin deploy termasuk staging/promosi sudah dipakai sukses; jangan meminta izin
+ulang atau deploy lagi. Rollback frontend sebelumnya `dpl_ETPBAvRxuM3FE5q3dLpGE5L1WfvG`.
+Inferensi izin “ok lanjutkan” yang pernah ditolak tetap arsip; sudah digantikan
+persetujuan eksplisit baru. [Laporan rilis](SAMPLE_TWO_ACTION_PRODUCTION_RELEASE_20261114.md).
+
+**Persiapan rilis dua langkah + backup VERIFIED — 14 November 2026 14.18 WIB; migration/deploy BELUM.**
+Source `f5a5aaa7` sudah dibangun terisolasi: 25 cek artifact PASS. 16 uji helper
+DB release, 18 uji aturan eksekusi, 3 uji bundle Edge PASS. Produksi lama masih
+model-code: 19 cek frontend + 5 backend PASS; tidak ada UAT login sintetis.
+Backup baru `D:/Backups/harmas-pre-two-action-20261114-071541-2ed8b61c` VERIFIED:
+151 tabel/1.953 baris dan 98 blob (3 privat), checksum seluruh dump/blob dicek ulang,
+restore dan migration/rollback dua kali offline lulus, clone dihentikan, password
+backup dibersihkan. Bukti di `two-action-sample-evidence/`.
+
+**Auto-review MENOLAK pembukaan terminal migration** karena “ok lanjutkan” belum
+dianggap izin eksplisit write produksi. Tidak ada terminal migration/SQL/deploy
+yang dijalankan. Catatan izin yang sempat dibuat dari interpretasi itu ditandai
+tidak sah untuk eksekusi. Jangan memakai/re-enable tanpa persetujuan eksplisit.
+User perlu menyetujui migration `202611140001` dan deploy Edge/frontend fitur
+dua langkah. Setelah itu fresh preflight/backup bila usang, SQL, verifikasi Edge,
+staging prebuilt dan promosi artifact sama. Izin model lama tetap consumed.
+Artifact privat `.vercel/two-action-artifact.json`; Edge paste bundle
+`.vercel/two-action-function-bundle.ts`, marker `two-action-a3722ba4`.
+Management token Supabase tidak tersedia; Dashboard user mungkin diperlukan.
+Jangan pakai artifact working tree, push Git, buat fixture produksi atau aktifkan
+reminder eksternal. [Rincian persiapan](SAMPLE_TWO_ACTION_RELEASE_PREPARATION_20261114.md).
+
 **Alur dua kegiatan sampel LOKAL — 14 November 2026; BELUM migration/deploy.**
 User menjelaskan sampel biasanya selesai satu hari dan menyetujui penyederhanaan:
 buat penugasan, lalu catat penerimaan + hasil/QC dalam satu simpan. Ini menggantikan

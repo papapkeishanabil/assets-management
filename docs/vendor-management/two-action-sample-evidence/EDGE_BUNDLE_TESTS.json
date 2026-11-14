@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-11-14T07:17:25.220Z",
+  "passed": 3,
+  "bundle_sha256": "b521ddf6699894cbb20e1afff7a501d4e0e701d022099d5fe7dafd2e850805fb",
+  "production_connections": 0,
+  "network_calls": 0,
+  "checks": [
+    {
+      "name": "preflight",
+      "pass": true,
+      "status": 200,
+      "release": "two-action-a3722ba4"
+    },
+    {
+      "name": "anonymous",
+      "pass": true,
+      "status": 401,
+      "release": "two-action-a3722ba4"
+    },
+    {
+      "name": "wrong method",
+      "pass": true,
+      "status": 405,
+      "release": "two-action-a3722ba4"
+    }
+  ]
+}

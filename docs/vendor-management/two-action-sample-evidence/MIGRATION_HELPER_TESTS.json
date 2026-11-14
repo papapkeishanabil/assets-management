@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-11-14T07:19:32.484Z",
+  "production_connections": 0,
+  "production_writes": 0,
+  "passed": 18,
+  "checks": [
+    {
+      "name": "Exact target/SQL/source and explicit user authorization accepted",
+      "pass": true
+    },
+    {
+      "name": "Wrong project rejected",
+      "pass": true
+    },
+    {
+      "name": "Missing explicit authorization rejected",
+      "pass": true
+    },
+    {
+      "name": "Consumed authorization rejected",
+      "pass": true
+    },
+    {
+      "name": "Different SQL rejected",
+      "pass": true
+    },
+    {
+      "name": "Different executor source rejected",
+      "pass": true
+    },
+    {
+      "name": "Unrelated approval rejected",
+      "pass": true
+    },
+    {
+      "name": "Fully verified backup accepted",
+      "pass": true
+    },
+    {
+      "name": "Incomplete Storage rejected",
+      "pass": true
+    },
+    {
+      "name": "Missing offline rehearsal rejected",
+      "pass": true
+    },
+    {
+      "name": "Previously applied migration rejected",
+      "pass": true
+    },
+    {
+      "name": "Old or invalid timestamp requires fresh read-only backup",
+      "pass": true
+    },
+    {
+      "name": "Data changed since dump requires fresh backup",
+      "pass": true
+    },
+    {
+      "name": "Storage changed since dump requires fresh backup",
+      "pass": true
+    },
+    {
+      "name": "Schema/security change stops release",
+      "pass": true
+    },
+    {
+      "name": "Ordinary data changes do not weaken schema/security comparison",
+      "pass": true
+    },
+    {
+      "name": "Single write connector call occurs after authorization consumption",
+      "pass": true
+    },
+    {
+      "name": "No blind retry after ambiguous write outcome",
+      "pass": true
+    }
+  ],
+  "driver_sha256": "a2a7dce91e0822ae112b3a433aac629bc98a62eeeb2e40710b23c2383d8d649f"
+}
