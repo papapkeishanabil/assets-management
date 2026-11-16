@@ -35,7 +35,7 @@ export default function AssetResponsiblesPage() {
       supabase.from('departments').select('id, department_name').eq('is_active', true).order('department_name'),
       supabase.from('sub_departments').select('id, department_id, sub_department_name').eq('is_active', true).order('sub_department_name'),
       supabase.from('user_profiles').select('id, full_name, position').eq('account_status', 'ACTIVE').order('full_name'),
-      supabase.from('employees').select('id, employee_code, full_name, position, phone_number, department_id, sub_department_id').order('full_name')
+      supabase.from('employees').select('id, nik, full_name, position, phone_number, department_id, sub_department_id').order('full_name')
     ]);
 
     if (deptRes.data) setDepartments(deptRes.data);
@@ -82,8 +82,8 @@ export default function AssetResponsiblesPage() {
   };
 
   // Ambil data penanggung jawab dari Data Karyawan: isi otomatis nama,
-  // jabatan, telepon, departemen/subdepartemen, dan kode (bila masih kosong).
-  // Semua tetap bisa disunting manual setelahnya.
+  // jabatan, telepon, dan departemen/subdepartemen. Kode sistem (KRY-)
+  // sengaja tidak ditampilkan/diisikan — kolom Kode tetap manual.
   const applyEmployee = (event) => {
     const employeeId = event.target.value;
     setPickedEmployeeId(employeeId);
@@ -96,8 +96,7 @@ export default function AssetResponsiblesPage() {
       role_title: employee.position || prev.role_title,
       phone: employee.phone_number || prev.phone,
       department_id: employee.department_id || prev.department_id,
-      sub_department_id: employee.sub_department_id || prev.sub_department_id,
-      responsible_code: prev.responsible_code.trim() || employee.employee_code || prev.responsible_code
+      sub_department_id: employee.sub_department_id || prev.sub_department_id
     }));
   };
 
@@ -286,11 +285,11 @@ export default function AssetResponsiblesPage() {
                     <option value="">— Pilih karyawan untuk mengisi otomatis (opsional) —</option>
                     {employees.map((employee) => (
                       <option key={employee.id} value={employee.id}>
-                        {employee.full_name}{employee.position ? ` — ${employee.position}` : ''}{employee.employee_code ? ` (${employee.employee_code})` : ''}
+                        {employee.full_name}{employee.position ? ` — ${employee.position}` : ''}{employee.nik ? ` (NIK ${employee.nik})` : ''}
                       </option>
                     ))}
                   </select>
-                  <p className="text-[10px] text-ink-500 mt-1.5">Nama, jabatan, telepon, departemen, dan kode terisi otomatis — tetap bisa disunting manual sebelum simpan.</p>
+                  <p className="text-[10px] text-ink-500 mt-1.5">Nama, jabatan, telepon, dan departemen terisi otomatis — tetap bisa disunting manual sebelum simpan.</p>
                 </div>
                 <div>
                   <label className="label">Kode <span className="text-danger-400">*</span></label>
