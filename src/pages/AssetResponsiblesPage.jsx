@@ -22,6 +22,8 @@ export default function AssetResponsiblesPage() {
   const [departments, setDepartments] = useState([]);
   const [subDepartments, setSubDepartments] = useState([]);
   const [users, setUsers] = useState([]);
+  const [employees, setEmployees] = useState([]);
+  const [pickedEmployeeId, setPickedEmployeeId] = useState('');
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [showModal, setShowModal] = useState(false);
@@ -29,15 +31,17 @@ export default function AssetResponsiblesPage() {
   const [form, setForm] = useState(emptyForm);
 
   const fetchMasterData = useCallback(async () => {
-    const [deptRes, subDeptRes, userRes] = await Promise.all([
+    const [deptRes, subDeptRes, userRes, employeeRes] = await Promise.all([
       supabase.from('departments').select('id, department_name').eq('is_active', true).order('department_name'),
       supabase.from('sub_departments').select('id, department_id, sub_department_name').eq('is_active', true).order('sub_department_name'),
-      supabase.from('user_profiles').select('id, full_name, position').eq('account_status', 'ACTIVE').order('full_name')
+      supabase.from('user_profiles').select('id, full_name, position').eq('account_status', 'ACTIVE').order('full_name'),
+      supabase.from('employees').select('id, employee_code, full_name, position, phone_number, department_id, sub_department_id').order('full_name')
     ]);
 
     if (deptRes.data) setDepartments(deptRes.data);
     if (subDeptRes.data) setSubDepartments(subDeptRes.data);
     if (userRes.data) setUsers(userRes.data);
+    if (employeeRes.data) setEmployees(employeeRes.data);
   }, []);
 
   const fetchResponsibles = useCallback(async () => {
@@ -74,6 +78,27 @@ export default function AssetResponsiblesPage() {
   const resetForm = () => {
     setEditingId(null);
     setForm(emptyForm);
+    setPickedEmployeeId('');
+  };
+
+  // Ambil data penanggung jawab dari Data Karyawan: isi otomatis nama,
+  // jabatan, telepon, departemen/subdepartemen, dan kode (bila masih kosong).
+  // Semua tetap bisa disunting manual setelahnya.
+  const applyEmployee = (event) => {
+    const employeeId = event.target.value;
+    setPickedEmployeeId(employeeId);
+    if (!employeeId) return;
+    const employee = employees.find((item) => item.id === employeeId);
+    if (!employee) return;
+    setForm((prev) => ({
+      ...prev,
+      responsible_name: employee.full_name || prev.responsible_name,
+      role_title: employee.position || prev.role_title,
+      phone: employee.phone_number || prev.phone,
+      department_id: employee.department_id || prev.department_id,
+      sub_department_id: employee.sub_department_id || prev.sub_department_id,
+      responsible_code: prev.responsible_code.trim() || employee.employee_code || prev.responsible_code
+    }));
   };
 
   const handleSubmit = async (event) => {
@@ -255,6 +280,18 @@ export default function AssetResponsiblesPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="md:col-span-2 p-3 rounded-lg border border-primary-500/20 bg-primary-500/[0.06]">
+                  <label className="label">Ambil dari Data Karyawan</label>
+                  <select className="input" value={pickedEmployeeId} onChange={applyEmployee}>
+                    <option value="">— Pilih karyawan untuk mengisi otomatis (opsional) —</option>
+                    {employees.map((employee) => (
+                      <option key={employee.id} value={employee.id}>
+                        {employee.full_name}{employee.position ? ` — ${employee.position}` : ''}{employee.employee_code ? ` (${employee.employee_code})` : ''}
+                      </option>
+                    ))}
+                  </select>
+                  <p className="text-[10px] text-ink-500 mt-1.5">Nama, jabatan, telepon, departemen, dan kode terisi otomatis — tetap bisa disunting manual sebelum simpan.</p>
+                </div>
                 <div>
                   <label className="label">Kode <span className="text-danger-400">*</span></label>
                   <input className="input font-mono uppercase" value={form.responsible_code} onChange={(event) => setForm({ ...form, responsible_code: event.target.value })} placeholder="Contoh: SPV-BORDIR" required />
