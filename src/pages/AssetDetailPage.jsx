@@ -3,7 +3,7 @@ import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import toast from 'react-hot-toast';
-import { ArrowLeft, Edit, Upload, FileText, Trash2, Wrench, X, Save, Package, ChevronLeft, ChevronRight, ZoomIn, CheckCircle2, History, Camera, QrCode } from 'lucide-react';
+import { ArrowLeft, Edit, Upload, FileText, Trash2, Wrench, X, Save, Package, ChevronLeft, ChevronRight, ZoomIn, CheckCircle2, History, Camera, QrCode, Star } from 'lucide-react';
 import { formatCurrency, ROLES, formatDate, VENDOR_TYPES } from '../lib/constants';
 import { permanentDeleteAsset } from '../lib/asset-helpers';
 import { formatDateID, WORK_CATEGORY, WORK_CATEGORY_LABELS, WORK_CATEGORY_BADGES, getWorkCategoryFromLog, SERVICE_PHOTO_LABELS, groupServicePhotos, normalizeServicePhotos, servicePhotoGroupTitle, parseServiceDescription } from '../lib/maintenance-helpers';
@@ -365,6 +365,32 @@ export default function AssetDetailPage() {
     }
   };
 
+  // Jadikan sebuah foto sebagai foto utama: lepas flag dari foto lain lalu
+  // pasang pada foto terpilih. Verifikasi hasil karena UPDATE yang diblokir
+  // RLS bersifat senyap (0 baris) — jangan biarkan user mengira berhasil.
+  const handleSetPrimaryPhoto = async (photoId) => {
+    try {
+      const { error: clearError } = await supabase
+        .from('asset_photos')
+        .update({ is_primary: false })
+        .eq('asset_id', id)
+        .eq('is_primary', true)
+        .neq('id', photoId);
+      if (clearError) throw clearError;
+      const { error: setError } = await supabase
+        .from('asset_photos')
+        .update({ is_primary: true })
+        .eq('id', photoId);
+      if (setError) throw setError;
+      const { data: check } = await supabase.from('asset_photos').select('is_primary').eq('id', photoId).single();
+      if (!check?.is_primary) throw new Error('Perubahan ditolak database (policy). Hubungi admin.');
+      toast.success('Foto utama diperbarui');
+      fetchPhotos();
+    } catch (error) {
+      toast.error('Gagal mengubah foto utama: ' + error.message);
+    }
+  };
+
   const handleDeleteDocument = async (docId) => {
     if (!confirm('Hapus dokumen ini?')) return;
     try {
@@ -550,6 +576,28 @@ export default function AssetDetailPage() {
         </div>
       </div>
 
+      {/* Foto utama — tampil langsung besar di atas halaman detail */}
+      {photos.length > 0 && (
+        <div
+          onClick={() => setLightboxIndex(0)}
+          className="relative group rounded-xl overflow-hidden cursor-zoom-in border border-white/10"
+        >
+          <img src={photos[0].photo_url} alt={photos[0].caption || `Foto ${asset.asset_name}`} className="w-full h-52 md:h-72 object-cover" />
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors pointer-events-none flex items-center justify-center">
+            <ZoomIn size={26} className="text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg" />
+          </div>
+          <div className="absolute top-3 left-3 flex items-center gap-2">
+            <span className="badge badge-yellow text-[10px]"><Star size={10} className="mr-0.5" />Foto Utama</span>
+            {photos.length > 1 && <span className="px-2 py-1 rounded-md text-[10px] font-semibold bg-black/60 text-white/90">{photos.length} foto — klik untuk melihat semua</span>}
+          </div>
+          {photos[0].caption && (
+            <div className="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
+              <p className="text-xs text-white/90 truncate">{photos[0].caption}</p>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Quick Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div className="card p-4">
@@ -723,8 +771,18 @@ export default function AssetDetailPage() {
                       <button
                         onClick={(e) => { e.stopPropagation(); handleDeletePhoto(photo.id); }}
                         className="absolute top-2 right-2 p-1.5 bg-danger-500/90 text-white rounded-md opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Hapus foto"
                       >
                         <Trash2 size={12} />
+                      </button>
+                    )}
+                    {canEdit && !photo.is_primary && (
+                      <button
+                        onClick={(e) => { e.stopPropagation(); handleSetPrimaryPhoto(photo.id); }}
+                        className="absolute bottom-2 right-2 flex items-center gap-1 px-2 py-1 rounded-md bg-primary-500/90 hover:bg-primary-500 text-white text-[10px] font-semibold shadow-lg transition-colors"
+                        title="Jadikan foto utama aset ini"
+                      >
+                        <Star size={11} /> Jadikan Utama
                       </button>
                     )}
                     {photo.caption && (
