@@ -576,27 +576,53 @@ export default function AssetDetailPage() {
         </div>
       </div>
 
-      {/* Foto utama — tampil langsung besar di atas halaman detail */}
-      {photos.length > 0 && (
-        <div
-          onClick={() => setLightboxIndex(0)}
-          className="relative group rounded-xl overflow-hidden cursor-zoom-in border border-white/10"
-        >
-          <img src={photos[0].photo_url} alt={photos[0].caption || `Foto ${asset.asset_name}`} className="w-full h-52 md:h-72 object-cover" />
-          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors pointer-events-none flex items-center justify-center">
-            <ZoomIn size={26} className="text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg" />
+      {/* Layout dua kolom: foto di kiri, informasi & tab di kanan */}
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(300px,360px)_minmax(0,1fr)] gap-5 items-start">
+        {/* Kolom kiri — foto utama + galeri thumbnail */}
+        <div className="space-y-3 lg:sticky lg:top-4">
+          <div className="card overflow-hidden">
+            {photos.length > 0 ? (
+              <div onClick={() => setLightboxIndex(0)} className="relative group cursor-zoom-in">
+                <img src={photos[0].photo_url} alt={photos[0].caption || `Foto ${asset.asset_name}`} className="w-full h-60 object-cover" />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors pointer-events-none flex items-center justify-center">
+                  <ZoomIn size={24} className="text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg" />
+                </div>
+                <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                  <span className="badge badge-yellow text-[10px]"><Star size={10} className="mr-0.5" />Utama</span>
+                  {photos.length > 1 && <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-black/60 text-white/90">+{photos.length - 1} foto</span>}
+                </div>
+                {photos[0].caption && (
+                  <div className="absolute bottom-0 inset-x-0 p-2.5 bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
+                    <p className="text-xs text-white/90 truncate">{photos[0].caption}</p>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="h-40 flex flex-col items-center justify-center gap-2 text-ink-500">
+                <Package size={28} />
+                <p className="text-xs">Belum ada foto aset</p>
+              </div>
+            )}
           </div>
-          <div className="absolute top-3 left-3 flex items-center gap-2">
-            <span className="badge badge-yellow text-[10px]"><Star size={10} className="mr-0.5" />Foto Utama</span>
-            {photos.length > 1 && <span className="px-2 py-1 rounded-md text-[10px] font-semibold bg-black/60 text-white/90">{photos.length} foto — klik untuk melihat semua</span>}
-          </div>
-          {photos[0].caption && (
-            <div className="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
-              <p className="text-xs text-white/90 truncate">{photos[0].caption}</p>
+          {photos.length > 1 && (
+            <div className="grid grid-cols-4 gap-2">
+              {photos.slice(1, 9).map((photo, idx) => (
+                <button
+                  key={photo.id}
+                  onClick={() => setLightboxIndex(idx + 1)}
+                  className="relative rounded-lg overflow-hidden border border-white/10 hover:border-primary-500/50 transition-colors"
+                  title={photo.caption || 'Buka foto'}
+                >
+                  <img src={photo.photo_url} alt={photo.caption || 'Foto aset'} className="w-full h-16 object-cover" />
+                  {photo.is_primary && <Star size={11} className="absolute top-1 left-1 text-yellow-300 drop-shadow" />}
+                </button>
+              ))}
             </div>
           )}
         </div>
-      )}
+
+        {/* Kolom kanan — ringkasan cepat + tab informasi umum/teknis/dll */}
+        <div className="space-y-4 min-w-0">
 
       {/* Quick Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -1016,6 +1042,8 @@ export default function AssetDetailPage() {
           </div>
         )}
       </div>
+        </div>{/* /kolom kanan */}
+      </div>{/* /grid dua kolom */}
 
       {showServiceModal && (
         <div className="modal-overlay">
