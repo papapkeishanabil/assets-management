@@ -614,7 +614,18 @@ export default function AssetFormPage() {
                 </div>
                 <div>
                   <label className="label">Harga Pembelian</label>
-                  <input type="number" name="purchase_price" className="input" value={form.purchase_price} onChange={handleChange} />
+                  <div className="relative">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-500 pointer-events-none text-sm">Rp</span>
+                    <input
+                      type="text"
+                      inputMode="numeric"
+                      name="purchase_price"
+                      className="input pl-10 font-mono"
+                      placeholder="0"
+                      value={form.purchase_price ? Number(form.purchase_price).toLocaleString('id-ID') : ''}
+                      onChange={(e) => setForm({ ...form, purchase_price: e.target.value.replace(/[^\d]/g, '') })}
+                    />
+                  </div>
                 </div>
                 <div>
                   <label className="label">Vendor</label>

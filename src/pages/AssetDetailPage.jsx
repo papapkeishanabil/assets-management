@@ -750,7 +750,7 @@ export default function AssetDetailPage() {
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <Field label="Tanggal Pembelian" value={asset.purchase_date} />
-              <Field label="Harga Pembelian" value={asset.purchase_price ? new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(asset.purchase_price) : '-'} />
+              <Field label="Harga Pembelian" value={formatCurrency(asset.purchase_price)} />
               <Field label="Vendor" value={asset.vendor?.vendor_name} />
               <Field label="Nomor Invoice" value={asset.invoice_number} />
               <Field label="Awal Garansi" value={asset.warranty_start_date} />
