@@ -8,6 +8,7 @@ import { Plus, Search, RefreshCw, Eye, Edit, Trash2, Ban, Filter, Package, X, Tr
 import QRCode from 'qrcode';
 import { permanentDeleteAsset } from '../lib/asset-helpers';
 import { formatDateID, WORK_CATEGORY, WORK_CATEGORY_BADGES, getWorkCategoryFromLog } from '../lib/maintenance-helpers';
+import { buildAssetExportRows, exportAssetsCsv, exportAssetsXls, printAssetsTable } from '../lib/asset-export';
 
 // Label singkat kategori untuk kolom tabel (label lengkap terlalu panjang untuk sel).
 const SHORT_CATEGORY_LABELS = {
@@ -48,6 +49,7 @@ export default function AssetsPage() {
   const [previewPhoto, setPreviewPhoto] = useState(null);
   const [qrPreview, setQrPreview] = useState(null);
   const [qrLoading, setQrLoading] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
 
   const canEdit = role && ['super_admin', 'hrd', 'finance'].includes(role.role_name);
   const canDelete = role && role.role_name === ROLES.SUPER_ADMIN;
@@ -352,6 +354,27 @@ export default function AssetsPage() {
     }
   };
 
+  // Ekspor daftar aset sesuai filter aktif: Cetak/PDF, Excel, CSV.
+  const handleExport = (mode) => {
+    const rows = buildAssetExportRows(assets, { categories, locations, departments, conditions, statuses, vendors, usersMap, responsiblesMap, serviceStats });
+    const nameOf = (list, id, key) => (list || []).find((item) => item.id === id)?.[key];
+    const filterSummary = [
+      search && `pencarian "${search}"`,
+      filters.category_id && `kategori ${nameOf(categories, filters.category_id, 'category_name') || '-'}`,
+      filters.location_id && `lokasi ${nameOf(locations, filters.location_id, 'location_name') || '-'}`,
+      filters.department_id && `departemen ${nameOf(departments, filters.department_id, 'department_name') || '-'}`,
+      filters.condition_id && `kondisi ${nameOf(conditions, filters.condition_id, 'condition_name') || '-'}`,
+      filters.status_id && `status ${nameOf(statuses, filters.status_id, 'status_name') || '-'}`,
+      filters.vendor_id && `vendor ${nameOf(vendors, filters.vendor_id, 'vendor_name') || '-'}`,
+      filters.is_active !== '' && (filters.is_active === 'true' ? 'hanya aktif' : 'hanya nonaktif')
+    ].filter(Boolean).join(' · ') || 'Semua aset';
+    const meta = { title: 'Daftar Aset', filterSummary };
+    if (mode === 'csv') exportAssetsCsv(rows, meta);
+    else if (mode === 'xls') exportAssetsXls(rows, meta);
+    else printAssetsTable(rows, meta);
+    if (mode !== 'print') toast.success(`${rows.length} aset diekspor ke ${mode.toUpperCase()}`);
+  };
+
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -360,6 +383,38 @@ export default function AssetsPage() {
           <p className="text-sm text-ink-400 mt-1">Kelola seluruh aset perusahaan</p>
         </div>
         <div className="flex items-center gap-2">
+          <div className="relative">
+            <button onClick={() => setExportOpen((v) => !v)} className="btn-secondary text-sm" disabled={loading || assets.length === 0} aria-expanded={exportOpen}>
+              <Download size={14} />
+              Ekspor
+            </button>
+            {exportOpen && (
+              <>
+                <div className="fixed inset-0 z-10" onClick={() => setExportOpen(false)} />
+                <div className="absolute right-0 top-full mt-1 z-20 w-52 rounded-lg border border-white/10 bg-ink-900/95 backdrop-blur shadow-xl p-1.5">
+                  <button
+                    onClick={() => { setExportOpen(false); handleExport('print'); }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-ink-200 hover:bg-white/5 hover:text-white text-left"
+                  >
+                    <Printer size={14} /> Cetak / PDF
+                  </button>
+                  <button
+                    onClick={() => { setExportOpen(false); handleExport('xls'); }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-ink-200 hover:bg-white/5 hover:text-white text-left"
+                  >
+                    <Download size={14} /> Excel (.xls)
+                  </button>
+                  <button
+                    onClick={() => { setExportOpen(false); handleExport('csv'); }}
+                    className="w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-sm text-ink-200 hover:bg-white/5 hover:text-white text-left"
+                  >
+                    <Download size={14} /> CSV (.csv)
+                  </button>
+                  <p className="px-3 py-1.5 text-[10px] text-ink-500">Mengekspor {assets.length} aset sesuai filter aktif.</p>
+                </div>
+              </>
+            )}
+          </div>
           <button onClick={() => navigate('/assets/qr-labels')} className="btn-secondary text-sm">
             <QrCode size={14} />
             Cetak Label QR
