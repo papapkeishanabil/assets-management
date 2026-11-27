@@ -28,3 +28,14 @@ export function vendorSatelliteConfig() {
   }
   return { url, attribution: 'Esri, Maxar, Earthstar Geographics, and the GIS User Community' };
 }
+
+// Overlay label jalan/tempat transparan (mode Hybrid di atas citra satelit).
+// CARTO "dark_only_labels": teks terang ber-halo, memuat nama jalan OSM.
+export function vendorSatelliteLabelsConfig() {
+  const url = import.meta.env.VITE_VENDOR_MAP_LABELS_URL || 'https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png';
+  const probe = new URL(url.replace(/\{[s z x y r]\}/g, '0').replace(/\{[^}]+\}/g, '0'));
+  if (probe.protocol !== 'https:' || probe.username || probe.password) {
+    throw new Error('Konfigurasi label peta tidak valid. Citra satelit tetap tersedia.');
+  }
+  return { url, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>' };
+}

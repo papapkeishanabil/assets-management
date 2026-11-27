@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { clusterMapPoints, coordinatePair, categoryPin } from '../../lib/vendor-location-utils';
-import { loadVendorMap, vendorTileConfig, vendorSatelliteConfig } from '../../lib/vendor-map-loader';
+import { loadVendorMap, vendorTileConfig, vendorSatelliteConfig, vendorSatelliteLabelsConfig } from '../../lib/vendor-map-loader';
 import './vendor-map.css';
 
 const NO_POINTS = [];
@@ -23,9 +23,13 @@ export default function VendorMap({ points = NO_POINTS, editable = false, onPick
     setLabelMode(mode);
     try { localStorage.setItem('vendor-map-labels', mode); } catch { /* penyimpanan tidak tersedia — abaikan */ }
   };
-  // Peta dasar: 'map' (OpenStreetMap) atau 'satellite' (Esri World Imagery).
+  // Peta dasar: 'map' (OpenStreetMap), 'satellite' (Esri) atau 'hybrid'
+  // (satelit + label jalan/tempat ala Google Maps).
   const [baseMode, setBaseMode] = useState(() => {
-    try { return localStorage.getItem('vendor-map-base') === 'satellite' ? 'satellite' : 'map'; } catch { return 'map'; }
+    try {
+      const saved = localStorage.getItem('vendor-map-base');
+      return ['satellite', 'hybrid'].includes(saved) ? saved : 'map';
+    } catch { return 'map'; }
   });
   const changeBaseMode = (mode) => {
     setBaseMode(mode);
@@ -59,24 +63,34 @@ export default function VendorMap({ points = NO_POINTS, editable = false, onPick
     return () => { cancelled = true; observer?.disconnect(); cancelAnimationFrame(frame); map?.remove(); };
   }, [editable, retry]);
 
-  // Layer peta dasar mengikuti mode (Peta/Satelit) — diganti tanpa membangun ulang peta.
+  // Layer peta dasar mengikuti mode (Jalan/Satelit/Hybrid) — diganti tanpa
+  // membangun ulang peta. Hybrid = satelit Esri + overlay label CARTO transparan.
   useEffect(() => {
     if (!instance) return;
     const { L, map } = instance;
     setTileError('');
-    let config;
+    const layers = [];
+    const addLayer = (config, extra = {}) => {
+      const layer = L.tileLayer(config.url, { attribution: config.attribution, maxZoom: 19, noWrap: true,
+        updateWhenIdle: true, keepBuffer: 0, referrerPolicy: 'origin', ...extra });
+      layer.on('tileerror', () => setTileError('Peta dasar tidak dapat dimuat. Daftar lokasi dan tombol rute tetap dapat digunakan.'));
+      layer.addTo(map);
+      layers.push(layer);
+      return layer;
+    };
     try {
-      config = baseMode === 'satellite' ? vendorSatelliteConfig() : vendorTileConfig();
+      if (baseMode === 'map') {
+        tilesRef.current = addLayer(vendorTileConfig());
+      } else {
+        tilesRef.current = addLayer(vendorSatelliteConfig());
+        if (baseMode === 'hybrid') addLayer(vendorSatelliteLabelsConfig(), { subdomains: 'abcd', pane: 'tilePane', zIndex: 350, className: 'vendor-map-labels-tiles' });
+      }
     } catch (err) {
       setTileError(err.message);
-      return;
     }
-    const layer = L.tileLayer(config.url, { attribution: config.attribution, maxZoom: 19, noWrap: true,
-      updateWhenIdle: true, keepBuffer: 0, referrerPolicy: 'origin' });
-    layer.on('tileerror', () => setTileError('Peta dasar tidak dapat dimuat. Daftar lokasi dan tombol rute tetap dapat digunakan.'));
-    tilesRef.current = layer;
-    layer.addTo(map);
-    return () => { layer.off(); layer.remove(); if (tilesRef.current === layer) tilesRef.current = null; };
+    return () => {
+      for (const layer of layers) { layer.off(); layer.remove(); if (tilesRef.current === layer) tilesRef.current = null; }
+    };
   }, [instance, baseMode]);
 
   useEffect(() => {
@@ -167,6 +181,7 @@ export default function VendorMap({ points = NO_POINTS, editable = false, onPick
             <span className="px-2 text-slate-300" aria-hidden="true">Peta</span>
             <button type="button" aria-pressed={baseMode === 'map'} onClick={() => changeBaseMode('map')} title="Peta standar OpenStreetMap">Jalan</button>
             <button type="button" aria-pressed={baseMode === 'satellite'} onClick={() => changeBaseMode('satellite')} title="Citra satelit Esri World Imagery">Satelit</button>
+            <button type="button" aria-pressed={baseMode === 'hybrid'} onClick={() => changeBaseMode('hybrid')} title="Citra satelit + label nama jalan & tempat (ala Google Maps)">Hybrid</button>
           </div>
         </div>
       )}
