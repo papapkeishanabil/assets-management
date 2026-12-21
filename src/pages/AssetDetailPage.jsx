@@ -92,13 +92,14 @@ export default function AssetDetailPage() {
 
       if (error) throw error;
 
-      const [catRes, locRes, deptRes, condRes, statRes, vendorRes, userRes] = await Promise.all([
+      const [catRes, locRes, deptRes, condRes, statRes, vendorRes, purchaseVendorRes, userRes] = await Promise.all([
         data.category_id ? supabase.from('asset_categories').select('category_name').eq('id', data.category_id).single() : null,
         data.location_id ? supabase.from('asset_locations').select('location_name, location_type').eq('id', data.location_id).single() : null,
         data.department_id ? supabase.from('departments').select('department_name').eq('id', data.department_id).single() : null,
         data.condition_id ? supabase.from('asset_conditions').select('condition_name').eq('id', data.condition_id).single() : null,
         data.status_id ? supabase.from('asset_statuses').select('status_name').eq('id', data.status_id).single() : null,
         data.vendor_id ? supabase.from('vendors').select('vendor_name').eq('id', data.vendor_id).single() : null,
+        data.purchase_vendor_id ? supabase.from('vendors').select('vendor_name').eq('id', data.purchase_vendor_id).single() : null,
         data.responsible_user_id ? supabase.from('user_profiles').select('full_name').eq('id', data.responsible_user_id).single() : null
       ]);
 
@@ -108,6 +109,7 @@ export default function AssetDetailPage() {
       data.condition = condRes?.data || null;
       data.status = statRes?.data || null;
       data.vendor = vendorRes?.data || null;
+      data.purchase_vendor = purchaseVendorRes?.data || null;
       data.responsible = userRes?.data || null;
 
       setAsset(data);
@@ -675,6 +677,12 @@ export default function AssetDetailPage() {
               <Field label="Tahun Produksi" value={asset.manufacture_year} />
               <Field label="Departemen" value={asset.department?.department_name} />
               <Field label="Penanggung Jawab" value={displayedResponsible} />
+              {asset.vendor && (
+                <Field
+                  label="Vendor Penanggung Jawab"
+                  value={asset.vendor.vendor_name + (asset.vendor_contact_name ? ` (Kontak: ${asset.vendor_contact_name})` : '')}
+                />
+              )}
             </div>
             {responsibleAssignments.length > 0 && (
               <div className="p-3 rounded-lg bg-white/[0.03] border border-white/5">
@@ -751,7 +759,7 @@ export default function AssetDetailPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <Field label="Tanggal Pembelian" value={asset.purchase_date} />
               <Field label="Harga Pembelian" value={formatCurrency(asset.purchase_price)} />
-              <Field label="Vendor" value={asset.vendor?.vendor_name} />
+              <Field label="Supplier (Toko Penjual)" value={asset.purchase_vendor?.vendor_name} />
               <Field label="Nomor Invoice" value={asset.invoice_number} />
               <Field label="Awal Garansi" value={asset.warranty_start_date} />
               <Field label="Akhir Garansi" value={asset.warranty_end_date} />

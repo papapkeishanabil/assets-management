@@ -3,7 +3,33 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import toast from 'react-hot-toast';
-import { ArrowLeft, Save, X, Upload, Check, Loader2 } from 'lucide-react';
+import { ArrowLeft, Save, X, Upload, Check, Loader2, AlertTriangle, Power, CheckCircle2 } from 'lucide-react';
+import { VENDOR_TYPES } from '../lib/constants';
+
+// Selaras dengan daftar alasan pada handleDeactivate (AssetsPage.jsx).
+const DEACTIVATION_REASON_LABELS = {
+  '1': 'Dijual',
+  '2': 'Dihapuskan',
+  '3': 'Rusak Berat',
+  '4': 'Hilang',
+  '5': 'Tidak Digunakan',
+  '6': 'Data Duplikat',
+  '7': 'Lainnya'
+};
+
+function formatDeactivationReason(reason) {
+  if (!reason) return 'tanpa alasan tercatat';
+  return DEACTIVATION_REASON_LABELS[String(reason).trim()] || reason;
+}
+
+function formatDeactivationDate(at) {
+  if (!at) return '';
+  try {
+    return new Date(at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  } catch {
+    return '';
+  }
+}
 
 export default function AssetFormPage() {
   const { id } = useParams();
@@ -26,6 +52,9 @@ export default function AssetFormPage() {
   const [generatingCode, setGeneratingCode] = useState(false);
   const [photos, setPhotos] = useState([]);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  // Saat mode edit: terisi { reason, at } jika aset dimuat dalam keadaan nonaktif dari inventaris.
+  // Dipakai untuk banner peringatan + pengaktifan ulang lewat form (bukan lewat field Status).
+  const [originalDeactivation, setOriginalDeactivation] = useState(null);
   const [form, setForm] = useState({
     asset_code: '',
     asset_name: '',
@@ -37,6 +66,7 @@ export default function AssetFormPage() {
     purchase_date: '',
     purchase_price: '',
     vendor_id: '',
+    purchase_vendor_id: '',
     invoice_number: '',
     warranty_start_date: '',
     warranty_end_date: '',
@@ -147,6 +177,7 @@ export default function AssetFormPage() {
         purchase_date: data.purchase_date || '',
         purchase_price: data.purchase_price || '',
         vendor_id: data.vendor_id || '',
+        purchase_vendor_id: data.purchase_vendor_id || '',
         invoice_number: data.invoice_number || '',
         warranty_start_date: data.warranty_start_date || '',
         warranty_end_date: data.warranty_end_date || '',
@@ -169,6 +200,7 @@ export default function AssetFormPage() {
         is_active: data.is_active,
         is_draft: data.is_draft
       });
+      setOriginalDeactivation(data.is_active ? null : { reason: data.deactivation_reason, at: data.deactivated_at });
 
       const { data: photosData } = await supabase
         .from('asset_photos')
@@ -321,7 +353,7 @@ export default function AssetFormPage() {
 
     setLoading(true);
     try {
-      const nullFields = ['category_id', 'vendor_id', 'location_id', 'department_id', 'responsible_user_id', 'condition_id', 'status_id', 'purchase_date', 'warranty_start_date', 'warranty_end_date', 'current_odometer', 'current_operating_hours'];
+      const nullFields = ['category_id', 'vendor_id', 'purchase_vendor_id', 'location_id', 'department_id', 'responsible_user_id', 'condition_id', 'status_id', 'purchase_date', 'warranty_start_date', 'warranty_end_date', 'current_odometer', 'current_operating_hours'];
       const cleanedForm = { ...form };
       nullFields.forEach(field => {
         if (cleanedForm[field] === '') {
@@ -344,11 +376,26 @@ export default function AssetFormPage() {
 
       if (isEdit) {
         const { asset_code, created_by, ...editableData } = dataToSubmit;
+        // Pengaktifan ulang dari banner form: bersihkan jejak penonaktifan
+        // (identik dengan handleActivate di AssetsPage.jsx).
+        const reactivatingNow = originalDeactivation && form.is_active;
+        if (reactivatingNow) {
+          Object.assign(editableData, {
+            deactivation_reason: null,
+            deactivated_by: null,
+            deactivated_at: null,
+            updated_at: new Date().toISOString()
+          });
+        }
         const { error } = await supabase.from('assets').update(editableData).eq('id', id);
         if (error) throw error;
         await saveResponsibleAssignments(assetId);
         await logResponsibleTransfer(assetId);
-        toast.success(asDraft ? 'Draft berhasil disimpan' : 'Aset berhasil diperbarui');
+        toast.success(
+          reactivatingNow
+            ? 'Aset berhasil diperbarui & diaktifkan kembali ke inventaris'
+            : asDraft ? 'Draft berhasil disimpan' : 'Aset berhasil diperbarui'
+        );
       } else {
         const { data, error } = await supabase.from('assets').insert([dataToSubmit]).select('id').single();
         if (error) throw error;
@@ -473,6 +520,11 @@ export default function AssetFormPage() {
 
   const steps = ['Identitas', 'Teknis', 'Pembelian', 'Penempatan', 'Foto', 'Review'];
 
+  // Supplier (toko penjual) vs vendor operasional (maklun/PJ) — konsep berbeda.
+  const supplierTypeNames = Object.values(VENDOR_TYPES).filter(t => t.toLowerCase().startsWith('supplier'));
+  const supplierVendors = vendors.filter(v => supplierTypeNames.includes(v.vendor_type));
+  const operationalVendors = vendors.filter(v => !supplierTypeNames.includes(v.vendor_type));
+
   const ReviewField = ({ label, value }) => (
     <div className="p-3 rounded-lg bg-white/[0.03] border border-white/5">
       <p className="text-[11px] font-mono uppercase tracking-wider text-ink-500 mb-1">{label}</p>
@@ -514,6 +566,51 @@ export default function AssetFormPage() {
           ))}
         </div>
       </div>
+
+      {/* Banner inventaris — hanya mode edit, hanya jika aset dimuat dalam keadaan nonaktif */}
+      {isEdit && originalDeactivation && !form.is_active && (
+        <div className="card border border-orange-500/40 bg-orange-500/10">
+          <div className="flex items-start gap-3">
+            <AlertTriangle size={20} className="text-orange-400 flex-shrink-0 mt-0.5" />
+            <div className="flex-1">
+              <p className="text-sm font-medium text-orange-300">Aset ini NONAKTIF dari inventaris</p>
+              <p className="text-xs text-ink-400 mt-1">
+                Alasan: <span className="text-ink-300">{formatDeactivationReason(originalDeactivation.reason)}</span>
+                {originalDeactivation.at && <> · dinonaktifkan {formatDeactivationDate(originalDeactivation.at)}</>}
+              </p>
+              <p className="text-xs text-ink-500 mt-1">
+                Perhatian: field <span className="text-ink-300">Status</span> pada form ini (Aktif / Dipinjamkan / dll.)
+                <em> tidak</em> mengubah status inventaris — keduanya berbeda.
+              </p>
+              <button
+                type="button"
+                onClick={() => setForm(prev => ({ ...prev, is_active: true }))}
+                className="btn-primary text-sm mt-3 inline-flex items-center gap-2"
+              >
+                <Power size={14} />
+                Aktifkan Kembali ke Inventaris
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {isEdit && originalDeactivation && form.is_active && (
+        <div className="card border border-success-500/40 bg-success-500/10">
+          <div className="flex items-center gap-3">
+            <CheckCircle2 size={18} className="text-success-400 flex-shrink-0" />
+            <p className="text-sm text-success-300 flex-1">
+              Aset akan <span className="font-medium">diaktifkan kembali ke inventaris</span> saat Anda klik Simpan.
+            </p>
+            <button
+              type="button"
+              onClick={() => setForm(prev => ({ ...prev, is_active: false }))}
+              className="text-xs text-ink-400 hover:text-ink-200 underline"
+            >
+              batalkan
+            </button>
+          </div>
+        </div>
+      )}
 
       <form onSubmit={(e) => handleSubmit(e, false)}>
         <div className="card space-y-5">
@@ -628,13 +725,28 @@ export default function AssetFormPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="label">Vendor</label>
-                  <select name="vendor_id" className="input" value={form.vendor_id} onChange={handleChange}>
-                    <option value="">Pilih vendor...</option>
-                    {vendors.map(v => (
-                      <option key={v.id} value={v.id}>{v.vendor_name}</option>
-                    ))}
+                  <label className="label">Supplier (Toko Penjual)</label>
+                  <select name="purchase_vendor_id" className="input" value={form.purchase_vendor_id} onChange={handleChange}>
+                    <option value="">Pilih supplier...</option>
+                    {supplierVendors.length > 0 && (
+                      <optgroup label="Supplier">
+                        {supplierVendors.map(v => (
+                          <option key={v.id} value={v.id}>{v.vendor_name}{v.vendor_type ? ` — ${v.vendor_type}` : ''}</option>
+                        ))}
+                      </optgroup>
+                    )}
+                    {operationalVendors.length > 0 && (
+                      <optgroup label="Vendor Lainnya">
+                        {operationalVendors.map(v => (
+                          <option key={v.id} value={v.id}>{v.vendor_name}</option>
+                        ))}
+                      </optgroup>
+                    )}
                   </select>
+                  <p className="text-[11px] text-ink-500 mt-1">
+                    Toko/penjual tempat aset dibeli — berbeda dengan vendor penanggung jawab.
+                    Supplier belum terdaftar? Tambahkan di Data Vendor dengan tipe Supplier.
+                  </p>
                 </div>
                 <div>
                   <label className="label">Nomor Invoice</label>
@@ -678,7 +790,7 @@ export default function AssetFormPage() {
                   <label className="label">Penanggung Jawab</label>
                   {isVendorLocation ? (
                     <div className="p-3 rounded-lg border border-primary-500/20 bg-primary-500/5">
-                      <p className="text-xs text-primary-300 mb-2">Lokasi vendor terdeteksi. Pilih vendor sebagai penanggung jawab:</p>
+                      <p className="text-xs text-primary-300 mb-2">Lokasi vendor terdeteksi. Pilih vendor sebagai penanggung jawab <span className="text-ink-400">(vendor operasional/maklun — bukan toko penjual aset; supplier pembelian diisi pada step Pembelian)</span>:</p>
                       <select
                         name="vendor_id"
                         className="input"
@@ -876,6 +988,12 @@ export default function AssetFormPage() {
                 <ReviewField label="Penanggung Jawab" value={selectedResponsibleIds.map(responsibleId => assetResponsibles.find(item => item.id === responsibleId)?.responsible_name).filter(Boolean).join(', ')} />
                 <ReviewField label="Kondisi" value={conditions.find(c => c.id === form.condition_id)?.condition_name} />
                 <ReviewField label="Status" value={statuses.find(s => s.id === form.status_id)?.status_name} />
+                {form.purchase_vendor_id && (
+                  <ReviewField label="Supplier (Toko Penjual)" value={vendors.find(v => v.id === form.purchase_vendor_id)?.vendor_name} />
+                )}
+                {isEdit && originalDeactivation && form.is_active && (
+                  <ReviewField label="Inventaris" value="Aktif (diaktifkan kembali)" />
+                )}
                 {isVehicle && (
                   <>
                     <ReviewField label="Plat Nomor" value={form.vehicle_registration_number} />

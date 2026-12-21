@@ -17,10 +17,11 @@ const COLUMNS = [
   ['Departemen', (r) => r.department || ''],
   ['Kondisi', (r) => r.condition || ''],
   ['Status', (r) => r.status || ''],
-  ['Vendor', (r) => r.vendor || ''],
+  ['Vendor (PJ)', (r) => r.vendor || ''],
   ['Penanggung Jawab', (r) => r.responsibles || ''],
   ['Tgl Pembelian', (r) => r.purchase_date || ''],
   ['Harga Pembelian', (r) => r.price || ''],
+  ['Supplier (Pembelian)', (r) => r.purchaseVendor || ''],
   ['Service Terakhir', (r) => r.lastService || ''],
   ['Jml Perbaikan', (r) => r.repairCount != null ? String(r.repairCount) : ''],
   ['Aktif', (r) => r.active]
@@ -46,6 +47,7 @@ export function buildAssetExportRows(assets, ctx) {
     condition: pick(conditions, asset.condition_id, 'condition_name'),
     status: pick(statuses, asset.status_id, 'status_name'),
     vendor: pick(vendors, asset.vendor_id, 'vendor_name'),
+    purchaseVendor: pick(vendors, asset.purchase_vendor_id, 'vendor_name'),
     responsibles: [
       ...(responsiblesMap?.[asset.id] || []),
       ...(asset.responsible_user_id && usersMap?.[asset.responsible_user_id] ? [usersMap[asset.responsible_user_id]] : [])
