@@ -601,18 +601,23 @@ export default function AssetsPage() {
                       <td className="text-ink-300">{asset.model || '-'}</td>
                       <td className="text-ink-300">{getLocationName(asset.location_id)}</td>
                       <td className="text-ink-300">
-                        {responsiblesMap[asset.id]?.length ? (
-                          responsiblesMap[asset.id].join(', ')
-                        ) : asset.vendor_id ? (
-                          <span title={'Vendor sebagai penanggung jawab' + (asset.vendor_contact_name ? ` — kontak: ${asset.vendor_contact_name}` : '')}>
-                            <span className="text-white">{getVendorName(asset.vendor_id)}</span>
-                            {asset.vendor_contact_name && (
-                              <span className="block text-[11px] text-ink-400">Kontak: {asset.vendor_contact_name}</span>
-                            )}
-                          </span>
-                        ) : (
-                          usersMap[asset.responsible_user_id] || '-'
-                        )}
+                        {(() => {
+                          // Prioritas selaras halaman detail: aset di lokasi vendor
+                          // => penanggung jawabnya vendor, bukan assignment PJ lama.
+                          const atVendorLocation = locations.find(l => l.id === asset.location_id)?.location_type === 'Lokasi Vendor';
+                          if (atVendorLocation && asset.vendor_id) {
+                            return (
+                              <span title={'Vendor sebagai penanggung jawab' + (asset.vendor_contact_name ? ` — kontak: ${asset.vendor_contact_name}` : '')}>
+                                <span className="text-white">{getVendorName(asset.vendor_id)}</span>
+                                {asset.vendor_contact_name && (
+                                  <span className="block text-[11px] text-ink-400">Kontak: {asset.vendor_contact_name}</span>
+                                )}
+                              </span>
+                            );
+                          }
+                          if (responsiblesMap[asset.id]?.length) return responsiblesMap[asset.id].join(', ');
+                          return usersMap[asset.responsible_user_id] || '-';
+                        })()}
                       </td>
                       <td>
                         {stats ? (

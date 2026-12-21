@@ -361,9 +361,21 @@ export default function AssetFormPage() {
         }
       });
 
+      // Lokasi vendor => penanggung jawab = vendor. Assignment PJ master harus dibersihkan,
+      // sebab picker PJ tidak tampil di mode vendor dan assignment lama tersimpan ulang
+      // secara tersembunyi (kasus MO-2026-0003: Asep Purnama masih tercatat sebagai PJ).
+      const effectiveResponsibleIds = isVendorLocation ? [] : selectedResponsibleIds;
+
+      // Lokasi internal => bersihkan vendor PJ yang basi (aset sudah kembali dari vendor),
+      // kecuali status masih "Dipinjamkan" yang memang butuh vendor tercatat.
+      if (!isVendorLocation && selectedStatus?.status_name !== 'Dipinjamkan') {
+        cleanedForm.vendor_id = null;
+        cleanedForm.vendor_contact_name = null;
+      }
+
       const dataToSubmit = {
         ...cleanedForm,
-        responsible_user_id: getPrimaryResponsibleUserId(),
+        responsible_user_id: isVendorLocation ? null : getPrimaryResponsibleUserId(effectiveResponsibleIds),
         manufacture_year: form.manufacture_year ? parseInt(form.manufacture_year) : null,
         purchase_price: form.purchase_price ? parseFloat(form.purchase_price) : null,
         current_odometer: form.current_odometer ? parseFloat(form.current_odometer) : null,
@@ -389,8 +401,8 @@ export default function AssetFormPage() {
         }
         const { error } = await supabase.from('assets').update(editableData).eq('id', id);
         if (error) throw error;
-        await saveResponsibleAssignments(assetId);
-        await logResponsibleTransfer(assetId);
+        await saveResponsibleAssignments(assetId, effectiveResponsibleIds);
+        await logResponsibleTransfer(assetId, effectiveResponsibleIds);
         toast.success(
           reactivatingNow
             ? 'Aset berhasil diperbarui & diaktifkan kembali ke inventaris'
@@ -400,7 +412,7 @@ export default function AssetFormPage() {
         const { data, error } = await supabase.from('assets').insert([dataToSubmit]).select('id').single();
         if (error) throw error;
         assetId = data.id;
-        await saveResponsibleAssignments(assetId);
+        await saveResponsibleAssignments(assetId, effectiveResponsibleIds);
 
         if (photos.length > 0) {
           const photoInserts = photos.map(photo => ({
@@ -443,23 +455,23 @@ export default function AssetFormPage() {
     );
   };
 
-  const getPrimaryResponsibleUserId = () => {
-    const selected = selectedResponsibleIds
+  const getPrimaryResponsibleUserId = (ids = selectedResponsibleIds) => {
+    const selected = ids
       .map(responsibleId => assetResponsibles.find(item => item.id === responsibleId))
       .filter(Boolean);
     return selected.find(item => item.user_profile_id)?.user_profile_id || null;
   };
 
-  const saveResponsibleAssignments = async (assetId) => {
+  const saveResponsibleAssignments = async (assetId, ids = selectedResponsibleIds) => {
     const { error: deleteError } = await supabase
       .from('asset_responsible_assignments')
       .delete()
       .eq('asset_id', assetId);
     if (deleteError) throw deleteError;
 
-    if (selectedResponsibleIds.length === 0) return;
+    if (ids.length === 0) return;
 
-    const assignments = selectedResponsibleIds.map((responsibleId, index) => ({
+    const assignments = ids.map((responsibleId, index) => ({
       asset_id: assetId,
       responsible_id: responsibleId,
       responsibility_type: index === 0 ? 'utama' : 'pendukung',
@@ -473,16 +485,19 @@ export default function AssetFormPage() {
     if (insertError) throw insertError;
   };
 
-  const logResponsibleTransfer = async (assetId) => {
+  const logResponsibleTransfer = async (assetId, currentIdsArg = selectedResponsibleIds) => {
     const previousIds = [...initialResponsibleIds].sort();
-    const currentIds = [...selectedResponsibleIds].sort();
+    const currentIds = [...currentIdsArg].sort();
     if (JSON.stringify(previousIds) === JSON.stringify(currentIds)) return;
 
     const getNames = (ids) => ids
       .map((responsibleId) => assetResponsibles.find((item) => item.id === responsibleId)?.responsible_name)
       .filter(Boolean);
     const previousNames = getNames(previousIds);
-    const currentNames = getNames(currentIds);
+    // Saat lokasi vendor, PJ efektif adalah vendor — bukan "Belum ditentukan".
+    const currentNames = (isVendorLocation && currentIds.length === 0)
+      ? [vendors.find(v => v.id === form.vendor_id)?.vendor_name || 'Vendor']
+      : getNames(currentIds);
 
     const { error } = await supabase.from('asset_activity_logs').insert([{
       asset_id: assetId,
@@ -490,10 +505,10 @@ export default function AssetFormPage() {
       action_type: 'RESPONSIBLE_TRANSFER',
       description: `Perpindahan penanggung jawab: ${previousNames.join(', ') || 'Belum ditentukan'} → ${currentNames.join(', ') || 'Belum ditentukan'}`,
       old_data: { responsible_ids: previousIds, responsible_names: previousNames },
-      new_data: { responsible_ids: currentIds, responsible_names: currentNames }
+      new_data: { responsible_ids: currentIds, responsible_names: currentNames, vendor_mode: isVendorLocation }
     }]);
     if (error) throw error;
-    setInitialResponsibleIds(selectedResponsibleIds);
+    setInitialResponsibleIds(currentIdsArg);
   };
 
   const handleNextStep = () => {
@@ -985,7 +1000,20 @@ export default function AssetFormPage() {
                 <ReviewField label="Merek" value={form.brand} />
                 <ReviewField label="Lokasi" value={locations.find(l => l.id === form.location_id)?.location_name} />
                 <ReviewField label="Departemen" value={departments.find(d => d.id === form.department_id)?.department_name} />
-                <ReviewField label="Penanggung Jawab" value={selectedResponsibleIds.map(responsibleId => assetResponsibles.find(item => item.id === responsibleId)?.responsible_name).filter(Boolean).join(', ')} />
+                <ReviewField
+                  label="Penanggung Jawab"
+                  value={
+                    isVendorLocation
+                      ? [
+                          vendors.find(v => v.id === form.vendor_id)?.vendor_name,
+                          form.vendor_contact_name ? `Kontak: ${form.vendor_contact_name}` : null
+                        ].filter(Boolean).join(' · ')
+                      : selectedResponsibleIds.map(responsibleId => assetResponsibles.find(item => item.id === responsibleId)?.responsible_name).filter(Boolean).join(', ')
+                  }
+                />
+                {isVendorLocation && form.vendor_id && (
+                  <ReviewField label="Jenis PJ" value="Vendor (bukan karyawan)" />
+                )}
                 <ReviewField label="Kondisi" value={conditions.find(c => c.id === form.condition_id)?.condition_name} />
                 <ReviewField label="Status" value={statuses.find(s => s.id === form.status_id)?.status_name} />
                 {form.purchase_vendor_id && (
