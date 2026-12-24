@@ -1,4 +1,4 @@
-import { useState, useEffect, useId } from 'react';
+import { useState, useEffect, useId, lazy, Suspense } from 'react';
 import { X, Plus, Trash2, AlertTriangle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import {
@@ -10,6 +10,11 @@ import {
 import { saveVendorCandidate, findDuplicateCandidates } from '../../lib/vendor-helpers';
 import { resolveVendorPic } from '../../lib/vendor-pic-default';
 import { useVendorPicDefault } from '../../hooks/useVendorPicDefault';
+import { LOCATION_TYPES } from '../../lib/vendor-location-utils';
+import { saveLocation } from '../../lib/vendor-location-helpers';
+
+// Leaflet dipuat hanya saat seksi lokasi ditampilkan (selaras pola lazy panel lokasi).
+const MapPicker = lazy(() => import('./MapPicker'));
 
 const EMPTY_FORM = {
   business_name: '',
@@ -33,12 +38,18 @@ const EMPTY_FORM = {
 
 const EMPTY_CONTACT = { contact_name: '', role_title: '', phone: '', whatsapp: '', email: '', is_primary: false };
 
+// Lokasi & koordinat sejak tahap calon (permintaan user): opsional, sekali isi.
+// Disimpan sebagai baris vendor_locations setelah kandidat berhasil dibuat.
+const EMPTY_LOCATION = { address_line: '', city: '', location_type: 'WORKSHOP_JAHIT', latitude: '', longitude: '' };
+
 // Modal tambah/edit calon vendor. Disimpan setelah deteksi duplikat nama/telepon.
 export default function VendorFormModal({ open, onClose, onSaved, editing = null, categories = [], users = [], currentUserId }) {
   const picFieldId = useId();
   const [form, setForm] = useState(EMPTY_FORM);
   const [specialtyIds, setSpecialtyIds] = useState([]);
   const [contacts, setContacts] = useState([{ ...EMPTY_CONTACT, is_primary: true }]);
+  const [locationForm, setLocationForm] = useState(EMPTY_LOCATION);
+  const [showLocation, setShowLocation] = useState(true);
   const [saving, setSaving] = useState(false);
   const [duplicates, setDuplicates] = useState(null); // null = belum dicek / tidak ada
   const { markPicChosen, resetPicChoice } = useVendorPicDefault({
@@ -51,6 +62,8 @@ export default function VendorFormModal({ open, onClose, onSaved, editing = null
     if (!open) return;
     resetPicChoice();
     setDuplicates(null);
+    setLocationForm(EMPTY_LOCATION);
+    setShowLocation(true);
     if (editing) {
       setForm({
         business_name: editing.business_name || '',
@@ -89,6 +102,10 @@ export default function VendorFormModal({ open, onClose, onSaved, editing = null
     if (key === 'category_id') setSpecialtyIds([]); // spesialisasi mengikuti kategori
   };
 
+  const setLocation = (key) => (e) => setLocationForm((f) => ({ ...f, [key]: e.target.value }));
+  const hasLocationInput = () => ['address_line', 'city', 'latitude', 'longitude']
+    .some((k) => String(locationForm[k] ?? '').trim() !== '');
+
   const toggleSpecialty = (id) => {
     setSpecialtyIds((prev) => (prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id]));
   };
@@ -126,14 +143,40 @@ export default function VendorFormModal({ open, onClose, onSaved, editing = null
       }
 
       setSaving(true);
-      await saveVendorCandidate({
+      const candidateId = await saveVendorCandidate({
         candidateId: editing?.id || null,
         form,
         specialtyIds,
         contacts,
         actorId: currentUserId
       });
-      toast.success(editing ? 'Calon vendor berhasil diperbarui' : 'Calon vendor berhasil ditambahkan');
+
+      // Sekalian simpan lokasi terisi saat mendaftar (permintaan: koordinat
+      // sejak tahap calon). Nama lokasi memakai nama usaha; kelengkapan lanjutan
+      // (verifikasi, foto, alamat rinci) tetap lewat tab Lokasi di detail calon.
+      if (!editing && hasLocationInput()) {
+        try {
+          await saveLocation(candidateId, {
+            location_name: form.business_name.trim(),
+            location_type: locationForm.location_type || 'LAINNYA',
+            address_line: locationForm.address_line,
+            village: '',
+            district: '',
+            city: locationForm.city,
+            province: '',
+            postal_code: '',
+            latitude: locationForm.latitude,
+            longitude: locationForm.longitude,
+            coordinate_source: 'MANUAL',
+            verification_notes: ''
+          }, false);
+          toast.success('Calon vendor berhasil ditambahkan — lokasi & koordinat ikut tersimpan');
+        } catch (locError) {
+          toast.error(`Calon tersimpan, tetapi lokasi gagal: ${locError.message}`);
+        }
+      } else {
+        toast.success(editing ? 'Calon vendor berhasil diperbarui' : 'Calon vendor berhasil ditambahkan');
+      }
       onSaved();
     } catch (error) {
       console.error('Error saving vendor candidate:', error);
@@ -361,6 +404,55 @@ export default function VendorFormModal({ open, onClose, onSaved, editing = null
                 ))}
               </div>
             </div>
+
+            {!editing && (
+              <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4 space-y-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <label className="label mb-0">Lokasi & Koordinat</label>
+                    <p className="text-[11px] text-ink-500 mt-1">
+                      Mulai diisi sejak tahap calon. Opsional — bisa dilengkapi nanti di tab Lokasi.
+                    </p>
+                  </div>
+                  <button type="button" className="text-xs text-ink-400 hover:text-white underline whitespace-nowrap" onClick={() => setShowLocation((s) => !s)}>
+                    {showLocation ? 'Sembunyikan' : 'Tampilkan'}
+                  </button>
+                </div>
+                {showLocation && (
+                  <>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <div className="md:col-span-2">
+                        <label className="label">Alamat jalan / nomor</label>
+                        <input className="input" placeholder="Jl. ..." value={locationForm.address_line} onChange={setLocation('address_line')} />
+                      </div>
+                      <div>
+                        <label className="label">Kota / kabupaten</label>
+                        <input className="input" placeholder="cth. Bandung" value={locationForm.city} onChange={setLocation('city')} />
+                      </div>
+                      <div>
+                        <label className="label">Jenis fasilitas</label>
+                        <select className="input" value={locationForm.location_type} onChange={setLocation('location_type')}>
+                          {Object.entries(LOCATION_TYPES).map(([value, label]) => (
+                            <option key={value} value={value}>{label}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="label">Latitude</label>
+                        <input type="number" step="any" min="-90" max="90" className="input" value={locationForm.latitude} onChange={setLocation('latitude')} />
+                      </div>
+                      <div>
+                        <label className="label">Longitude</label>
+                        <input type="number" step="any" min="-180" max="180" className="input" value={locationForm.longitude} onChange={setLocation('longitude')} />
+                      </div>
+                    </div>
+                    <Suspense fallback={<p role="status" className="text-sm text-ink-400">Memuat peta…</p>}>
+                      <MapPicker latitude={locationForm.latitude} longitude={locationForm.longitude} onChange={(point) => setLocationForm((old) => ({ ...old, ...point }))} />
+                    </Suspense>
+                  </>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="flex items-center justify-end gap-3 p-5 border-t border-white/5 bg-white/[0.02]">
