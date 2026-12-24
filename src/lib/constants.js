@@ -150,6 +150,23 @@ export const VENDOR_TYPES = {
   LAINNYA: 'Lainnya'
 };
 
+// Prefix kode otomatis per tipe vendor (RPC generate_vendor_code:
+// prefix + nomor urut 3 digit, mis. MKJ-009). Kode lama tidak berubah.
+export const VENDOR_TYPE_CODE_PREFIXES = {
+  [VENDOR_TYPES.SUPPLIER_MESIN]: 'SPM',
+  [VENDOR_TYPES.SUPPLIER_SPARE_PART]: 'SPS',
+  [VENDOR_TYPES.BENGKEL_MOBIL]: 'BGM',
+  [VENDOR_TYPES.BENGKEL_MOTOR]: 'BMO',
+  [VENDOR_TYPES.TEKNISI_MESIN]: 'TKM',
+  [VENDOR_TYPES.TEKNISI_LISTRIK]: 'TKL',
+  [VENDOR_TYPES.TEKNISI_KOMPUTER]: 'TKK',
+  [VENDOR_TYPES.VENDOR_MAINTENANCE]: 'VMT',
+  [VENDOR_TYPES.MAKLUN_JAHIT]: 'MKJ',
+  [VENDOR_TYPES.MAKLUN_BORDIR]: 'MKB',
+  [VENDOR_TYPES.SUPPLIER_UMUM]: 'SPU',
+  [VENDOR_TYPES.LAINNYA]: 'LNN'
+};
+
 // Deactivation reasons
 export const DEACTIVATION_REASONS = {
   DIJUAL: 'Dijual',

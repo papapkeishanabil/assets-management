@@ -5,7 +5,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useRolePermissions } from '../hooks/useRolePermissions';
 import { LOCATION_READ_ROLES } from '../lib/vendor-location-utils';
 import { MASTER_VENDOR_READ_ROLES, MASTER_VENDOR_WRITE_ROLES, VENDOR_WRITE_ROLES } from '../lib/vendor-constants';
-import { VENDOR_TYPES } from '../lib/constants';
+import { VENDOR_TYPES, VENDOR_TYPE_CODE_PREFIXES } from '../lib/constants';
 import toast from 'react-hot-toast';
 import { Plus, Edit, Eye, Trash2, Search, RefreshCw, Truck, X, Save, MapPin } from 'lucide-react';
 
@@ -26,6 +26,7 @@ export default function VendorsPage() {
   const [editingVendor, setEditingVendor] = useState(null);
   const [modalTab, setModalTab] = useState('profile');
   const [saving, setSaving] = useState(false);
+  const [generatingVendorCode, setGeneratingVendorCode] = useState(false);
   const savingRef = useRef(false);
   const showingLocations = Boolean(editingId && canReadLocations && modalTab === 'location');
   const [form, setForm] = useState({
@@ -72,12 +73,40 @@ export default function VendorsPage() {
     fetchVendors();
   }, [fetchVendors]);
 
+  // Kode vendor otomatis (mode tambah): prefix dari Jenis Vendor + nomor urut
+  // via RPC generate_vendor_code — tidak diketik manual lagi.
+  useEffect(() => {
+    if (!showModal || editingId) return;
+    const prefix = VENDOR_TYPE_CODE_PREFIXES[form.vendor_type];
+    if (!prefix) {
+      setForm(prev => (prev.vendor_code ? { ...prev, vendor_code: '' } : prev));
+      return;
+    }
+    let cancelled = false;
+    setGeneratingVendorCode(true);
+    supabase.rpc('generate_vendor_code', { type_prefix: prefix })
+      .then(({ data, error }) => {
+        if (cancelled) return;
+        setGeneratingVendorCode(false);
+        if (error) {
+          toast.error(`Gagal membuat kode vendor: ${error.message}`);
+          return;
+        }
+        setForm(prev => ({ ...prev, vendor_code: data }));
+      });
+    return () => { cancelled = true; };
+  }, [showModal, editingId, form.vendor_type]);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!canWriteMaster) return;
     if (savingRef.current) return;
-    if (!form.vendor_code || !form.vendor_name) {
-      toast.error('Kode dan nama vendor wajib diisi');
+    if (!form.vendor_name) {
+      toast.error('Nama vendor wajib diisi');
+      return;
+    }
+    if (!form.vendor_code) {
+      toast.error(editingId ? 'Kode vendor tidak boleh kosong' : 'Pilih Jenis Vendor dulu — kode dibuat otomatis darinya');
       return;
     }
 
@@ -286,7 +315,19 @@ export default function VendorsPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="label" htmlFor="master-vendor-code">Kode Vendor <span className="text-danger-400">*</span></label>
-                  <input id="master-vendor-code" type="text" className="input" value={form.vendor_code} onChange={(e) => setForm({...form, vendor_code: e.target.value})} required />
+                  <input
+                    id="master-vendor-code"
+                    type="text"
+                    className="input font-mono"
+                    value={generatingVendorCode && !editingId ? 'Membuat kode…' : form.vendor_code}
+                    readOnly
+                    placeholder={editingId ? '' : 'Otomatis setelah pilih Jenis Vendor'}
+                  />
+                  <p className="text-[11px] text-ink-500 mt-1">
+                    {editingId
+                      ? 'Kode vendor tidak dapat diubah.'
+                      : 'Dibuat otomatis dari Jenis Vendor (contoh: MKJ-009 untuk Maklun Jahit) — tidak perlu diketik.'}
+                  </p>
                 </div>
                 <div>
                   <label className="label" htmlFor="master-vendor-name">Nama Vendor <span className="text-danger-400">*</span></label>
