@@ -12,6 +12,7 @@ import { resolveVendorPic } from '../../lib/vendor-pic-default';
 import { useVendorPicDefault } from '../../hooks/useVendorPicDefault';
 import { LOCATION_TYPES } from '../../lib/vendor-location-utils';
 import { saveLocation } from '../../lib/vendor-location-helpers';
+import { supabase } from '../../lib/supabase';
 
 // Leaflet dipuat hanya saat seksi lokasi ditampilkan (selaras pola lazy panel lokasi).
 const MapPicker = lazy(() => import('./MapPicker'));
@@ -50,6 +51,8 @@ export default function VendorFormModal({ open, onClose, onSaved, editing = null
   const [contacts, setContacts] = useState([{ ...EMPTY_CONTACT, is_primary: true }]);
   const [locationForm, setLocationForm] = useState(EMPTY_LOCATION);
   const [showLocation, setShowLocation] = useState(true);
+  // Mode edit: lokasi utama calon yang sudah terdaftar (diperbarui, bukan duplikat).
+  const [existingLocation, setExistingLocation] = useState(null);
   const [saving, setSaving] = useState(false);
   const [duplicates, setDuplicates] = useState(null); // null = belum dicek / tidak ada
   const { markPicChosen, resetPicChoice } = useVendorPicDefault({
@@ -64,6 +67,26 @@ export default function VendorFormModal({ open, onClose, onSaved, editing = null
     setDuplicates(null);
     setLocationForm(EMPTY_LOCATION);
     setShowLocation(true);
+    setExistingLocation(null);
+    if (editing) {
+      // Muat lokasi utama calon agar mode edit memperbarui, bukan menambah duplikat.
+      supabase.from('vendor_locations')
+        .select('id,location_type,address_line,city,latitude,longitude')
+        .eq('candidate_id', editing.id)
+        .order('is_primary', { ascending: false }).order('created_at')
+        .limit(1).maybeSingle()
+        .then(({ data }) => {
+          if (!data) return;
+          setExistingLocation(data);
+          setLocationForm({
+            address_line: data.address_line || '',
+            city: data.city || '',
+            location_type: data.location_type || 'WORKSHOP_JAHIT',
+            latitude: data.latitude ?? '',
+            longitude: data.longitude ?? ''
+          });
+        });
+    }
     if (editing) {
       setForm({
         business_name: editing.business_name || '',
@@ -151,12 +174,14 @@ export default function VendorFormModal({ open, onClose, onSaved, editing = null
         actorId: currentUserId
       });
 
-      // Sekalian simpan lokasi terisi saat mendaftar (permintaan: koordinat
-      // sejak tahap calon). Nama lokasi memakai nama usaha; kelengkapan lanjutan
-      // (verifikasi, foto, alamat rinci) tetap lewat tab Lokasi di detail calon.
-      if (!editing && hasLocationInput()) {
+      // Sekalian simpan lokasi terisi (permintaan: koordinat sejak tahap calon).
+      // Mode tambah -> insert baru; mode edit -> perbarui lokasi utama yang ada.
+      // Kelengkapan lanjutan (verifikasi, foto, alamat rinci) tetap lewat tab Lokasi.
+      let locationSaved = false;
+      if (hasLocationInput()) {
         try {
           await saveLocation(candidateId, {
+            id: editing ? (existingLocation?.id || null) : null,
             location_name: form.business_name.trim(),
             location_type: locationForm.location_type || 'LAINNYA',
             address_line: locationForm.address_line,
@@ -170,13 +195,16 @@ export default function VendorFormModal({ open, onClose, onSaved, editing = null
             coordinate_source: 'MANUAL',
             verification_notes: ''
           }, false);
-          toast.success('Calon vendor berhasil ditambahkan — lokasi & koordinat ikut tersimpan');
+          locationSaved = true;
         } catch (locError) {
           toast.error(`Calon tersimpan, tetapi lokasi gagal: ${locError.message}`);
         }
-      } else {
-        toast.success(editing ? 'Calon vendor berhasil diperbarui' : 'Calon vendor berhasil ditambahkan');
       }
+      toast.success(
+        locationSaved
+          ? (editing ? 'Calon vendor berhasil diperbarui — lokasi & koordinat ikut tersimpan' : 'Calon vendor berhasil ditambahkan — lokasi & koordinat ikut tersimpan')
+          : (editing ? 'Calon vendor berhasil diperbarui' : 'Calon vendor berhasil ditambahkan')
+      );
       onSaved();
     } catch (error) {
       console.error('Error saving vendor candidate:', error);
@@ -405,13 +433,16 @@ export default function VendorFormModal({ open, onClose, onSaved, editing = null
               </div>
             </div>
 
-            {!editing && (
-              <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4 space-y-4">
+            <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4 space-y-4">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <label className="label mb-0">Lokasi & Koordinat</label>
                     <p className="text-[11px] text-ink-500 mt-1">
-                      Mulai diisi sejak tahap calon. Opsional — bisa dilengkapi nanti di tab Lokasi.
+                      {editing
+                        ? (existingLocation
+                          ? 'Memperbarui lokasi utama yang sudah terdaftar. Perubahan alamat/koordinat perlu verifikasi ulang lewat tab Lokasi.'
+                          : 'Belum ada lokasi terdaftar — lengkapi sekarang, atau lewat tab Lokasi di detail calon.')
+                        : 'Mulai diisi sejak tahap calon. Opsional — bisa dilengkapi nanti di tab Lokasi.'}
                     </p>
                   </div>
                   <button type="button" className="text-xs text-ink-400 hover:text-white underline whitespace-nowrap" onClick={() => setShowLocation((s) => !s)}>
@@ -452,7 +483,6 @@ export default function VendorFormModal({ open, onClose, onSaved, editing = null
                   </>
                 )}
               </div>
-            )}
           </div>
 
           <div className="flex items-center justify-end gap-3 p-5 border-t border-white/5 bg-white/[0.02]">
