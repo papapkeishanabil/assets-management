@@ -5,13 +5,15 @@ import { useAuth } from '../contexts/AuthContext';
 import { useRolePermissions } from '../hooks/useRolePermissions';
 import { LOCATION_READ_ROLES } from '../lib/vendor-location-utils';
 import { MASTER_VENDOR_READ_ROLES, MASTER_VENDOR_WRITE_ROLES, VENDOR_WRITE_ROLES } from '../lib/vendor-constants';
-import { VENDOR_TYPES, VENDOR_TYPE_CODE_PREFIXES } from '../lib/constants';
+import { VENDOR_TYPES, VENDOR_TYPE_CODE_PREFIXES, PRODUCTION_VENDOR_TYPES, SUPPORT_VENDOR_TYPES } from '../lib/constants';
 import toast from 'react-hot-toast';
 import { Plus, Edit, Eye, Trash2, Search, RefreshCw, Truck, X, Save, MapPin } from 'lucide-react';
 
 const MasterVendorLocationsPanel = lazy(() => import('../components/vendor/MasterVendorLocationsPanel'));
 
-export default function VendorsPage() {
+// scope 'production' (default) = Vendor Aktif (hasil rekrutmen, jahit/bordir);
+// scope 'support' = Supplier & Teknisi (kontak penunjang, tanpa rekrutmen).
+export default function VendorsPage({ scope = 'production' }) {
   const { profile, role } = useAuth();
   const { hasAccess, loading: permissionsLoading } = useRolePermissions();
   const canReadMaster = !permissionsLoading && hasAccess('vendors') && MASTER_VENDOR_READ_ROLES.includes(role?.role_name);
@@ -28,6 +30,8 @@ export default function VendorsPage() {
   const [saving, setSaving] = useState(false);
   const [generatingVendorCode, setGeneratingVendorCode] = useState(false);
   const savingRef = useRef(false);
+  const isSupportScope = scope === 'support';
+  const scopedVendorTypes = isSupportScope ? SUPPORT_VENDOR_TYPES : PRODUCTION_VENDOR_TYPES;
   const showingLocations = Boolean(editingId && canReadLocations && modalTab === 'location');
   const [form, setForm] = useState({
     vendor_code: '',
@@ -52,6 +56,7 @@ export default function VendorsPage() {
       let query = supabase
         .from('vendors')
         .select('*')
+        .in('vendor_type', scopedVendorTypes)
         .order('vendor_name', { ascending: true });
 
       if (search) {
@@ -67,7 +72,7 @@ export default function VendorsPage() {
     } finally {
       setLoading(false);
     }
-  }, [search, canReadMaster]);
+  }, [search, canReadMaster, scopedVendorTypes]);
 
   useEffect(() => {
     fetchVendors();
@@ -195,14 +200,18 @@ export default function VendorsPage() {
   };
 
   if (permissionsLoading) return <p role="status" className="text-ink-400">Memuat akses vendor…</p>;
-  if (!canReadMaster) return <p className="text-ink-400">Akses Vendor Aktif ditolak.</p>;
+  if (!canReadMaster) return <p className="text-ink-400">Akses {isSupportScope ? 'Supplier & Teknisi' : 'Vendor Aktif'} ditolak.</p>;
 
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-semibold text-white tracking-tight">Master Vendor</h1>
-          <p className="text-sm text-ink-400 mt-1">Data vendor operasional, status aktif/nonaktif, lokasi dan koordinat</p>
+          <h1 className="text-2xl md:text-3xl font-semibold text-white tracking-tight">{isSupportScope ? 'Supplier & Teknisi' : 'Vendor Aktif'}</h1>
+          <p className="text-sm text-ink-400 mt-1">
+            {isSupportScope
+              ? 'Kontak penunjang (toko supplier, bengkel, teknisi) — pendaftaran langsung, tanpa proses rekrutmen'
+              : 'Vendor produksi hasil rekrutmen (calon vendor → sampling → aktivasi) — status, lokasi & koordinat'}
+          </p>
           {!canWriteMaster && <p className="text-xs text-ink-400 mt-2">Akses profil vendor hanya untuk melihat. Pengelolaan lokasi mengikuti izin Peta Vendor.</p>}
         </div>
         <div className="flex flex-wrap gap-2">
@@ -338,7 +347,7 @@ export default function VendorsPage() {
                 <label className="label">Jenis Vendor</label>
                 <select className="input" value={form.vendor_type} onChange={(e) => setForm({...form, vendor_type: e.target.value})}>
                   <option value="">Pilih jenis...</option>
-                  {Object.entries(VENDOR_TYPES).map(([key, label]) => (
+                  {Object.entries(VENDOR_TYPES).filter(([, label]) => scopedVendorTypes.includes(label)).map(([key, label]) => (
                     <option key={key} value={label}>{label}</option>
                   ))}
                 </select>

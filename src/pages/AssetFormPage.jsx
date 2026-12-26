@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import toast from 'react-hot-toast';
 import { ArrowLeft, Save, X, Upload, Check, Loader2, AlertTriangle, Power, CheckCircle2 } from 'lucide-react';
-import { VENDOR_TYPES } from '../lib/constants';
+import { VENDOR_TYPES, PRODUCTION_VENDOR_TYPES } from '../lib/constants';
 
 // Selaras dengan daftar alasan pada handleDeactivate (AssetsPage.jsx).
 const DEACTIVATION_REASON_LABELS = {
@@ -539,6 +539,9 @@ export default function AssetFormPage() {
   const supplierTypeNames = Object.values(VENDOR_TYPES).filter(t => t.toLowerCase().startsWith('supplier'));
   const supplierVendors = vendors.filter(v => supplierTypeNames.includes(v.vendor_type));
   const operationalVendors = vendors.filter(v => !supplierTypeNames.includes(v.vendor_type));
+  // Vendor produksi (maklun jahit/bordir) — kandidat penanggung jawab saat
+  // aset ditempatkan/dipinjamkan ke lokasi vendor.
+  const productionVendors = vendors.filter(v => PRODUCTION_VENDOR_TYPES.includes(v.vendor_type));
 
   const ReviewField = ({ label, value }) => (
     <div className="p-3 rounded-lg bg-white/[0.03] border border-white/5">
@@ -813,7 +816,7 @@ export default function AssetFormPage() {
                         onChange={handleChange}
                       >
                         <option value="">Pilih vendor...</option>
-                        {vendors.map(v => (
+                        {productionVendors.map(v => (
                           <option key={v.id} value={v.id}>{v.vendor_name}</option>
                         ))}
                       </select>

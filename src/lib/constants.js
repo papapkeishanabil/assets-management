@@ -167,6 +167,13 @@ export const VENDOR_TYPE_CODE_PREFIXES = {
   [VENDOR_TYPES.LAINNYA]: 'LNN'
 };
 
+// Kelompok semantik untuk menu terpisah:
+// - Produksi ("Vendor Aktif"): hasil rekrutmen — calon vendor -> sampling -> QC -> aktivasi.
+// - Pendukung ("Supplier & Teknisi"): toko supplier, bengkel, teknisi, dsb.
+//   Didaftarkan langsung sebagai kontak penunjang, tanpa proses rekrutmen.
+export const PRODUCTION_VENDOR_TYPES = [VENDOR_TYPES.MAKLUN_JAHIT, VENDOR_TYPES.MAKLUN_BORDIR];
+export const SUPPORT_VENDOR_TYPES = Object.values(VENDOR_TYPES).filter(t => !PRODUCTION_VENDOR_TYPES.includes(t));
+
 // Deactivation reasons
 export const DEACTIVATION_REASONS = {
   DIJUAL: 'Dijual',

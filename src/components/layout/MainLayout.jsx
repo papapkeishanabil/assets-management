@@ -223,6 +223,9 @@ export default function MainLayout() {
               {canAccessActiveVendors && <NavLink to="/vendors" onClick={() => setSidebarOpen(false)} className={navLinkClass}>
                 <Truck size={16} className="flex-shrink-0" /> Vendor Aktif
               </NavLink>}
+              {canAccessActiveVendors && <NavLink to="/vendors/pendukung" onClick={() => setSidebarOpen(false)} className={navLinkClass}>
+                <Wrench size={16} className="flex-shrink-0" /> Supplier & Teknisi
+              </NavLink>}
               {hasAccess('vendor_management') && <NavLink
                 to="/vendor/database"
                 onClick={() => setSidebarOpen(false)}
