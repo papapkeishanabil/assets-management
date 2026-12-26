@@ -2,13 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { fetchActiveMasterVendors, linkExistingActiveVendor } from '../../lib/vendor-location-helpers';
+import { PRODUCTION_VENDOR_TYPES } from '../../lib/constants';
 
 export default function LinkActiveVendorModal({ onClose }) {
   const ref = useRef(null), pending = useRef(false), navigate = useNavigate();
   const [vendors, setVendors] = useState([]), [selected, setSelected] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState(''), [loading, setLoading] = useState(true);
   useEffect(() => {
     let ignore = false; const dialog = ref.current; dialog.showModal();
-    fetchActiveMasterVendors().then((data) => { if (!ignore) setVendors(data); }).catch((err) => { if (!ignore) setError(err.message); }).finally(() => { if (!ignore) setLoading(false); });
+    fetchActiveMasterVendors()
+      .then((data) => { if (!ignore) setVendors((data || []).filter(v => PRODUCTION_VENDOR_TYPES.includes(v.vendor_type))); })
+      .catch((err) => { if (!ignore) setError(err.message); })
+      .finally(() => { if (!ignore) setLoading(false); });
     return () => { ignore = true; dialog.close(); };
   }, []);
   const submit = async (event) => {

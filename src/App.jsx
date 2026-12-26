@@ -232,6 +232,11 @@ export default function App() {
             <VendorsPage />
           </VendorRoute>
         } />
+        <Route path="vendors/pendukung" element={
+          <VendorRoute moduleKey="vendors" allowedRoles={MASTER_VENDOR_READ_ROLES}>
+            <VendorsPage scope="support" />
+          </VendorRoute>
+        } />
         <Route path="vendor" element={<VendorRoute><VendorDashboardPage /></VendorRoute>} />
         <Route path="vendor/approvals" element={<VendorRoute moduleKey="vendor_approval"><Suspense fallback={<LoadingScreen />}><VendorApprovalsPage /></Suspense></VendorRoute>} />
         <Route path="vendor/samples" element={<VendorRoute moduleKey="vendor_samples"><Suspense fallback={<LoadingScreen />}><VendorSamplesPage /></Suspense></VendorRoute>} />

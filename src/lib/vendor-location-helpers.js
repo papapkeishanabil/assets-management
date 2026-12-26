@@ -84,7 +84,7 @@ export async function fetchLocationMonitoring(category = '', pic = '') {
 export async function fetchActiveMasterVendors() {
   const rows = [];
   for (let from = 0; ; from += 500) {
-    const { data, error } = await supabase.from('vendors').select('id,vendor_code,vendor_name').eq('is_active', true).order('vendor_name').order('id').range(from, from + 499);
+    const { data, error } = await supabase.from('vendors').select('id,vendor_code,vendor_name,vendor_type').eq('is_active', true).order('vendor_name').order('id').range(from, from + 499);
     if (error) throw error;
     rows.push(...data);
     if (data.length < 500) return rows;
