@@ -1,3 +1,4 @@
+import {StorageImage}from'../components/StorageMedia';
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
@@ -577,7 +578,7 @@ export default function AssetsPage() {
                             className="cursor-zoom-in"
                             title="Klik untuk perbesar"
                           >
-                            <img src={photosMap[asset.id]} alt={asset.asset_name} className="w-28 h-20 object-contain bg-black/30 rounded-lg hover:ring-2 hover:ring-primary-500/50 transition-all" />
+                            <StorageImage src={photosMap[asset.id]} alt={asset.asset_name} className="w-28 h-20 object-contain bg-black/30 rounded-lg hover:ring-2 hover:ring-primary-500/50 transition-all" />
                           </button>
                         ) : (
                           <div className="w-28 h-20 bg-white/5 rounded-lg flex items-center justify-center">
@@ -702,7 +703,7 @@ export default function AssetsPage() {
               <button onClick={() => setQrPreview(null)} className="p-1.5 text-ink-400 hover:text-white hover:bg-white/5 rounded-md"><X size={18} /></button>
             </div>
             <div className="rounded-2xl bg-white p-5 flex justify-center">
-              <img src={qrPreview.dataUrl} alt={`QR ${qrPreview.asset.asset_code}`} className="w-full max-w-[300px] aspect-square" />
+              <StorageImage src={qrPreview.dataUrl} alt={`QR ${qrPreview.asset.asset_code}`} className="w-full max-w-[300px] aspect-square" />
             </div>
             <div className="text-center mt-4">
               <p className="font-semibold text-white">{qrPreview.asset.asset_name}</p>
@@ -730,7 +731,7 @@ export default function AssetsPage() {
             className="relative max-w-4xl max-h-[90vh] animate-scale-in"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
+            <StorageImage
               src={previewPhoto.url}
               alt={previewPhoto.name}
               className="max-w-full max-h-[90vh] object-contain rounded-xl shadow-soft-lg"

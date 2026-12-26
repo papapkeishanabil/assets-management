@@ -1,3 +1,5 @@
+import {authenticatedUploadPath} from '../lib/private-storage';
+import {StorageImage} from '../components/StorageMedia';
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
@@ -269,7 +271,7 @@ export default function AssetFormPage() {
     try {
       const fileExt = file.name.split('.').pop();
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
-      const filePath = `asset-photos/${fileName}`;
+      const filePath = await authenticatedUploadPath(supabase,`asset-photos/${fileName}`);
 
       const { error: uploadError } = await supabase.storage
         .from('assets')
@@ -966,7 +968,7 @@ export default function AssetFormPage() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   {photos.map((photo, idx) => (
                     <div key={photo.id || idx} className="relative group rounded-lg overflow-hidden">
-                      <img
+                      <StorageImage
                         src={photo.photo_url}
                         alt={`Foto aset ${idx + 1}`}
                         className="w-full h-40 object-cover"

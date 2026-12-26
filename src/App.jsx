@@ -46,7 +46,7 @@ import ContractsPage from './pages/contracts/ContractsPage';
 import ContractFormPage from './pages/contracts/ContractFormPage';
 import ContractDetailPage from './pages/contracts/ContractDetailPage';
 import ContractTypesPage from './pages/contracts/ContractTypesPage';
-import EmployeesPage from './pages/contracts/EmployeesPage';
+import EmployeeAccessPage from './pages/EmployeeAccessPage';
 import VendorDatabasePage from './pages/vendor/VendorDatabasePage';
 import VendorDetailPage from './pages/vendor/VendorDetailPage';
 import VendorDashboardPage from './pages/vendor/VendorDashboardPage';
@@ -281,11 +281,7 @@ export default function App() {
             <MaintenanceScheduleForm />
           </HRDRoute>
         } />
-        <Route path="employees" element={
-          <HRDRoute>
-            <EmployeesPage />
-          </HRDRoute>
-        } />
+        <Route path="employees" element={<EmployeeAccessPage />} />
         <Route path="contracts" element={<ContractsPage />} />
         <Route path="contracts/types" element={
           <HRDRoute>

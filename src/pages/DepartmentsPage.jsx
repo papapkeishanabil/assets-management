@@ -69,7 +69,7 @@ export default function DepartmentsPage() {
         supabase.from('departments').select('*').order('department_name', { ascending: true }),
         supabase.from('sub_departments').select('*').order('sub_department_name', { ascending: true }),
         supabase.from('employee_work_sections').select('*').order('section_name', { ascending: true }),
-        supabase.from('employees').select('work_section_id').not('work_section_id', 'is', null)
+        supabase.from('employee_directory').select('work_section_id').not('work_section_id', 'is', null)
       ]);
 
       if (divisionResult.error) throw divisionResult.error;

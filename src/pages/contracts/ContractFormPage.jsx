@@ -76,15 +76,18 @@ export default function ContractFormPage() {
 
       // Load employees from employees table (all active)
       const { data: emp } = await supabase
-        .from('employees')
-        .select('id, employee_code, full_name, employee_type, department_id, position, linked_user_id')
-        .eq('employment_status', 'ACTIVE')
+        .from('employee_directory')
+        .select('id, employee_code, full_name, department_id, position')
+        .eq('is_active', true)
         .order('full_name');
       // Map to match expected format: id (employee_id), full_name, department, linked_user_id
+      const {data: employeeLinks,error: linkError}=await supabase.from('employee_contract_links').select('id, linked_user_id');
+      if(linkError)throw linkError;
+      const accountLinks=new Map((employeeLinks||[]).map(e=>[e.id,e.linked_user_id]));
       setEmployees((emp || []).map(e => ({
         id: e.id,
-        linked_user_id: e.linked_user_id,
-        full_name: `${e.full_name}${e.employee_type ? ` (${e.employee_type})` : ''}`,
+        linked_user_id: accountLinks.get(e.id)||null,
+        full_name: e.full_name,
         email: e.employee_code,
         department: e.position || ''
       })));

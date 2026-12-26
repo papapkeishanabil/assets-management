@@ -1,3 +1,4 @@
+import {StorageImage,StorageFrame,StorageLink} from '../components/StorageMedia';
 import { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
@@ -348,13 +349,13 @@ export default function PPMPoDetailPage() {
         {po.document_url ? (
           <div className="document-viewer">
             {isImageDocument(po.document_type) ? (
-              <img
+              <StorageImage
                 src={po.document_url}
                 alt={po.document_name || 'Dokumen PO'}
                 className="w-full h-auto max-h-[70vh] object-contain rounded-lg border border-white/10"
               />
             ) : po.document_type === 'pdf' ? (
-              <iframe
+              <StorageFrame
                 src={po.document_url}
                 title={po.document_name || 'Dokumen PDF'}
                 className="w-full h-[70vh] rounded-lg border border-white/10"
@@ -362,9 +363,9 @@ export default function PPMPoDetailPage() {
             ) : (
               <div className="text-center py-12">
                 <p className="text-ink-400">Tipe dokumen tidak didukung untuk preview</p>
-                <a href={po.document_url} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4 inline-flex">
+                <StorageLink href={po.document_url} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4 inline-flex">
                   Download Dokumen
-                </a>
+                </StorageLink>
               </div>
             )}
           </div>

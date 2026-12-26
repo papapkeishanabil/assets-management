@@ -1,3 +1,5 @@
+import {authenticatedUploadPath} from '../lib/private-storage';
+import {StorageImage,StorageLink} from '../components/StorageMedia';
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
@@ -265,7 +267,7 @@ export default function AssetDetailPage() {
     setUploadingPhoto(true);
     try {
       const ext = file.name.split('.').pop();
-      const filePath = `service-photos/${Date.now()}-${Math.random().toString(36).substring(7)}.${ext}`;
+      const filePath = await authenticatedUploadPath(supabase,`service-photos/${Date.now()}-${Math.random().toString(36).substring(7)}.${ext}`);
       const { error } = await supabase.storage.from('maintenance-photos').upload(filePath, file, { cacheControl: '3600', upsert: false });
       if (error) throw error;
       const { data: { publicUrl } } = supabase.storage.from('maintenance-photos').getPublicUrl(filePath);
@@ -585,7 +587,7 @@ export default function AssetDetailPage() {
           <div className="card overflow-hidden">
             {photos.length > 0 ? (
               <div onClick={() => setLightboxIndex(0)} className="relative group cursor-zoom-in">
-                <img src={photos[0].photo_url} alt={photos[0].caption || `Foto ${asset.asset_name}`} className="w-full h-60 object-cover" />
+                <StorageImage src={photos[0].photo_url} alt={photos[0].caption || `Foto ${asset.asset_name}`} className="w-full h-60 object-cover" />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors pointer-events-none flex items-center justify-center">
                   <ZoomIn size={24} className="text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg" />
                 </div>
@@ -615,7 +617,7 @@ export default function AssetDetailPage() {
                   className="relative rounded-lg overflow-hidden border border-white/10 hover:border-primary-500/50 transition-colors"
                   title={photo.caption || 'Buka foto'}
                 >
-                  <img src={photo.photo_url} alt={photo.caption || 'Foto aset'} className="w-full h-16 object-cover" />
+                  <StorageImage src={photo.photo_url} alt={photo.caption || 'Foto aset'} className="w-full h-16 object-cover" />
                   {photo.is_primary && <Star size={11} className="absolute top-1 left-1 text-yellow-300 drop-shadow" />}
                 </button>
               ))}
@@ -794,7 +796,7 @@ export default function AssetDetailPage() {
                     onClick={() => setLightboxIndex(idx)}
                     className="relative group rounded-lg overflow-hidden cursor-zoom-in"
                   >
-                    <img src={photo.photo_url} alt={photo.caption || 'Foto aset'} className="w-full h-40 object-cover" />
+                    <StorageImage src={photo.photo_url} alt={photo.caption || 'Foto aset'} className="w-full h-40 object-cover" />
                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center pointer-events-none">
                       <ZoomIn size={22} className="text-white opacity-0 group-hover:opacity-100 transition-opacity drop-shadow-lg" />
                     </div>
@@ -810,6 +812,7 @@ export default function AssetDetailPage() {
                         <Trash2 size={12} />
                       </button>
                     )}
+{['hrd','super_admin'].includes(role?.role_name)&&<label className="block text-xs p-2"><input type="checkbox" checked={photo.qr_public_approved===true} onChange={async e=>{const {error}=await supabase.from('asset_photos').update({qr_public_approved:e.target.checked}).eq('id',photo.id);if(error)toast.error('Tidak dapat mengubah persetujuan foto QR');else fetchPhotos();}}/> Foto publik untuk QR</label>}
                     {canEdit && !photo.is_primary && (
                       <button
                         onClick={(e) => { e.stopPropagation(); handleSetPrimaryPhoto(photo.id); }}
@@ -1195,7 +1198,7 @@ export default function AssetDetailPage() {
                   <div className="space-y-2">
                     {serviceForm.photos.map((photo, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 p-2 rounded-lg border border-white/10 bg-white/[0.02]">
-                        <img
+                        <StorageImage
                           src={photo.url}
                           alt={photo.caption || `Foto ${idx + 1}`}
                           className="w-14 h-14 object-cover rounded-lg border border-white/10 shrink-0"
@@ -1289,7 +1292,7 @@ export default function AssetDetailPage() {
             </>
           )}
           <div className="max-w-[90vw] max-h-[85vh] flex flex-col items-center gap-3" onClick={(e) => e.stopPropagation()}>
-            <img
+            <StorageImage
               src={photos[lightboxIndex].photo_url}
               alt={photos[lightboxIndex].caption || 'Foto aset'}
               className="max-w-full max-h-[78vh] object-contain rounded-lg shadow-2xl"
@@ -1490,15 +1493,15 @@ export default function AssetDetailPage() {
                   <label className="text-xs font-semibold text-ink-400 uppercase">Foto Bukti Pelaksanaan ({selectedExecution.photos.length})</label>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-2">
                     {selectedExecution.photos.map((url, idx) => (
-                      <a
+                      <StorageLink
                         key={idx}
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="block w-full h-32 rounded-lg overflow-hidden border border-white/10 hover:border-primary-500/40 transition-all"
                       >
-                        <img src={url} alt={`Foto ${idx + 1}`} className="w-full h-full object-cover" />
-                      </a>
+                        <StorageImage src={url} alt={`Foto ${idx + 1}`} className="w-full h-full object-cover" />
+                      </StorageLink>
                     ))}
                   </div>
                 </div>
@@ -1590,7 +1593,7 @@ export default function AssetDetailPage() {
                         )}
                         <div className="space-y-2">
                           {items.map((item, idx) => (
-                            <a
+                            <StorageLink
                               key={idx}
                               href={item.url}
                               target="_blank"
@@ -1598,7 +1601,7 @@ export default function AssetDetailPage() {
                               className="flex items-center gap-3 p-2 rounded-lg border border-white/10 hover:border-primary-500/40 transition-all"
                               title={item.caption || 'Buka foto di tab baru'}
                             >
-                              <img
+                              <StorageImage
                                 src={item.url}
                                 alt={item.caption || `Foto ${idx + 1}`}
                                 className="w-20 h-20 object-cover rounded-md shrink-0"
@@ -1606,7 +1609,7 @@ export default function AssetDetailPage() {
                               <span className="flex-1 min-w-0 text-sm text-ink-200 break-words">
                                 {item.caption || <span className="italic text-ink-500">Tanpa keterangan</span>}
                               </span>
-                            </a>
+                            </StorageLink>
                           ))}
                         </div>
                       </div>

@@ -106,7 +106,7 @@ export default function MainLayout() {
   const visibleMaintenanceItems = maintenanceItems.filter(item => !item.moduleKey || hasAccess(item.moduleKey));
   const showMasterDataSection = visibleMasterDataItems.length > 0;
   const showMaintenanceSection = visibleMaintenanceItems.length > 0;
-  const showHrdContractSection = ['employees', 'contracts', 'contract_types'].some(hasAccess);
+  const showHrdContractSection = ['employees','employee_personal_information','contracts','contract_types'].some(hasAccess);
 
   const initials = profile?.full_name?.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase() || 'U';
 
@@ -246,7 +246,7 @@ export default function MainLayout() {
           {showHrdContractSection && (
             <>
               <SectionLabel>SDM & Kontrak</SectionLabel>
-              {hasAccess('employees') && (
+              {(hasAccess('employees')||hasAccess('employee_personal_information')) && (
                 <NavLink
                   to="/employees"
                   onClick={() => setSidebarOpen(false)}

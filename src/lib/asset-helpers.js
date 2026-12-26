@@ -1,19 +1,10 @@
+import {storageReference} from './private-storage';
 import { supabase } from './supabase';
 
 const STORAGE_BUCKET = 'assets';
 const PUBLIC_URL_PREFIX = `/storage/v1/object/public/${STORAGE_BUCKET}/`;
 
-function extractStoragePath(publicUrl) {
-  if (!publicUrl) return null;
-  try {
-    const url = new URL(publicUrl);
-    const idx = url.pathname.indexOf(PUBLIC_URL_PREFIX);
-    if (idx === -1) return null;
-    return decodeURIComponent(url.pathname.slice(idx + PUBLIC_URL_PREFIX.length));
-  } catch {
-    return null;
-  }
-}
+function extractStoragePath(value){const ref=storageReference(value,import.meta.env.VITE_SUPABASE_URL);return ref?.bucket==='assets'?ref.path:null;}
 
 export async function permanentDeleteAsset(assetId) {
   const { data: photos, error: photoErr } = await supabase

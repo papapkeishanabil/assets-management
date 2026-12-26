@@ -1,3 +1,4 @@
+import {authenticatedUploadPath} from './private-storage';
 // ============================================================
 // PPM (Pre-Production Meeting) Helper Functions
 // ============================================================
@@ -106,7 +107,7 @@ export async function uploadPPMDocument(file) {
 
   const fileExt = ext;
   const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
-  const filePath = `ppm/${fileName}`;
+  const filePath = await authenticatedUploadPath(supabase,`ppm/${fileName}`);
 
   const { error: uploadError } = await supabase.storage
     .from('ppm-documents')

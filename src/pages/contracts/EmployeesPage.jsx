@@ -1,6 +1,8 @@
+import {StorageImage} from '../../components/StorageMedia';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../contexts/AuthContext';
+import {storageReference} from '../../lib/private-storage';
 import { ROLES } from '../../lib/constants';
 import { generateNIKFromDB, formatNIK } from '../../lib/nik-generator';
 import toast from 'react-hot-toast';
@@ -301,9 +303,9 @@ export default function EmployeesPage() {
       if (employeeError) throw employeeError;
       const { error: updateError } = await supabase.from('employees').update({ photo_url: photoUrl }).eq('id', employeeId);
       if (updateError) throw updateError;
-      const publicMarker = '/storage/v1/object/public/employee-photos/';
-      if (previousEmployee?.photo_url?.includes(publicMarker)) {
-        const oldPath = decodeURIComponent(previousEmployee.photo_url.split(publicMarker)[1]);
+      const previousRef=storageReference(previousEmployee?.photo_url,import.meta.env.VITE_SUPABASE_URL);
+      if (previousRef?.bucket==='employee-photos' && previousRef.path!==filePath) {
+        const oldPath = previousRef.path;
         await supabase.storage.from('employee-photos').remove([oldPath]);
       }
       setEmployeePhotoPreview(photoUrl);
@@ -989,7 +991,7 @@ export default function EmployeesPage() {
                           <button type="button" onClick={() => setSelectedEmployeePhoto({ url: emp.photo_url, name: emp.full_name })}
                             className="group relative h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5 focus:outline-none focus:ring-2 focus:ring-primary-500/50"
                             title={`Perbesar foto ${emp.full_name}`} aria-label={`Perbesar foto ${emp.full_name}`}>
-                            <img src={emp.photo_url} alt={emp.full_name} className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105" />
+                            <StorageImage src={emp.photo_url} alt={emp.full_name} className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105" />
                             <span className="absolute inset-x-0 bottom-0 bg-black/55 py-0.5 text-center text-[9px] font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">Lihat</span>
                           </button>
                         ) : (
@@ -1063,7 +1065,7 @@ export default function EmployeesPage() {
             <button type="button" onClick={() => setSelectedEmployeePhoto(null)}
               className="absolute right-5 top-5 z-10 rounded-full border border-white/15 bg-black/65 p-2 text-white backdrop-blur hover:bg-black/80"
               aria-label="Tutup foto"><X size={20} /></button>
-            <img src={selectedEmployeePhoto.url} alt={selectedEmployeePhoto.name}
+            <StorageImage src={selectedEmployeePhoto.url} alt={selectedEmployeePhoto.name}
               className="max-h-[80vh] max-w-[90vw] rounded-xl border border-white/10 bg-black/30 object-contain shadow-2xl" />
             <p className="mt-3 text-center text-sm font-medium text-white">{selectedEmployeePhoto.name}</p>
           </div>
@@ -1081,7 +1083,7 @@ export default function EmployeesPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="flex flex-col gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:flex-row sm:items-center">
                 {employeePhotoPreview ? (
-                  <img src={employeePhotoPreview} alt="Preview foto karyawan" className="h-20 w-20 flex-shrink-0 rounded-full border-2 border-primary-500/30 object-cover" />
+                  <StorageImage src={employeePhotoPreview} alt="Preview foto karyawan" className="h-20 w-20 flex-shrink-0 rounded-full border-2 border-primary-500/30 object-cover" />
                 ) : (
                   <div className="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-full border-2 border-dashed border-white/15 bg-white/5">
                     <Camera size={26} className="text-ink-500" />

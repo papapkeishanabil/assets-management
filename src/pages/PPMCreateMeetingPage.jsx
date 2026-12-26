@@ -1,3 +1,4 @@
+import {StorageImage} from '../components/StorageMedia';
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
@@ -262,7 +263,7 @@ export default function PPMCreateMeetingPage() {
                     </label>
                     {item.documentPreview && (
                       <div className="mt-2">
-                        <img src={item.documentPreview} alt="Preview" className="max-h-20 rounded border border-white/10 object-contain" />
+                        <StorageImage src={item.documentPreview} alt="Preview" className="max-h-20 rounded border border-white/10 object-contain" />
                       </div>
                     )}
                   </div>

@@ -1,3 +1,5 @@
+import {authenticatedUploadPath} from '../lib/private-storage';
+import {StorageImage} from '../components/StorageMedia';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
@@ -112,7 +114,7 @@ export default function InspectionDetailPage() {
     try {
       const uploaded = [];
       for (const file of files) {
-        const path = `${record.id}/inspection-${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        const path = await authenticatedUploadPath(supabase,`${record.id}/inspection-${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`);
         const { error } = await supabase.storage.from(PHOTO_BUCKET).upload(path, file, {
           cacheControl: '3600', upsert: false
         });
@@ -289,7 +291,7 @@ export default function InspectionDetailPage() {
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {photos.map((p, i) => (
               <div key={i} className="group relative rounded-lg overflow-hidden border border-white/10 bg-white/5">
-                <img src={p.url} alt={p.name || `foto-${i + 1}`} className="w-full h-32 object-cover" />
+                <StorageImage src={p.url} alt={p.name || `foto-${i + 1}`} className="w-full h-32 object-cover" />
                 {canEditSurveyor && (
                   <button
                     type="button"

@@ -1,3 +1,5 @@
+import {authenticatedUploadPath} from '../lib/private-storage';
+import {StorageImage} from '../components/StorageMedia';
 import { useState, useRef, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
@@ -83,7 +85,7 @@ export default function MaintenanceExecutionForm({ schedule, onClose, onSaved })
     try {
       const fileExt = file.name.split('.').pop();
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
-      const filePath = `execution-photos/${fileName}`;
+      const filePath = await authenticatedUploadPath(supabase,`execution-photos/${fileName}`);
 
       const { error: uploadError } = await supabase.storage
         .from('maintenance-photos')
@@ -485,7 +487,7 @@ export default function MaintenanceExecutionForm({ schedule, onClose, onSaved })
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
                 {photos.map((url, idx) => (
                   <div key={idx} className="relative group rounded-lg overflow-hidden">
-                    <img src={url} alt={`Foto ${idx + 1}`} className="w-full h-24 object-cover" />
+                    <StorageImage src={url} alt={`Foto ${idx + 1}`} className="w-full h-24 object-cover" />
                     <button
                       type="button"
                       onClick={() => handleRemovePhoto(idx)}

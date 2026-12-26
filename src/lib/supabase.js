@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import {withStableStorageWrites} from './private-storage';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || '';
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || '';
@@ -45,7 +46,7 @@ const createSafeSupabase = () => {
     };
   }
 
-  return createClient(supabaseUrl, supabaseAnonKey);
+  return withStableStorageWrites(createClient(supabaseUrl, supabaseAnonKey),supabaseUrl);
 };
 
 export const supabase = createSafeSupabase();

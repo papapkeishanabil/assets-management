@@ -1,3 +1,4 @@
+import {StorageImage,StorageLink} from '../components/StorageMedia';
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
@@ -574,7 +575,7 @@ export default function MaintenanceScheduleDetailPage() {
                     {photos.length > 0 && (
                       <div className="flex gap-2 flex-shrink-0">
                         {photos.map((url, idx) => (
-                          <a
+                          <StorageLink
                             key={idx}
                             href={url}
                             target="_blank"
@@ -582,8 +583,8 @@ export default function MaintenanceScheduleDetailPage() {
                             className="block w-16 h-16 rounded-lg overflow-hidden border border-white/10 hover:border-primary-500/40 transition-all"
                             title={`Foto ${idx + 1}`}
                           >
-                            <img src={url} alt={`Foto pelaksanaan ${idx + 1}`} className="w-full h-full object-cover" />
-                          </a>
+                            <StorageImage src={url} alt={`Foto pelaksanaan ${idx + 1}`} className="w-full h-full object-cover" />
+                          </StorageLink>
                         ))}
                       </div>
                     )}
@@ -648,15 +649,15 @@ export default function MaintenanceScheduleDetailPage() {
                   <label className="text-xs font-semibold text-ink-400 uppercase">Foto Bukti</label>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-2">
                     {assessDraft.photos.map((url, idx) => (
-                      <a
+                      <StorageLink
                         key={idx}
                         href={url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="block w-full h-20 rounded-lg overflow-hidden border border-white/10 hover:border-primary-500/40 transition-all"
                       >
-                        <img src={url} alt={`Foto ${idx + 1}`} className="w-full h-full object-cover" />
-                      </a>
+                        <StorageImage src={url} alt={`Foto ${idx + 1}`} className="w-full h-full object-cover" />
+                      </StorageLink>
                     ))}
                   </div>
                 </div>

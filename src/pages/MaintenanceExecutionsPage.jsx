@@ -1,3 +1,4 @@
+import {StorageImage,StorageLink} from '../components/StorageMedia';
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
@@ -387,9 +388,9 @@ export default function MaintenanceExecutionsPage() {
                   <label className="text-xs font-semibold text-ink-400 uppercase">Foto Bukti Pelaksanaan ({selectedExecution.photos.length})</label>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-2">
                     {selectedExecution.photos.map((url, idx) => (
-                      <a key={idx} href={url} target="_blank" rel="noopener noreferrer" className="block w-full h-32 rounded-lg overflow-hidden border border-white/10 hover:border-primary-500/40 transition-all">
-                        <img src={url} alt={`Foto ${idx + 1}`} className="w-full h-full object-cover" />
-                      </a>
+                      <StorageLink key={idx} href={url} target="_blank" rel="noopener noreferrer" className="block w-full h-32 rounded-lg overflow-hidden border border-white/10 hover:border-primary-500/40 transition-all">
+                        <StorageImage src={url} alt={`Foto ${idx + 1}`} className="w-full h-full object-cover" />
+                      </StorageLink>
                     ))}
                   </div>
                 </div>

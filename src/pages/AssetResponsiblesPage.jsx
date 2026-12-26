@@ -35,7 +35,7 @@ export default function AssetResponsiblesPage() {
       supabase.from('departments').select('id, department_name').eq('is_active', true).order('department_name'),
       supabase.from('sub_departments').select('id, department_id, sub_department_name').eq('is_active', true).order('sub_department_name'),
       supabase.from('user_profiles').select('id, full_name, position').eq('account_status', 'ACTIVE').order('full_name'),
-      supabase.from('employees').select('id, nik, full_name, position, phone_number, department_id, sub_department_id').order('full_name')
+      supabase.from('employee_directory').select('id, employee_code, full_name, position, department_id, sub_department_id').order('full_name')
     ]);
 
     if (deptRes.data) setDepartments(deptRes.data);
@@ -94,7 +94,6 @@ export default function AssetResponsiblesPage() {
       ...prev,
       responsible_name: employee.full_name || prev.responsible_name,
       role_title: employee.position || prev.role_title,
-      phone: employee.phone_number || prev.phone,
       department_id: employee.department_id || prev.department_id,
       sub_department_id: employee.sub_department_id || prev.sub_department_id
     }));
@@ -285,7 +284,7 @@ export default function AssetResponsiblesPage() {
                     <option value="">— Pilih karyawan untuk mengisi otomatis (opsional) —</option>
                     {employees.map((employee) => (
                       <option key={employee.id} value={employee.id}>
-                        {employee.full_name}{employee.position ? ` — ${employee.position}` : ''}{employee.nik ? ` (NIK ${employee.nik})` : ''}
+                        {employee.full_name}{employee.position ? ` — ${employee.position}` : ''}{employee.employee_code ? ` (${employee.employee_code})` : ''}
                       </option>
                     ))}
                   </select>
